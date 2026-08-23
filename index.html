@@ -87,6 +87,11 @@
         .feature-card { background: var(--form-bg); padding: 20px; border-radius: 12px; margin-bottom: 20px; }
         .feature-card h3 { color: var(--accent); margin-top: 0; }
 
+        /* SAYAÇ & KRONOMETRE */
+        .timer-container { text-align: center; padding: 20px; background: var(--form-bg); border-radius: 12px; }
+        .timer-clock { font-size: 42px; font-weight: bold; color: var(--accent); margin: 15px 0; }
+        .btn-timer-action { background: var(--accent); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
         /* FORM VE TAHTA STİLLERİ */
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--form-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
         select, input, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: var(--card-color); color: var(--text-color); }
@@ -231,6 +236,15 @@
         
         .btn-save-progress { background: #1e293b; color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 10px; }
         .months-list { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+
+        /* HATA DEFTERİ VE MEB KÖŞESİ STİLLERİ */
+        .canvas-container { position: relative; width: 100%; max-width: 500px; margin: 10px auto; border: 2px dashed var(--accent); border-radius: 10px; overflow: hidden; background: #fff; }
+        canvas { display: block; width: 100%; cursor: crosshair; }
+        .draw-tools { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+        .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
+        .meb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+        .meb-card { background: var(--card-color); border: 1px solid #ffd8d8; padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); }
+        .yt-link-btn { display: inline-block; margin-top: 5px; color: #ff0000; text-decoration: none; font-weight: bold; font-size: 11px; }
     </style>
 </head>
 <body>
@@ -248,6 +262,11 @@
         <button class="menu-item" onclick="sayfaDegistir('yksRehberSayfasi')">🎯 YKS Rehberi & Mini Test</button>
         <button class="menu-item" onclick="sayfaDegistir('yksHedefSayfasi')">🎓 YKS 2027 & Hedefler</button>
         <button class="menu-item" onclick="sayfaDegistir('mebSayfasi')">📖 MEB & ÖSYM Özel Köşesi</button>
+        <button class="menu-item" onclick="sayfaDegistir('soruSayfasi')">📸 İnteraktif Hata Defteri</button>
+        <button class="menu-item" onclick="sayfaDegistir('sayacSayfasi')">⏱️ Çalışma Sayacı</button>
+        <button class="menu-item" onclick="sayfaDegistir('skorSayfasi')">🏆 Tatlı Yarış Panosu</button>
+        <button class="menu-item" onclick="sayfaDegistir('netSayfasi')">📚 Deneme Net Takibi</button>
+        <button class="menu-item" onclick="sayfaDegistir('muzikSayfasi')">🎵 Odaklanma Sesleri</button>
         <button class="menu-item" onclick="sayfaDegistir('notlarSayfasi')">💌 Motivasyon Notları</button>
         <button class="menu-item" onclick="toggleDarkMode()">🌙 Gece Modu</button>
     </div>
@@ -359,6 +378,11 @@
 
     <!-- 4. SEKME: YKS HEDEFLER -->
     <div id="yksHedefSayfasi" class="page-section">
+        <div class="feature-card" style="text-align: center;">
+            <h3>🎯 YKS 2027 Geri Sayım</h3>
+            <div id="yksCountdown" style="font-size: 32px; font-weight: bold; color: var(--accent); margin: 15px 0;">0 Gün 0 Saat 0 Dk</div>
+            <p style="color: #666; font-size: 13px;">Geleceğin burada şekilleniyor, pes etmek yok!</p>
+        </div>
         <div class="feature-card">
             <h3>🎓 Üniversite & Bölüm Hedeflerimiz</h3>
             <input type="text" id="hedefBenInput" placeholder="Senin Hedefin..." style="width: 95%; margin-bottom:10px;">
@@ -371,11 +395,124 @@
     <div id="mebSayfasi" class="page-section">
         <div class="feature-card">
             <h3>📖 MEB & ÖSYM Resmi Kaynaklar</h3>
-            <p>MEB OGM Materyal ve ÖSYM çıkmış sorularını inceleyebilirsin.</p>
+            <p style="font-size:12px; color:#666;">Resmi MEB müfredatı özetleri, ÖSYM çıkmış soruları ve ikiz soru pratikleri!</p>
+
+            <div class="meb-grid">
+                <div class="meb-card">
+                    <b>📖 MEB Konu Özetleri</b>
+                    <p style="font-size:11px; color:#666;">Kazanım bazlı hızlı özet notları.</p>
+                    <a href="https://ogmmateryal.eba.gov.tr/" target="_blank" class="yt-link-btn">➡️ OGM Materyal'e Git</a>
+                </div>
+                <div class="meb-card">
+                    <b>📝 MEB Mini Denemeler</b>
+                    <p style="font-size:11px; color:#666;">MEB'in yayınladığı online denemeler.</p>
+                    <a href="https://ogmmateryal.eba.gov.tr/yks-kamptestleri" target="_blank" class="yt-link-btn">➡️ MEB Denemelere Bak</a>
+                </div>
+                <div class="meb-card">
+                    <b>🎓 ÖSYM Çıkmış Sorular</b>
+                    <p style="font-size:11px; color:#666;">Son yılların TYT ve AYT arşivleri.</p>
+                    <a href="https://www.osym.gov.tr" target="_blank" class="yt-link-btn">➡️ ÖSYM Arşivine Git</a>
+                </div>
+                <div class="meb-card">
+                    <b>👯 İkiz Sorular (Benzer Pratik)</b>
+                    <p style="font-size:11px; color:#666;">Çıkmış soruların mantığında ikiz sorular.</p>
+                    <button class="draw-btn" style="margin-top:5px;" onclick="ikizSoruGoster()">İkiz Soru Çöz ✨</button>
+                </div>
+            </div>
+            
+            <div id="ikizSoruAlani" style="display:none; margin-top:15px; padding:15px; background:var(--card-color); border-radius:8px; border:2px dashed var(--accent);">
+                <h4 style="color:var(--accent); margin-top:0;">✨ Günün ÖSYM İkiz Sorusu (Matematik)</h4>
+                <p style="font-size:13px;"><b>Soru:</b> Bir veri grubundaki sayılar küçükten büyüğe sıralandığında veri sayısı tek ise ortadaki sayıya medyan denir. Sayı dizisi: 3, 5, 8, x, 12, 15. Bu veri dizisinin medyanı 9 olduğuna göre x kaçtır?</p>
+                <button class="draw-btn" onclick="alert('Çözüm: Sayı adedi 6 (çift). Medyan ortadaki iki sayının ortalamasıdır: (8 + x) / 2 = 9 => 8 + x = 18 => x = 10 olur!')">Çözümü Göster 💡</button>
+            </div>
         </div>
     </div>
 
-    <!-- 6. SEKME: MOTİVASYON NOTLARI -->
+    <!-- 6. SEKME: HATA DEFTERİ -->
+    <div id="soruSayfasi" class="page-section">
+        <div class="feature-card">
+            <h3>📸 Fotoğraflı & Çizimli Hata Defteri</h3>
+            <input type="text" id="soruDers" placeholder="Ders & Konu (ör: Mat - Permütasyon)" style="width:95%; margin-bottom:10px;">
+            <textarea id="soruNot" placeholder="Soru hakkındaki notların veya hatan..." style="width:95%; height:50px; margin-bottom:10px;"></textarea>
+            
+            <div style="margin-bottom:10px;">
+                <label style="font-weight:bold; font-size:12px; display:block; margin-bottom:4px;">📷 Soru Fotoğrafı Yükle:</label>
+                <input type="file" id="soruFotoInput" accept="image/*">
+            </div>
+
+            <button class="btn-add" style="margin-top:15px;" onclick="fotoSoruEkle()">Soruyu Hata Defterine Kaydet 📌</button>
+            <div id="soruListesi" style="margin-top:15px; display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+    </div>
+
+    <!-- 7. SEKME: ÇALIŞMA SAYACI -->
+    <div id="sayacSayfasi" class="page-section">
+        <div class="timer-container">
+            <h3>⏱️ Odaklanma Sayacı (Pomodoro)</h3>
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: bold;">Çalışma Süresi (Dk): </label>
+                <input type="number" id="customTimerInput" value="25" min="1" max="180" style="width: 60px; text-align: center;">
+                <button class="btn-timer-action" onclick="setCustomTimer()">Ayarla</button>
+            </div>
+            <div class="timer-clock" id="timerClockDisplay">25:00</div>
+            <div style="display:flex; justify-content:center; gap:10px;">
+                <button class="btn-timer-action" onclick="startCustomTimer()">▶️ Başlat</button>
+                <button class="btn-timer-action" style="background:#e74c3c;" onclick="pauseCustomTimer()">⏸️ Durdur</button>
+                <button class="btn-timer-action" style="background:#7f8c8d;" onclick="resetCustomTimer()">🔄 Sıfırla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. SEKME: TATLI YARIŞ PANOSU -->
+    <div id="skorSayfasi" class="page-section">
+        <div class="feature-card">
+            <h3>🏆 Haftalık Başarı Kıyaslaması</h3>
+            <p>Bu haftaki ders tamamlama oranlarınız:</p>
+            <div style="margin-bottom: 15px;">
+                <b>👑 Sen: <span id="skorBen">%0</span></b>
+                <div style="background:#ddd; border-radius:10px; height:15px; overflow:hidden;">
+                    <div id="barBen" style="background:var(--accent); width:0%; height:100%; transition:0.5s;"></div>
+                </div>
+            </div>
+            <div>
+                <b>🤍 Sevgilin: <span id="skorSevgili">%0</span></b>
+                <div style="background:#ddd; border-radius:10px; height:15px; overflow:hidden;">
+                    <div id="barSevgili" style="background:#3498db; width:0%; height:100%; transition:0.5s;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. SEKME: DENEME NET TAKİBİ -->
+    <div id="netSayfasi" class="page-section">
+        <div class="feature-card">
+            <h3>📚 Deneme Net Kaydı</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap:10px; margin-bottom:10px;">
+                <select id="netTür"><option>TYT</option><option>AYT</option></select>
+                <input type="number" id="netTurkce" placeholder="Türkçe/Edeb">
+                <input type="number" id="netMat" placeholder="Matematik">
+                <input type="number" id="netSos" placeholder="Sosyal">
+                <input type="number" id="netFen" placeholder="Fen">
+            </div>
+            <button class="btn-add" onclick="netEkle()">Neti Kaydet 📝</button>
+            <div id="netListesi" style="margin-top:15px; display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+    </div>
+
+    <!-- 10. SEKME: ODAKLANMA SESLERİ -->
+    <div id="muzikSayfasi" class="page-section">
+        <div class="feature-card" style="text-align:center;">
+            <h3>🎵 Arkaplan Çalışma Sesleri</h3>
+            <p>Ders çalışırken odaklanmana yardımcı olacak playlistler:</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" class="btn-timer-action" style="text-decoration:none;">🎧 Lo-Fi Study Music</a>
+                <a href="https://www.youtube.com/watch?v=mPZkdNF6084" target="_blank" class="btn-timer-action" style="background:#34495e; text-decoration:none;">🌧️ Yağmur Sesi</a>
+                <a href="https://www.youtube.com/watch?v=4vIQON2fDWM" target="_blank" class="btn-timer-action" style="background:#e67e22; text-decoration:none;">📖 Kütüphane Sesi</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 11. SEKME: MOTİVASYON NOTLARI -->
     <div id="notlarSayfasi" class="page-section">
         <div class="feature-card">
             <h3>💌 Canlı Motivasyon Notları</h3>
@@ -503,6 +640,11 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
 const gunler = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+const aylar = [
+    "Ocak ❄️", "Şubat ❄️", "Mart 🌸", "Nisan 🌸", "Mayıs 🌸", "Haziran ☀️",
+    "Temmuz ☀️", "Ağustos ☀️", "Eylul 🍂", "Ekim 🍂", "Kasım 🍂", "Aralık ❄️"
+];
+
 let aktifProfil = 'ben';
 let localProgramData = [];
 let noteSaveTimeout = null;
@@ -543,7 +685,7 @@ const mufredatData = {
         "Geometri": ["Analitik Geometri", "Çemberin Analitiği", "Dönüşümler", "Katı Cisimler"],
         "Fizik": ["Vektörler-Kuvvet", "Atışlar", "İtme-Momentum", "Elektrik-Manyetizma", "Çembersel Hareket", "Modern Fizik"],
         "Kimya": ["Modern Atom", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Enerji-Hız", "Denge", "Organik Kimya"],
-        "Biyoloji": ["İnsan Fizyolojisi", "Endokrin Sistem", "Nervous System", "Bitki Biyolojisi", "Genco-Protein Sentezi"]
+        "Biyoloji": ["İnsan Fizyolojisi", "Endokrin Sistem", "Sinir Sistemi", "Bitki Biyolojisi", "Genco-Protein Sentezi"]
     }
 };
 
@@ -622,11 +764,18 @@ function liveListen() {
     db.ref('programlar/' + aktifProfil).on('value', (snapshot) => {
         localProgramData = snapshot.val() || [];
         tahtayiCiz();
+        skorlariGuncelle();
     });
 
     db.ref('anaNotlar/' + aktifProfil).on('value', (snapshot) => {
         const notMetni = snapshot.val() || '';
         document.getElementById('mainNotesInput').value = notMetni;
+    });
+
+    db.ref('hedef/' + aktifProfil).on('value', (snapshot) => {
+        const h = snapshot.val() || {};
+        if (h.ben) document.getElementById('hedefBenInput').value = h.ben;
+        if (h.sevgili) document.getElementById('hedefSevgiliInput').value = h.sevgili;
     });
 }
 
@@ -652,6 +801,7 @@ function profilDegistir(profil) {
 
 function tahtayiCiz() {
     const tahta = document.getElementById('haftalikTahta');
+    if (!tahta) return;
     tahta.innerHTML = '';
     let toplamOdev = 0, tamamlananOdev = 0, toplamDk = 0;
 
@@ -839,6 +989,15 @@ function sayfaDegistir(sayfaId) {
 
 function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
 
+// HEDEF KAYDETME
+function hedefleriKaydet() {
+    const ben = document.getElementById('hedefBenInput').value;
+    const sevgili = document.getElementById('hedefSevgiliInput').value;
+    db.ref('hedef/' + aktifProfil).set({ ben, sevgili });
+    alert("Hedefler kaydedildi 🌸");
+}
+
+// MOTİVASYON NOTLARI
 function notGonder() {
     const msg = document.getElementById('notInput').value;
     if(!msg) return;
@@ -848,6 +1007,7 @@ function notGonder() {
 
 db.ref('notlar').on('value', (snap) => {
     const list = document.getElementById('notlarListesi');
+    if (!list) return;
     list.innerHTML = '';
     const data = snap.val();
     if(data) {
@@ -856,6 +1016,204 @@ db.ref('notlar').on('value', (snap) => {
         });
     }
 });
+
+// AYLIK PLANLAMA BÖLÜMÜ OLUŞTURMA
+function aylikPlanlariOlustur() {
+    const container = document.getElementById('aylikPlanlarContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    aylar.forEach((ay, idx) => {
+        container.innerHTML += `
+            <div class="feature-card" style="margin-bottom:15px;">
+                <h4 style="color:var(--accent); margin-top:0;">${ay} Planlaması</h4>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                    <input type="text" id="ayInput_${idx}" placeholder="Örn: TYT Mat Rasyonel Sayılar bitecek..." style="flex:1; min-width:200px;">
+                    <button class="btn-add" style="width:auto; padding:8px 15px;" onclick="aylikHedefEkle(${idx})">Ekle</button>
+                </div>
+                <div id="ayListe_${idx}" style="font-size:13px;"></div>
+            </div>
+        `;
+        db.ref(`aylikPlanlar/${aktifProfil}/${idx}`).on('value', snap => {
+            const listEl = document.getElementById(`ayListe_${idx}`);
+            if(!listEl) return;
+            listEl.innerHTML = '';
+            const items = snap.val() || [];
+            items.forEach((item, itemIdx) => {
+                listEl.innerHTML += `<div style="padding:4px 0; border-bottom:1px dashed #cbd5e1; display:flex; justify-content:space-between;">
+                    <span>• ${item}</span>
+                    <button style="background:none; border:none; color:#ef4444; cursor:pointer;" onclick="aylikHedefSil(${idx}, ${itemIdx})">✕</button>
+                </div>`;
+            });
+        });
+    });
+}
+
+function aylikHedefEkle(ayIdx) {
+    const input = document.getElementById(`ayInput_${ayIdx}`);
+    if(!input.value) return;
+    db.ref(`aylikPlanlar/${aktifProfil}/${ayIdx}`).once('value', snap => {
+        const arr = snap.val() || [];
+        arr.push(input.value);
+        db.ref(`aylikPlanlar/${aktifProfil}/${ayIdx}`).set(arr);
+        input.value = '';
+    });
+}
+
+function aylikHedefSil(ayIdx, itemIdx) {
+    db.ref(`aylikPlanlar/${aktifProfil}/${ayIdx}`).once('value', snap => {
+        let arr = snap.val() || [];
+        arr.splice(itemIdx, 1);
+        db.ref(`aylikPlanlar/${aktifProfil}/${ayIdx}`).set(arr);
+    });
+}
+
+aylikPlanlariOlustur();
+
+// YKS 2027 GERİ SAYIM
+function updateCountdown() {
+    const yksDate = new Date('June 20, 2027 10:15:00').getTime();
+    const now = new Date().getTime();
+    const diff = yksDate - now;
+
+    if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const countEl = document.getElementById('yksCountdown');
+        if (countEl) countEl.innerText = `${days} Gün ${hours} Saat ${minutes} Dk`;
+    }
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ÇALIŞMA SAYACI (POMODORO)
+let timerInterval = null;
+let timerSeconds = 25 * 60;
+
+function updateTimerDisplay() {
+    const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+    const s = (timerSeconds % 60).toString().padStart(2, '0');
+    const display = document.getElementById('timerClockDisplay');
+    if(display) display.innerText = `${m}:${s}`;
+}
+
+function setCustomTimer() {
+    const val = parseInt(document.getElementById('customTimerInput').value) || 25;
+    timerSeconds = val * 60;
+    pauseCustomTimer();
+    updateTimerDisplay();
+}
+
+function startCustomTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+        } else {
+            pauseCustomTimer();
+            alert("Süre doldu aşkım! Harika bir çalışma oldu ✨");
+        }
+    }, 1000);
+}
+
+function pauseCustomTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetCustomTimer() {
+    pauseCustomTimer();
+    setCustomTimer();
+}
+
+// MEB İKİZ SORU
+function ikizSoruGoster() {
+    const alan = document.getElementById('ikizSoruAlani');
+    if(alan) alan.style.display = alan.style.display === 'none' ? 'block' : 'none';
+}
+
+// DENEME NET TAKİBİ
+function netEkle() {
+    const tur = document.getElementById('netTür').value;
+    const turkce = document.getElementById('netTurkce').value || 0;
+    const mat = document.getElementById('netMat').value || 0;
+    const sos = document.getElementById('netSos').value || 0;
+    const fen = document.getElementById('netFen').value || 0;
+    const toplam = parseFloat(turkce) + parseFloat(mat) + parseFloat(sos) + parseFloat(fen);
+
+    db.ref(`netler/${aktifProfil}`).push({
+        tur, turkce, mat, sos, fen, toplam, tarih: new Date().toLocaleDateString('tr-TR')
+    });
+}
+
+db.ref('netler/' + aktifProfil).on('value', snap => {
+    const list = document.getElementById('netListesi');
+    if (!list) return;
+    list.innerHTML = '';
+    const data = snap.val();
+    if(data) {
+        Object.keys(data).reverse().forEach(k => {
+            const item = data[k];
+            list.innerHTML += `<div style="background:var(--card-color); padding:8px 12px; border-radius:8px; font-size:12px; display:flex; justify-content:space-between;">
+                <span><b>${item.tur} (${item.tarih}):</b> T:${item.turkce} | M:${item.mat} | S:${item.sos} | F:${item.fen}</span>
+                <span style="font-weight:bold; color:var(--accent);">Toplam: ${item.toplam} Net</span>
+            </div>`;
+        });
+    }
+});
+
+// HATA DEFTERİ
+function fotoSoruEkle() {
+    const ders = document.getElementById('soruDers').value;
+    const not = document.getElementById('soruNot').value;
+    if(!ders) return;
+    db.ref(`hataDefteri/${aktifProfil}`).push({
+        ders, not, tarih: new Date().toLocaleDateString('tr-TR')
+    });
+    document.getElementById('soruDers').value = '';
+    document.getElementById('soruNot').value = '';
+}
+
+db.ref('hataDefteri/' + aktifProfil).on('value', snap => {
+    const list = document.getElementById('soruListesi');
+    if (!list) return;
+    list.innerHTML = '';
+    const data = snap.val();
+    if(data) {
+        Object.keys(data).reverse().forEach(k => {
+            const item = data[k];
+            list.innerHTML += `<div style="background:var(--card-color); padding:10px; border-radius:8px; font-size:12px; border-left:4px solid var(--accent);">
+                <b>${item.ders}</b> (${item.tarih})<br>${item.not}
+            </div>`;
+        });
+    }
+});
+
+// SKOR KIYASLAMA
+function skorlariGuncelle() {
+    db.ref('programlar/ben').once('value', snapBen => {
+        db.ref('programlar/sevgili').once('value', snapSevgili => {
+            const benData = snapBen.val() || [];
+            const sevgiliData = snapSevgili.val() || [];
+
+            const calcPct = (arr) => {
+                if(arr.length === 0) return 0;
+                const fin = arr.filter(x => (x.tamamlanan || 0) >= 100).length;
+                return Math.round((fin / arr.length) * 100);
+            };
+
+            const pBen = calcPct(benData);
+            const pSevgili = calcPct(sevgiliData);
+
+            if (document.getElementById('skorBen')) document.getElementById('skorBen').innerText = `%${pBen}`;
+            if (document.getElementById('barBen')) document.getElementById('barBen').style.width = `${pBen}%`;
+
+            if (document.getElementById('skorSevgili')) document.getElementById('skorSevgili').innerText = `%${pSevgili}`;
+            if (document.getElementById('barSevgili')) document.getElementById('barSevgili').style.width = `${pSevgili}%`;
+        });
+    });
+}
 
 liveListen();
 </script>
