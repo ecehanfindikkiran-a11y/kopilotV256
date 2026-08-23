@@ -14,44 +14,49 @@
 
     <style>
         :root {
-            --bg-color: #fdf6f0;
-            --card-color: white;
-            --text-color: #333;
-            --header-border: #ffeaa7;
-            --day-bg: #fafafa;
-            --day-border: #eee;
-            --form-bg: #fff5f6;
+            --bg-color: #f4f6f8;
+            --card-color: #ffffff;
+            --text-color: #2c3e50;
+            --header-border: #e2e8f0;
+            --day-bg: #f8fafc;
+            --day-border: #e2e8f0;
+            --form-bg: #f1f5f9;
             --accent: #ff6b81;
+            --purple-tag: #6c5ce7;
+            --pink-tag: #fd79a8;
+            --blue-tag: #0984e3;
+            --green-text: #20bf6b;
+            --green-bg: #e8f8f5;
         }
 
         body.dark-mode {
-            --bg-color: #1e272e;
-            --card-color: #2f3640;
-            --text-color: #f5f6fa;
-            --header-border: #485460;
-            --day-bg: #353b48;
-            --day-border: #718093;
-            --form-bg: #2f3640;
+            --bg-color: #1a202c;
+            --card-color: #2d3748;
+            --text-color: #f7fafc;
+            --header-border: #4a5568;
+            --day-bg: #2d3748;
+            --day-border: #4a5568;
+            --form-bg: #1a202c;
         }
 
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); margin: 0; padding: 20px; color: var(--text-color); transition: background 0.3s, color 0.3s; }
-        .container { max-width: 1150px; margin: auto; background: var(--card-color); padding: 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg-color); margin: 0; padding: 20px; color: var(--text-color); transition: background 0.3s, color 0.3s; }
+        .container { max-width: 1280px; margin: auto; background: var(--card-color); padding: 25px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
         
-        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--header-border); padding-bottom: 15px; margin-bottom: 15px; flex-wrap: wrap; gap: 15px; }
-        h2 { color: var(--accent); margin: 0; display: flex; align-items: center; gap: 10px; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--header-border); padding-bottom: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        h2 { color: var(--accent); margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 700; }
         
-        .menu-toggle-btn { background: #fff0f3; border: 1px solid #ffd8d8; color: var(--accent); padding: 8px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .menu-toggle-btn { background: #fff0f3; border: 1px solid #ffd8d8; color: var(--accent); padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; }
 
         .sync-status { font-size: 11px; padding: 4px 8px; border-radius: 12px; font-weight: bold; }
         .sync-active { background: #e8f8f5; color: #2ecc71; }
 
         .header-right-area { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-        .profile-switch { display: flex; gap: 8px; background: #fff0f3; padding: 6px; border-radius: 10px; align-items: center; }
-        .profile-btn { border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; background: transparent; color: var(--accent); transition: 0.2s; }
+        .profile-switch { display: flex; gap: 6px; background: #fff0f3; padding: 4px; border-radius: 10px; align-items: center; }
+        .profile-btn { border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; background: transparent; color: var(--accent); transition: 0.2s; font-size: 13px; }
         .profile-btn.active { background: var(--accent); color: white; }
 
-        /* YENİ EKLENEN SAĞ ÜST SEVGİLİME NOT KUTUSU */
+        /* SEVGİLİME NOT KUTUSU */
         .quick-note-card {
             background: #fff0f3;
             border: 2px dashed var(--accent);
@@ -60,15 +65,9 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            max-width: 320px;
-            position: relative;
-            box-shadow: 0 2px 8px rgba(255,107,129,0.12);
+            max-width: 300px;
+            box-shadow: 0 2px 8px rgba(255,107,129,0.1);
         }
-        body.dark-mode .quick-note-card {
-            background: #2f3640;
-            border-color: #ff6b81;
-        }
-        .quick-note-icon { font-size: 20px; }
         .quick-note-content { display: flex; flex-direction: column; font-size: 12px; }
         .quick-note-title { font-weight: bold; color: var(--accent); font-size: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .quick-note-text { color: var(--text-color); font-style: italic; margin-top: 2px; word-break: break-word; }
@@ -91,72 +90,124 @@
         .feature-card { background: var(--form-bg); padding: 20px; border-radius: 12px; margin-bottom: 20px; }
         .feature-card h3 { color: var(--accent); margin-top: 0; }
 
-        /* SAYAÇ & KRONOMETRE */
-        .timer-container { text-align: center; padding: 20px; background: var(--form-bg); border-radius: 12px; }
-        .timer-clock { font-size: 42px; font-weight: bold; color: var(--accent); margin: 15px 0; }
-        .btn-timer-action { background: var(--accent); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-
         /* FORM VE TAHTA STİLLERİ */
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; background: var(--form-bg); padding: 15px; border-radius: 10px; margin-bottom: 20px; }
-        select, input, textarea { padding: 10px; border: 1px solid #ffd8d8; border-radius: 8px; font-size: 13px; outline: none; background: var(--card-color); color: var(--text-color); }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; background: var(--form-bg); padding: 15px; border-radius: 12px; margin-bottom: 20px; }
+        select, input, textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; background: var(--card-color); color: var(--text-color); }
         
-        .days-checkboxes { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; background: var(--card-color); padding: 10px; border-radius: 8px; border: 1px solid #ffe1e1; align-items: center; }
-        .days-checkboxes label { font-size: 13px; font-weight: 600; color: #555; cursor: pointer; display: flex; align-items: center; gap: 4px; }
-        body.dark-mode .days-checkboxes label { color: #aaa; }
+        .days-checkboxes { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; background: var(--card-color); padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; align-items: center; }
+        .days-checkboxes label { font-size: 13px; font-weight: 600; color: #475569; cursor: pointer; display: flex; align-items: center; gap: 4px; }
         
         .btn-add { grid-column: 1 / -1; background: var(--accent); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; transition: 0.2s; }
 
-        .weekly-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 25px; }
-        .day-column { background: var(--day-bg); border: 2px dashed var(--day-border); border-radius: 10px; padding: 10px; min-height: 280px; }
-        .day-header { text-align: center; font-weight: bold; padding: 8px; background: #ffeaa7; color: #d63031; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
+        /* HAFTALIK PROGRAM DÜZENİ (SAĞ GÖRSEL İLE BİREBİR) */
+        .weekly-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 20px; }
+        .day-column { background: var(--day-bg); border: 1px solid var(--day-border); border-radius: 12px; padding: 12px; min-height: 320px; display: flex; flex-direction: column; gap: 10px; }
+        .day-header { text-align: center; font-weight: 700; padding: 6px; color: #475569; border-bottom: 1px solid var(--day-border); margin-bottom: 4px; font-size: 14px; }
         
-        .task-card { background: var(--card-color); border-left: 5px solid var(--accent); padding: 10px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; font-size: 12px; cursor: grab; }
-        .task-card.youtube { border-left-color: #ff0000; }
-        .task-card.completed { background: #e8f8f5; border-left-color: #2ecc71 !important; }
-        body.dark-mode .task-card.completed { background: #1e3720; }
+        /* SAĞ TARAFTAKİ KART STİLİ */
+        .kopilot-card {
+            background: var(--card-color);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .kopilot-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .kopilot-card-title { font-weight: 700; font-size: 13px; color: var(--text-color); margin-bottom: 2px; }
+        .kopilot-card-sub { font-size: 11px; color: #64748b; }
+        
+        .kopilot-card-tags { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; flex-wrap: wrap; gap: 4px; }
+        .tag-ders { background: #6c5ce7; color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+        .tag-ders.ayt { background: #e74c3c; }
+        .tag-ders.fen { background: #0984e3; }
+        .tag-ders.bio { background: #00b894; }
+        
+        .card-time { font-size: 11px; color: #64748b; font-weight: 600; }
+        .card-progress { font-size: 11px; font-weight: 800; color: #20bf6b; background: #e8f8f5; padding: 2px 6px; border-radius: 6px; }
+        
+        .tag-type { background: #2d3436; color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; margin-top: 2px; }
 
-        .task-card .tag { display: inline-block; background: #fff0f3; color: var(--accent); padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-bottom: 4px; font-size: 10px; }
-        .task-card .kat-tag { display: inline-block; background: #eccc68; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 10px; margin-left: 4px; }
-        .yt-link-btn { display: inline-block; margin-top: 5px; color: #ff0000; text-decoration: none; font-weight: bold; font-size: 11px; }
+        .btn-add-day {
+            border: 2px dashed #cbd5e1;
+            background: transparent;
+            border-radius: 10px;
+            padding: 10px;
+            color: #94a3b8;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .btn-add-day:hover { border-color: var(--accent); color: var(--accent); background: #fff0f3; }
 
-        .btn-del { position: absolute; top: 5px; right: 5px; background: none; border: none; color: #b2bec3; cursor: pointer; font-weight: bold; font-size: 14px; }
+        /* SUMMARY BAR */
+        .summary-bar { margin-top: 20px; background: #334155; color: white; padding: 12px 20px; border-radius: 10px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+        .btn-clear { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold; }
 
-        .summary-bar { margin-top: 20px; background: #eccc68; color: white; padding: 12px 20px; border-radius: 10px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .btn-clear { background: #d63031; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        /* SOL TARAFTAKİ DETAY MODALI (GÖRSEL BİREBİR KOPYASI) */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 3000; padding: 15px; }
+        .sol-modal {
+            background: var(--card-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .sol-modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 15px; }
+        .sol-modal-title { font-size: 18px; font-weight: 800; color: #1e293b; margin: 0; }
+        .sol-modal-close { background: none; border: none; font-size: 20px; color: #64748b; cursor: pointer; font-weight: bold; }
 
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index: 1000; }
-        .modal { background: var(--card-color); padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-        .modal h3 { color: var(--accent); margin-top: 0; }
-        .modal input[type=range] { width: 100%; margin: 15px 0; }
-        .modal-close { background: var(--accent); color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .modal-info-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f8fafc; font-size: 13px; }
+        .modal-info-label { color: #94a3b8; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .modal-info-value { font-weight: 700; color: #334155; }
+        
+        .badge-type { background: #2d3436; color: white; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+        .badge-ders { background: #6c5ce7; color: white; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+        .badge-pct { background: #20bf6b; color: white; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
+        .badge-pct-orange { background: #ff9f43; color: white; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
 
-        /* TEST STİLLERİ */
-        .quiz-option { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0; border: 1px solid #ffd8d8; border-radius: 8px; background: var(--card-color); color: var(--text-color); cursor: pointer; font-size: 13px; font-weight: 600; transition: 0.2s; }
-        .quiz-option:hover { background: #fff0f3; }
-        .quiz-option.correct { background: #2ecc71 !important; color: white !important; border-color: #27ae60 !important; }
-        .quiz-option.wrong { background: #e74c3c !important; color: white !important; border-color: #c0392b !important; }
+        .btn-delete-task { background: none; border: none; color: #ef4444; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 10px 0; margin-top: 5px; }
 
-        /* AYLIK PLAN YENİ DÜZENİ */
+        /* GÜN BAZLI YÜZDELER (Pts, Slı, Çrş...) */
+        .days-pct-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 15px 0; text-align: center; }
+        .day-pct-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 2px; }
+        .day-pct-name { font-size: 11px; font-weight: 700; color: #64748b; }
+        .day-pct-val { font-size: 11px; font-weight: 800; color: #1e293b; margin-top: 2px; }
+
+        /* SEKMELER (İlerleme Ekle / Gün Değiştir) */
+        .modal-tabs { display: flex; border-bottom: 2px solid #f1f5f9; margin-top: 15px; }
+        .modal-tab-btn { border: none; background: none; padding: 8px 12px; font-weight: 700; font-size: 13px; color: #94a3b8; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+        .modal-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+        .tab-content { display: none; padding-top: 15px; }
+        .tab-content.active { display: block; }
+
+        .progress-box-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; }
+        .progress-box-title { font-weight: 700; font-size: 13px; color: #1e293b; margin-bottom: 10px; }
+        
+        .btn-save-progress { background: #1e293b; color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 10px; }
+
+        /* TEST, AYLIK & DİĞER STİLLER */
+        .quiz-option { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 8px; background: var(--card-color); color: var(--text-color); cursor: pointer; font-size: 13px; font-weight: 600; }
+        .quiz-option.correct { background: #2ecc71 !important; color: white !important; }
+        .quiz-option.wrong { background: #e74c3c !important; color: white !important; }
         .months-list { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
-        .month-card { background: var(--card-color); border: 2px solid var(--header-border); border-radius: 12px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-        .month-header { color: var(--accent); font-size: 16px; font-weight: bold; margin-bottom: 10px; border-bottom: 2px solid var(--form-bg); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-        
-        .month-input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; background: var(--form-bg); padding: 10px; border-radius: 8px; }
-        .month-input-grid button { background: var(--accent); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; white-space: nowrap; }
-        
-        .month-items-list { display: flex; flex-direction: column; gap: 6px; }
-        .month-item { background: var(--form-bg); padding: 10px 12px; border-radius: 6px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--accent); }
-        .month-item-del { background: none; border: none; color: #d63031; cursor: pointer; font-weight: bold; font-size: 16px; margin-left: 10px; }
-        .month-item-tag { display: inline-block; background: #fff0f3; color: var(--accent); padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-right: 6px; }
-        .month-item-duration { display: inline-block; background: #eccc68; color: white; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; margin-left: 6px; }
-
-        /* HATA DEFTERİ VE MEB KÖŞESİ STİLLERİ */
-        .canvas-container { position: relative; width: 100%; max-width: 500px; margin: 10px auto; border: 2px dashed var(--accent); border-radius: 10px; overflow: hidden; background: #fff; }
-        canvas { display: block; width: 100%; cursor: crosshair; }
-        .draw-tools { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 8px; flex-wrap: wrap; }
-        .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
-        .meb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
-        .meb-card { background: var(--card-color); border: 1px solid #ffd8d8; padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); }
+        .month-card { background: var(--card-color); border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; }
+        .month-header { color: var(--accent); font-size: 15px; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid var(--form-bg); padding-bottom: 6px; }
+        .month-input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; background: var(--form-bg); padding: 10px; border-radius: 8px; }
+        .month-input-grid button { background: var(--accent); color: white; border: none; padding: 8px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .month-item { background: var(--form-bg); padding: 8px 12px; border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     </style>
 </head>
 <body>
@@ -174,14 +225,8 @@
         <button class="menu-item" onclick="sayfaDegistir('yksRehberSayfasi')">🎯 YKS Rehberi & Mini Test</button>
         <button class="menu-item" onclick="sayfaDegistir('yksHedefSayfasi')">🎓 YKS 2027 & Hedefler</button>
         <button class="menu-item" onclick="sayfaDegistir('mebSayfasi')">📖 MEB & ÖSYM Özel Köşesi</button>
-        <button class="menu-item" onclick="sayfaDegistir('soruSayfasi')">📸 İnteraktif Hata Defteri</button>
-        <button class="menu-item" onclick="sayfaDegistir('sayacSayfasi')">⏱️ Çalışma Sayacı</button>
-        <button class="menu-item" onclick="sayfaDegistir('skorSayfasi')">🏆 Tatlı Yarış Panosu</button>
-        <button class="menu-item" onclick="sayfaDegistir('netSayfasi')">📚 Deneme Net Takibi</button>
-        <button class="menu-item" onclick="sayfaDegistir('muzikSayfasi')">🎵 Odaklanma Sesleri</button>
         <button class="menu-item" onclick="sayfaDegistir('notlarSayfasi')">💌 Motivasyon Notları</button>
         <button class="menu-item" onclick="toggleDarkMode()">🌙 Gece Modu</button>
-        <button class="menu-item" onclick="toggleFullScreen()">⛶ Tam Ekran</button>
     </div>
 </div>
 
@@ -199,13 +244,13 @@
                 <button class="profile-btn" id="btnSevgili" onclick="profilDegistir('sevgili')">🤍 Sevgilimin Programı</button>
             </div>
 
-            <!-- YENİ EKLENEN SAĞ ÜST SEVGİLİME NOT KUTUSU -->
+            <!-- SAĞ ÜST SEVGİLİME NOT KUTUSU -->
             <div class="quick-note-card">
-                <span class="quick-note-icon">💌</span>
+                <span style="font-size:18px;">💌</span>
                 <div class="quick-note-content">
                     <div class="quick-note-title">
                         <span>Sevgilime Not:</span>
-                        <button class="btn-edit-note" onclick="hizliNotDuzenle()" title="Notu Düzenle">✏️ Düzenle</button>
+                        <button class="btn-edit-note" onclick="hizliNotDuzenle()">✏️ Düzenle</button>
                     </div>
                     <span class="quick-note-text" id="quickNoteDisplay">Yükleniyor...</span>
                 </div>
@@ -215,6 +260,9 @@
     
     <!-- 1. SEKME: ANA SAYFA & HAFTALIK TAHTA -->
     <div id="anaSayfa" class="page-section active">
+        <h3 style="margin-top:0; color:#1e293b;">Bu Haftaki Programım</h3>
+        
+        <!-- ÖDEV EKLEME FORMU -->
         <div class="form-grid">
             <select id="seviye" onchange="mufredatGuncelle()">
                 <option value="TYT">TYT</option>
@@ -222,286 +270,194 @@
             </select>
             
             <select id="kategori">
-                <option value="Soru Bankası">📚 Soru Bankası</option>
-                <option value="Konu Çalışması">📖 Konu Çalışması</option>
-                <option value="YouTube Kampı">▶️ YouTube Kampı</option>
-                <option value="Tekrar">🔄 Tekrar</option>
+                <option value="Soru">📚 Soru</option>
                 <option value="Deneme">📝 Deneme</option>
+                <option value="Konu">▶️ Konu Anlatımı</option>
+                <option value="Günlük">🔄 Günlük</option>
             </select>
 
-            <!-- DERS - KONU - HOCA SEÇİM ALANLARI -->
-            <select id="dersSelect" onchange="konulariYukle()">
-                <!-- JS İLE DOLACAK -->
-            </select>
+            <select id="dersSelect" onchange="konulariYukle()"></select>
+            <select id="konuSelect"></select>
+            <select id="hocaSelect"></select>
 
-            <select id="konuSelect">
-                <!-- JS İLE DOLACAK -->
-            </select>
+            <!-- İŞLER KİTABEVİ POPÜLER YAYINLAR -->
+            <select id="yayinSelect" onchange="kitaplariYukle()"></select>
+            <select id="kitapSelect"></select>
 
-            <select id="hocaSelect">
-                <!-- JS İLE DOLACAK -->
-            </select>
-
-            <!-- YAYIN VE KİTAP SEÇİM ALANLARI -->
-            <select id="yayinSelect" onchange="kitaplariYukle()">
-                <!-- JS İLE DOLACAK -->
-            </select>
-
-            <select id="kitapSelect">
-                <!-- JS İLE DOLACAK -->
-            </select>
-
-            <input type="number" id="toplamBirim" placeholder="Test / Video Sayısı" min="1">
-            <input type="number" id="birimSüre" placeholder="1 Test/Video Kaç Dk?" value="15" min="1">
-            <input type="text" id="ytUrl" placeholder="YouTube Linki (Opsiyonel)">
+            <input type="number" id="toplamBirim" placeholder="Soru / Test / Deneme Sayısı" min="1">
+            <input type="number" id="birimSüre" placeholder="Tahmini Süre (Dk)" value="30" min="1">
             
             <div class="days-checkboxes">
-                <span style="font-size: 13px; font-weight: bold; color: var(--accent);">Dağıtılacak Günler:</span>
-                <label><input type="checkbox" value="Pazartesi"> Pzt</label>
-                <label><input type="checkbox" value="Salı"> Sal</label>
-                <label><input type="checkbox" value="Çarşamba"> Çar</label>
-                <label><input type="checkbox" value="Perşembe"> Per</label>
-                <label><input type="checkbox" value="Cuma"> Cuma</label>
-                <label><input type="checkbox" value="Cumartesi"> Cmt</label>
-                <label><input type="checkbox" value="Pazar"> Paz</label>
+                <span style="font-size: 13px; font-weight: bold; color: var(--accent);">Günün Seç:</span>
+                <label><input type="checkbox" value="Pazartesi"> Pts</label>
+                <label><input type="checkbox" value="Salı"> Slı</label>
+                <label><input type="checkbox" value="Çarşamba"> Çrş</label>
+                <label><input type="checkbox" value="Perşembe"> Prş</label>
+                <label><input type="checkbox" value="Cuma"> Cma</label>
+                <label><input type="checkbox" value="Cumartesi"> Cts</label>
+                <label><input type="checkbox" value="Pazar"> Pzr</label>
             </div>
 
-            <button class="btn-add" onclick="gorevEkle()">Programıma Ekle ve Kaydet</button>
+            <button class="btn-add" onclick="gorevEkle()">Programıma Ödev Ekle</button>
         </div>
 
+        <!-- ÖZET BARI -->
         <div class="summary-bar">
-            <span id="toplamOzet">Haftalık Toplam: 0 Görev (~0 Saat)</span>
-            <span id="ilerlemeYuzde" style="background: white; color: var(--accent); padding: 4px 10px; border-radius: 6px;">İlerleme: %0</span>
-            <button class="btn-clear" onclick="tumunuTemizle()">Bu Profili Sıfırla</button>
+            <span id="toplamOzet">Haftalık Toplam: 0 Ödev (~0 Saat)</span>
+            <span id="ilerlemeYuzde" style="background: white; color: #1e293b; padding: 4px 10px; border-radius: 6px;">İlerleme: %0</span>
+            <button class="btn-clear" onclick="tumunuTemizle()">Tümünü Temizle</button>
         </div>
 
+        <!-- HAFTALIK TAHTA (SAĞ GÖRSELLE BİREBİR) -->
         <div class="weekly-board" id="haftalikTahta"></div>
     </div>
 
-    <!-- 2. SEKME: AYLARA GÖRE DERS & KONU PLANLAMA (GÜNCELLENMİŞ ALT ALTA DETAYLI SEÇİM) -->
+    <!-- 2. SEKME: AYLIK PLANLAMA -->
     <div id="planlamaSayfasi" class="page-section">
         <div class="feature-card">
             <h3>📅 Aylara Göre Çalışma & Konu Planlaması</h3>
-            <p style="font-size: 12px; color: #666; margin-bottom:15px;">Her ay için TYT/AYT seçip ders, konu ve kaç günde biteceğini ekleyebilirsin aşkım!</p>
-            
-            <div id="aylikPlanlarContainer" class="months-list">
-                <!-- JS İLE 12 AY ALT ALTA OTOMATİK OLUŞACAK -->
-            </div>
+            <div id="aylikPlanlarContainer" class="months-list"></div>
         </div>
     </div>
 
-    <!-- 3. SEKME: YKS REHBERİ & MİNİ TEST -->
+    <!-- 3. SEKME: YKS REHBERİ -->
     <div id="yksRehberSayfasi" class="page-section">
         <div class="feature-card">
-            <h3>💡 YKS Çalışma Taktikleri & Rehber</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; font-size: 13px;">
-                <div style="background: var(--card-color); padding: 10px; border-radius: 8px; border-left: 4px solid var(--accent);">
-                    <b>📌 Paragraf & Problem Mola Vermez!</b><br>Her gün aksatmadan en az 20 Paragraf + 10 Problem çözülmeli.
-                </div>
-                <div style="background: var(--card-color); padding: 10px; border-radius: 8px; border-left: 4px solid #eccc68;">
-                    <b>🔄 Yanlış Defteri Tut!</b><br>Yapılamayan soruları 'Zor Sorular' kısmına mutlaka ekleyip haftalık tekrar et.
-                </div>
-                <div style="background: var(--card-color); padding: 10px; border-radius: 8px; border-left: 4px solid #2ecc71;">
-                    <b>⏱️ Süreli Çözüm Alışkanlığı:</b><br>Test çözerken Pomodoro veya kronometre kullanarak zaman yönetimini geliştir.
-                </div>
-            </div>
-        </div>
-
-        <div class="feature-card">
-            <h3>📝 ÖSYM Çıkmış & Benzer Soru Pratiği</h3>
-            <p style="font-size: 12px; color: #666;">Bilgilerini taze tutmak için minik bir soru testi!</p>
-            <div id="quizContainer">
-                <div style="margin-bottom: 15px;">
-                    <span id="quizDersTag" class="tag" style="font-size: 12px;">TYT Türkçe</span>
-                    <h4 id="quizSoruMetni" style="margin: 10px 0; font-size: 15px; color: var(--text-color);">Soru yükleniyor...</h4>
-                </div>
-                <div id="quizSecenekler"></div>
-                <div id="quizSonuc" style="margin-top: 15px; font-weight: bold; font-size: 14px;"></div>
-                <button class="btn-add" style="margin-top: 15px; width: auto; padding: 8px 20px;" onclick="sonrakiSoru()">Sonraki Soruya Geç ➡️</button>
-            </div>
+            <h3>💡 YKS Çalışma Taktikleri</h3>
+            <p style="font-size:13px;">Her gün düzenli 20 Paragraf + 10 Problem çözmeyi unutma aşkım!</p>
         </div>
     </div>
 
-    <!-- 4. SEKME: YKS 2027 & HEDEFLER -->
+    <!-- 4. SEKME: YKS HEDEFLER -->
     <div id="yksHedefSayfasi" class="page-section">
-        <div class="feature-card" style="text-align: center;">
-            <h3>🎯 YKS 2027 Geri Sayım</h3>
-            <div id="yksCountdown" style="font-size: 32px; font-weight: bold; color: var(--accent); margin: 15px 0;">0 Gün 0 Saat 0 Dk</div>
-            <p style="color: #666; font-size: 13px;">Geleceğin burada şekilleniyor, pes etmek yok!</p>
-        </div>
-        
         <div class="feature-card">
             <h3>🎓 Üniversite & Bölüm Hedeflerimiz</h3>
-            <p style="font-size:12px; color:#666; margin-bottom:15px;">Aşağıya kendi hayal ettiğiniz hedefleri yazıp kaydedebilirsiniz aşkım! ✨</p>
-            
-            <div style="margin-bottom: 15px;">
-                <label style="font-weight: bold; color: var(--accent); display:block; margin-bottom:5px;">👑 Senin Hedefin:</label>
-                <input type="text" id="hedefBenInput" placeholder="Senin Üniversite ve Bölüm Hedefin..." style="width: 95%;">
-            </div>
-
-            <div style="margin-bottom: 15px;">
-                <label style="font-weight: bold; color: #3498db; display:block; margin-bottom:5px;">🤍 Sevgilinin Hedefi:</label>
-                <input type="text" id="hedefSevgiliInput" placeholder="Sevgilinin Üniversite ve Bölüm Hedefin..." style="width: 95%;">
-            </div>
-
+            <input type="text" id="hedefBenInput" placeholder="Senin Hedefin..." style="width: 95%; margin-bottom:10px;">
+            <input type="text" id="hedefSevgiliInput" placeholder="Sevgilinin Hedefi..." style="width: 95%; margin-bottom:10px;">
             <button class="btn-add" onclick="hedefleriKaydet()">Hedefleri Kaydet 💖</button>
         </div>
     </div>
 
-    <!-- 5. MEB & ÖSYM ÖZEL KÖŞESİ -->
+    <!-- 5. SEKME: MEB & ÖSYM -->
     <div id="mebSayfasi" class="page-section">
         <div class="feature-card">
-            <h3>📚 MEB Konu Özetleri & Çıkmış Sorular Bankası</h3>
-            <p style="font-size:12px; color:#666;">Resmi MEB müfredatı özetleri, ÖSYM çıkmış soruları ve ikiz soru pratikleri!</p>
-
-            <div class="meb-grid">
-                <div class="meb-card">
-                    <b>📖 MEB Konu Özetleri</b>
-                    <p style="font-size:11px; color:#666;">Kazanım bazlı hızlı özet notları.</p>
-                    <a href="https://ogmmateryal.eba.gov.tr/" target="_blank" class="yt-link-btn">➡️ OGM Materyal'e Git</a>
-                </div>
-                <div class="meb-card">
-                    <b>📝 MEB Mini Denemeler</b>
-                    <p style="font-size:11px; color:#666;">MEB'in yayınladığı online denemeler.</p>
-                    <a href="https://ogmmateryal.eba.gov.tr/yks-kamptestleri" target="_blank" class="yt-link-btn">➡️ MEB Denemelere Bak</a>
-                </div>
-                <div class="meb-card">
-                    <b>🎓 ÖSYM Çıkmış Sorular</b>
-                    <p style="font-size:11px; color:#666;">Son yılların TYT ve AYT arşivleri.</p>
-                    <a href="https://www.osym.gov.tr" target="_blank" class="yt-link-btn">➡️ ÖSYM Arşivine Git</a>
-                </div>
-                <div class="meb-card">
-                    <b>👯 İkiz Sorular (Benzer Pratik)</b>
-                    <p style="font-size:11px; color:#666;">Çıkmış soruların mantığında ikiz sorular.</p>
-                    <button class="draw-btn" style="margin-top:5px;" onclick="ikizSoruGoster()">İkiz Soru Çöz ✨</button>
-                </div>
-            </div>
-            
-            <div id="ikizSoruAlani" style="display:none; margin-top:15px; padding:15px; background:var(--card-color); border-radius:8px; border:2px dashed var(--accent);">
-                <h4 style="color:var(--accent); margin-top:0;">✨ Günün ÖSYM İkiz Sorusu (Matematik)</h4>
-                <p style="font-size:13px;"><b>Soru:</b> Bir veri grubundaki sayılar küçükten büyüğe sıralandığında veri sayısı tek ise ortadaki sayıya medyan denir. Sayı dizisi: 3, 5, 8, x, 12, 15. Bu veri dizisinin medyanı 9 olduğuna göre x kaçtır?</p>
-                <button class="draw-btn" onclick="alert('Çözüm: Sayı adedi 6 (çift). Medyan ortadaki iki sayının ortalamasıdır: (8 + x) / 2 = 9 => 8 + x = 18 => x = 10 olur!')">Çözümü Göster 💡</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 6. SEKME: İNTERAKTİF HATA DEFTERİ -->
-    <div id="soruSayfasi" class="page-section">
-        <div class="feature-card">
-            <h3>📸 Fotoğraflı & Çizimli Hata Defteri</h3>
-            <input type="text" id="soruDers" placeholder="Ders & Konu (ör: Mat - Permütasyon)" style="width:95%; margin-bottom:10px;">
-            <textarea id="soruNot" placeholder="Soru hakkındaki notların veya hatan..." style="width:95%; height:50px; margin-bottom:10px;"></textarea>
-            
-            <div style="margin-bottom:10px;">
-                <label style="font-weight:bold; font-size:12px; display:block; margin-bottom:4px;">📷 Soru Fotoğrafı Yükle:</label>
-                <input type="file" id="soruFotoInput" accept="image/*" onchange="resimYukleCanvas(event)">
-            </div>
-
-            <!-- ÇİZİM ALANI -->
-            <div class="canvas-container" id="canvasWrap" style="display:none;">
-                <canvas id="drawCanvas"></canvas>
-            </div>
-            <div class="draw-tools" id="drawTools" style="display:none;">
-                <span>Renk:</span>
-                <input type="color" id="drawColor" value="#ff0000" style="padding:0; width:30px; height:30px; border:none; cursor:pointer;">
-                <button class="draw-btn" onclick="canvasTemizle()">🔄 Temizle</button>
-            </div>
-
-            <button class="btn-add" style="margin-top:15px;" onclick="fotoSoruEkle()">Soruyu Hata Defterine Kaydet 📌</button>
-            <div id="soruListesi" style="margin-top:15px; display:flex; flex-direction:column; gap:12px;"></div>
-        </div>
-    </div>
-
-    <!-- 7. SEKME: ÇALIŞMA SAYACI -->
-    <div id="sayacSayfasi" class="page-section">
-        <div class="timer-container">
-            <h3>⏱️ Odaklanma Sayacı (Pomodoro)</h3>
-            <div style="margin-bottom: 15px;">
-                <label style="font-weight: bold;">Çalışma Süresi (Dk): </label>
-                <input type="number" id="customTimerInput" value="25" min="1" max="180" style="width: 60px; text-align: center;">
-                <button class="btn-timer-action" onclick="setCustomTimer()">Ayarla</button>
-            </div>
-            <div class="timer-clock" id="timerClockDisplay">25:00</div>
-            <div style="display:flex; justify-content:center; gap:10px;">
-                <button class="btn-timer-action" onclick="startCustomTimer()">▶️ Başlat</button>
-                <button class="btn-timer-action" style="background:#e74c3c;" onclick="pauseCustomTimer()">⏸️ Durdur</button>
-                <button class="btn-timer-action" style="background:#7f8c8d;" onclick="resetCustomTimer()">🔄 Sıfırla</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 8. SEKME: TATLI YARIŞ PANOSU -->
-    <div id="skorSayfasi" class="page-section">
-        <div class="feature-card">
-            <h3>🏆 Haftalık Başarı Kıyaslaması</h3>
-            <p>Bu haftaki ders tamamlama oranlarınız:</p>
-            <div style="margin-bottom: 15px;">
-                <b>👑 Sen: <span id="skorBen">%0</span></b>
-                <div style="background:#ddd; border-radius:10px; height:15px; overflow:hidden;">
-                    <div id="barBen" style="background:var(--accent); width:0%; height:100%; transition:0.5s;"></div>
-                </div>
-            </div>
-            <div>
-                <b>🤍 Sevgilin: <span id="skorSevgili">%0</span></b>
-                <div style="background:#ddd; border-radius:10px; height:15px; overflow:hidden;">
-                    <div id="barSevgili" style="background:#3498db; width:0%; height:100%; transition:0.5s;"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 9. SEKME: DENEME NET TAKİBİ -->
-    <div id="netSayfasi" class="page-section">
-        <div class="feature-card">
-            <h3>📚 Deneme Net Kaydı</h3>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap:10px; margin-bottom:10px;">
-                <select id="netTür"><option>TYT</option><option>AYT</option></select>
-                <input type="number" id="netTurkce" placeholder="Türkçe/Edeb">
-                <input type="number" id="netMat" placeholder="Matematik">
-                <input type="number" id="netSos" placeholder="Sosyal">
-                <input type="number" id="netFen" placeholder="Fen">
-            </div>
-            <button class="btn-add" onclick="netEkle()">Neti Kaydet 📝</button>
-            <div id="netListesi" style="margin-top:15px; display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-    </div>
-
-    <!-- 10. SEKME: ODAKLANMA SESLERİ -->
-    <div id="muzikSayfasi" class="page-section">
-        <div class="feature-card" style="text-align:center;">
-            <h3>🎵 Arkaplan Çalışma Sesleri</h3>
-            <p>Ders çalışırken odaklanmana yardımcı olacak playlistler:</p>
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
-                <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" class="btn-timer-action" style="text-decoration:none;">🎧 Lo-Fi Study Music</a>
-                <a href="https://www.youtube.com/watch?v=mPZkdNF6084" target="_blank" class="btn-timer-action" style="background:#34495e; text-decoration:none;">🌧️ Yağmur Sesi</a>
-                <a href="https://www.youtube.com/watch?v=4vIQON2fDWM" target="_blank" class="btn-timer-action" style="background:#e67e22; text-decoration:none;">📖 Kütüphane Sesi</a>
-            </div>
+            <h3>📖 MEB & ÖSYM Resmi Kaynaklar</h3>
+            <p>MEB OGM Materyal ve ÖSYM çıkmış sorularını inceleyebilirsin.</p>
         </div>
     </div>
 
     <!-- 11. SEKME: MOTİVASYON NOTLARI -->
     <div id="notlarSayfasi" class="page-section">
-        <div class="feature-card" style="text-align: center;">
+        <div class="feature-card">
             <h3>💌 Canlı Motivasyon Notları</h3>
-            <textarea id="notInput" placeholder="Mesajını yaz aşkım..." style="width: 90%; height: 70px; margin-bottom: 10px;"></textarea><br>
-            <button class="btn-add" style="width: auto; padding: 8px 25px;" onclick="notGonder()">Mesajı Gönder 🌸</button>
-            <div id="notlarListesi" style="margin-top: 20px; text-align: left; display: flex; flex-direction: column; gap: 10px;"></div>
+            <textarea id="notInput" placeholder="Mesajını yaz aşkım..." style="width: 95%; height: 60px; margin-bottom: 10px;"></textarea>
+            <button class="btn-add" style="width: auto; padding: 8px 20px;" onclick="notGonder()">Mesajı Gönder 🌸</button>
+            <div id="notlarListesi" style="margin-top: 15px;"></div>
         </div>
     </div>
-
 </div>
 
-<!-- MODAL PANARİ -->
-<div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-        <h3>Ne kadarını tamamladın aşkım?</h3>
-        <p id="modalTaskName" style="font-weight: bold; font-size: 14px; color: #555;"></p>
-        <p style="font-size: 18px; color: var(--accent); font-weight: bold;">
-            Tamamlanan: <span id="modalVal">0</span> / <span id="modalMax">0</span>
-        </p>
-        <input type="range" id="modalRange" min="0" oninput="modalSliderChange(this.value)">
-        <br>
-        <button class="modal-close" onclick="modalKapat()">Tamamdır</button>
+<!-- SOL TARAFTAKİ ÖDEV DETAY VE İLERLEME MODALI (GÖRSEL BİREBİR TASARIMI) -->
+<div class="modal-overlay" id="solModalOverlay">
+    <div class="sol-modal">
+        <div class="sol-modal-header">
+            <h3 class="sol-modal-title" id="mTitle">Deneme Çözme</h3>
+            <button class="sol-modal-close" onclick="modalKapat()">✕</button>
+        </div>
+
+        <div class="modal-info-row">
+            <span class="modal-info-label">🏷️ Ödev Tipi</span>
+            <span class="badge-type" id="mType">Deneme</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label"># Ders</span>
+            <span class="badge-ders" id="mDers">TYT - Matematik</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">📖 Yayın</span>
+            <span class="modal-info-value" id="mYayin">345</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">🔢 Miktar</span>
+            <span class="modal-info-value" id="mMiktar">1 deneme</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">⏱️ Tahmini Süre</span>
+            <span class="modal-info-value" id="mSure">1sa 10dk</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">📅 Günlük İlerleme</span>
+            <span class="badge-pct-orange" id="mGunlukIlerleme">%10</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">☑️ Toplam İlerleme</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge-pct" id="mToplamIlerleme">%100</span>
+                <button onclick="ilerlemeSifirla()" style="background:none; border:none; color:#64748b; font-size:11px; cursor:pointer; font-weight:bold;">🔄 Sıfırla</button>
+            </div>
+        </div>
+
+        <button class="btn-delete-task" onclick="seciliGoreviSil()">
+            🗑️ <span id="mSilGunText">Salı</span> gününden bu ödevi kaldır
+        </button>
+
+        <!-- HAFTALIK GÜN BAZLI İLERLEME YÜZDELERİ -->
+        <div class="days-pct-grid">
+            <div class="day-pct-box"><div class="day-pct-name">Pts</div><div class="day-pct-val" id="pct-Pazartesi">%0</div></div>
+            <div class="day-pct-box"><div class="day-pct-name">Slı</div><div class="day-pct-val" id="pct-Salı">%0</div></div>
+            <div class="day-pct-box"><div class="day-pct-name">Çrş</div><div class="day-pct-val" id="pct-Çarşamba">%0</div></div>
+            <div class="day-pct-box"><div class="day-pct-name">Prş</div><div class="day-pct-val" id="pct-Perşembe">%0</div></div>
+            <div class="day-pct-box"><div class="day-pct-name">Cma</div><div class="day-pct-val" id="pct-Cuma">%0</div></div>
+            <div class="day-pct-box"><div class="day-pct-name">Cts</div><div class="day-pct-val" id="pct-Cumartesi">%0</div></div>
+            <div class="day-pct-box"><div class="day-pct-name">Pzr</div><div class="day-pct-val" id="pct-Pazar">%0</div></div>
+        </div>
+
+        <!-- SEKMELER -->
+        <div class="modal-tabs">
+            <button class="modal-tab-btn active" onclick="tabDegistir('tabIlerleme', this)">İlerleme Ekle</button>
+            <button class="modal-tab-btn" onclick="tabDegistir('tabGun', this)">Gün Değiştir</button>
+        </div>
+
+        <!-- TAB 1: İLERLEME EKLE -->
+        <div id="tabIlerleme" class="tab-content active">
+            <div class="progress-box-card">
+                <div class="progress-box-title">Yeni İlerleme Ekle</div>
+                <div style="font-size:12px; color:#64748b; margin-bottom:8px;" id="mIlerlemeGunText">Salı günü için yeni ilerleme ekleyin.</div>
+                
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:11px; font-weight:700; color:#475569; display:block;">Gün:</label>
+                    <select id="ilerlemeGunSelect" style="width:100%; font-weight:bold;"></select>
+                </div>
+
+                <div style="font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">
+                    Eklenecek Yüzde: <span id="sliderValDisplay" style="color:var(--accent);">+%50</span>
+                </div>
+                <input type="range" id="modalSlider" min="0" max="100" value="50" style="width:100%;" oninput="document.getElementById('sliderValDisplay').innerText = '+%' + this.value">
+
+                <button class="btn-save-progress" onclick="ilerlemeKaydet()">Ekle & Kaydet</button>
+            </div>
+        </div>
+
+        <!-- TAB 2: GÜN DEĞİŞTİR -->
+        <div id="tabGun" class="tab-content">
+            <div class="progress-box-card">
+                <div class="progress-box-title">Ödevi Başka Güne Taşı</div>
+                <div style="margin-bottom:10px;">
+                    <label style="font-size:11px; font-weight:700; color:#475569; display:block;">Yeni Gün Seçin:</label>
+                    <select id="yeniGunTargetSelect" style="width:100%; font-weight:bold;">
+                        <option value="Pazartesi">Pazartesi</option>
+                        <option value="Salı">Salı</option>
+                        <option value="Çarşamba">Çarşamba</option>
+                        <option value="Perşembe">Perşembe</option>
+                        <option value="Cuma">Cuma</option>
+                        <option value="Cumartesi">Cumartesi</option>
+                        <option value="Pazar">Pazar</option>
+                    </select>
+                </div>
+                <button class="btn-save-progress" style="background:var(--accent);" onclick="gunuTasi()">Günü Değiştir</button>
+            </div>
+        </div>
+
     </div>
 </div>
 
@@ -514,231 +470,75 @@ const firebaseConfig = {
   projectId: "kopilot-v16",
   storageBucket: "kopilot-v16.firebasestorage.app",
   messagingSenderId: "386587888795",
-  appId: "1:386587888795:web:6f4ef1fba8923f4546ca3e",
-  measurementId: "G-LXVRB56P50"
+  appId: "1:386587888795:web:6f4ef1fba8923f4546ca3e"
 };
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
 const gunler = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
-const aylar = [
-    "Ocak ❄️", "Şubat ❄️", "Mart 🌸", "Nisan 🌸", "Mayıs 🌸", "Haziran ☀️",
-    "Temmuz ☀️", "Ağustos ☀️", "Eylül 🍂", "Ekim 🍂", "Kasım 🍂", "Aralık ❄️"
-];
-
 let aktifProfil = 'ben';
 let localProgramData = [];
 
-// YAYIN VE POPÜLER KİTAP VERİ TABANI
+// İŞLER KİTABEVİ POPÜLER KAYNAKLAR VE YAYINLAR (GENİŞ LİSTE)
 const yayinlarData = {
-    "345 Yayınları": [
-        "TYT Matematik Soru Bankası", "AYT Matematik Soru Bankası", "TYT Türkçe Soru Bankası", 
-        "TYT Fizik Soru Bankası", "AYT Fizik Soru Bankası", "TYT Kimya Soru Bankası", "AYT Kimya Soru Bankası",
-        "TYT Biyoloji Soru Bankası", "AYT Biyoloji Soru Bankası", "TYT Fen Denemeleri", "TYT Matematik Denemeleri"
-    ],
-    "Bilgi Sarmal": [
-        "TYT Matematik Soru Bankası", "AYT Matematik Soru Bankası", "TYT Paragraf Soru Bankası", 
-        "TYT Problem Soru Bankası", "TYT Türkçe Soru Bankası", "TYT-AYT Geometri Soru Bankası",
-        "TYT Fizik Soru Bankası", "AYT Fizik Soru Bankası", "TYT Kimya Soru Bankası", "AYT Kimya Soru Bankası",
-        "TYT Biyoloji Soru Bankası", "AYT Biyoloji Soru Bankası", "TYT Tarih / Coğrafya Soru Bankaları"
-    ],
-    "Barış Yayınları": [
-        "Barış Çelenk TYT Matematik Soru Bankası", "Barış Çelenk AYT Matematik Soru Bankası",
-        "Barış Yayınları Geometri Soru Bankası", "Barış Yayınları Türev-İntegral Fasikülü",
-        "Barış Yayınları Trigonometri Fasikülü", "Barış Yayınları AYT Matematik Denemeleri"
-    ],
-    "Acil Yayınları": [
-        "Acil Matematik TYT Soru Bankası", "Acil Matematik AYT Soru Bankası",
-        "Acil Geometri Soru Bankası", "Acil Matematik İlaç Serisi (TYT-AYT)",
-        "Acil Trigonometri Fasikülü", "Acil Limit-Türev-İntegral Fasikülü", "Acil Rejenerasyon Denemeleri"
-    ],
-    "3D Yayınları": [
-        "3D TYT Matematik Soru Bankası", "3D AYT Matematik Soru Bankası", "3D TYT-AYT Geometri Soru Bankası",
-        "3D TYT Türkçe Soru Bankası", "3D TYT Fizik Soru Bankası", "3D AYT Fizik Soru Bankası",
-        "3D TYT Kimya Soru Bankası", "3D AYT Kimya Soru Bankası", "3D TYT Biyoloji Soru Bankası", "3D Simülasyon Denemeleri"
-    ],
-    "Orijinal Yayınları": [
-        "Orijinal TYT Matematik Soru Bankası", "Orijinal AYT Matematik Soru Bankası",
-        "Orijinal Geometri Soru Bankası", "Orijinal Mikro Orijinal TYT Matematik",
-        "Orijinal Trigonometri / LTİ Fasikülleri", "Orijinal AYT Matematik Denemeleri"
-    ],
-    "Apotemi Yayınları": [
-        "Apotemi Trigonometri Fasikülü", "Apotemi Türev Fasikülü", "Apotemi İntegral Fasikülü",
-        "Apotemi Limit-Süreklilik Fasikülü", "Apotemi Fonksiyonlar Fasikülü", "Apotemi Problem Fasikülü",
-        "Apotemi Modern Fizik Fasikülü", "Apotemi Sistemler (Biyoloji) Fasikülü", "Apotemi TYT Fen Denemeleri"
-    ],
-    "KR Akademi": [
-        "Poster Notlar Serisi (TYT-AYT)", "Hızlı Tekrar Soru Bankaları",
-        "YKS Haritalarla Coğrafya / Tarih", "Özel Ders Konu Anlatım Föyü"
-    ],
-    "Mert Hoca Yayınları": [
-        "70 Günde TYT Matematik Kampı Video Ders Kitabı", "42 Günde AYT Matematik Kampı Video Ders Kitabı",
-        "60 Günde Geometri Kampı Video Ders Kitabı", "Efişinado Testleri Soru Bankası"
-    ],
-    "Eyüp B. Yayınları": [
-        "Eyüp B. TYT Matematik Video Ders Kitabı", "Eyüp B. AYT Matematik Video Ders Kitabı",
-        "Eyüp B. Geometri Video Ders Kitabı", "Eyüp B. 3D VDD Matematik Notları"
-    ],
-    "Orbital Yayınları": [
-        "Orbital TYT Kimya Soru Bankası", "Orbital AYT Kimya Soru Bankası",
-        "Orbital Kimya Özet Notlar & Denemeler"
-    ],
-    "Ferrum (Yakup Hoca)": [
-        "Ferrum TYT Kimya Video Ders Notları", "Ferrum AYT Kimya Video Ders Notları",
-        "Ferrum Kimya Soru Bankası & Kamp Föyü"
-    ],
-    "Palme Yayınları": [
-        "Palme TYT Biyoloji Soru Bankası", "Palme AYT Biyoloji Soru Bankası",
-        "Palme TYT Kimya Soru Bankası", "Palme AYT Kimya Soru Bankası",
-        "Palme TYT-AYT Fizik Soru Bankaları"
-    ],
-    "Biyotik Yayınları": [
-        "Biyotik TYT Biyoloji Soru Bankası", "Biyotik AYT Biyoloji Soru Bankası",
-        "Biyotik Biyoloji Deneme Bankası"
-    ],
-    "Biyoanaliz Yayınları": [
-        "Biyoanaliz TYT Biyoloji Soru Bankası", "Biyoanaliz AYT Biyoloji Soru Bankası",
-        "Biyoanaliz Biyoloji Özet Kamp Föyü"
-    ],
-    "Diğer / Özel": ["Özel Soru Bankası", "Fasikül", "Deneme Sınavı", "Yaprak Test"]
+    "345 Yayınları": ["345 TYT Matematik", "345 AYT Matematik", "345 TYT Türkçe", "345 TYT Fizik", "345 AYT Fizik", "345 TYT Kimya", "345 AYT Biyoloji", "345 TYT Fen Denemeleri"],
+    "Bilgi Sarmal": ["Bilgi Sarmal TYT Matematik", "Bilgi Sarmal AYT Matematik", "Bilgi Sarmal Paragraf", "Bilgi Sarmal Problem", "Bilgi Sarmal Türkçe", "Bilgi Sarmal Geometri", "Bilgi Sarmal TYT Fizik"],
+    "3D Yayınları": ["3D TYT Matematik", "3D AYT Matematik", "3D Geometri", "3D TYT Türkçe", "3D Branş Denemeleri", "3D VDD Matematik"],
+    "Orijinal Yayınları": ["Orijinal TYT Matematik", "Orijinal AYT Matematik", "Orijinal Geometri", "Orijinal Mikro TYT", "Orijinal LTİ Fasikülü"],
+    "Barış Yayınları": ["Barış Çelenk TYT Matematik", "Barış Çelenk AYT Matematik", "Barış Geometri", "Barış Türev-İntegral Fasikülü"],
+    "Apotemi Yayınları": ["Apotemi Trigonometri", "Apotemi Türev", "Apotemi İntegral", "Apotemi Problem", "Apotemi Sistemler", "Apotemi TYT Fen Denemeleri"],
+    "Acil Yayınları": ["Acil TYT Matematik", "Acil AYT Matematik", "Acil Geometri", "Acil İlaç Serisi"],
+    "Mert Hoca Yayınları": ["70 Günde TYT Matematik", "42 Günde AYT Matematik", "60 Günde Geometri", "Efişinado Testleri"],
+    "Eyüp B. Yayınları": ["Eyüp B. TYT Matematik VDD", "Eyüp B. AYT Matematik VDD", "Eyüp B. Geometri VDD"],
+    "Aydın Yayınları": ["Aydın TYT Kimya", "Aydın AYT Kimya", "Aydın TYT-AYT Fizik"],
+    "Biyotik Yayınları": ["Biyotik TYT Biyoloji", "Biyotik AYT Biyoloji", "Biyotik Denemeleri"],
+    "Orbital Yayınları": ["Orbital TYT Kimya", "Orbital AYT Kimya"],
+    "KR Akademi": ["Poster Notlar Serisi", "Haritalarla Coğrafya", "YKS Soru Bankası"],
+    "Karekök Yayınları": ["Karekök Sıfır Matematik", "Karekök AYT Matematik"],
+    "Paraf Yayınları": ["Paraf TYT Matematik", "Paraf Z-Takım"],
+    "Hız ve Renk": ["Hız ve Renk Paragraf", "Hız ve Renk Problem", "Hız ve Renk TYT Fizik"],
+    "Limit Yayınları": ["Limit Edebiyat El Kitabı", "Limit Türkçe Soru Bankası"],
+    "VIP Yayınları": ["VIP Fizik Fasikülleri", "VIP TYT Fen"],
+    "Diğer / Özel": ["Deneme Deposu", "Yaprak Test", "Fasikül"]
 };
 
-// MÜFREDAT VE HOCA VERİ TABANI
+// MÜFREDAT VERİSİ
 const mufredatData = {
     TYT: {
-        "Türkçe": [
-            "Sözcükte Anlam", "Cümlede Anlam", "Paragrafta Anlam", "Anlatım Biçimleri", "Ses Bilgisi", 
-            "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı", "Sözcük Türleri", "Edat-Bağlaç-Ünlem", 
-            "Fiil-Ek Fiil", "Fiilimsi", "Fiilde Çatı", "Cümlenin Öğeleri", "Cümle Türleri", "Anlatım Bozuklukları", "Deyim ve Atasözü"
-        ],
-        "Matematik": [
-            "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB-EKOK", "Rasyonel Sayılar-Ondalık Sayılar", 
-            "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran Orantı", 
-            "Denklem Çözme", "Problemler", "Kümeler-Kartezyen Çarpımı", "Fonksiyonlar", "Permütasyon", "Kombinasyon", 
-            "Binom", "Olasılık", "İstatistik", "2. Dereceden Denklemler", "Karmaşık Sayılar", "Polinomlar", "Mantık", "Veri Analizi"
-        ],
-        "Geometri": [
-            "Doğruda ve Üçgende Açılar", "Üçgende Açı-Kenar Bağıntıları", "Üçgende Benzerlik", "Üçgende Açıortay-Kenarortay", 
-            "Dik Üçgen", "İkizkenar Üçgen", "Eşkenar Üçgen", "Üçgende Alan", "Çokgenler", "Dörtgenler", "Yamuk-Paralelkenar", 
-            "Eşkenar Dörtgen", "Dikdörtgen", "Kare", "Deltoid", "Çemberde Açı", "Çemberde Uzunluk", "Dairenin Çevresi ve Alanı", 
-            "Doğrunun Analitik İncelenmesi", "Çemberin Analitik İncelenmesi", "Katı Cisimler (Prizma, Küp, Piramit, Silindir, Koni, Küre)"
-        ],
-        "Fizik": [
-            "Fizik Bilimine Giriş", "Madde ve Özellikleri", "Kuvvet ve Hareket", "İş, Güç ve Enerji", "Isı, Sıcaklık ve Genleşme", 
-            "Basınç", "Kaldırma Kuvveti", "Elektrik ve Manyetizma", "Dalgalar", "Optik"
-        ],
-        "Kimya": [
-            "Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", 
-            "Kimyanın Temel Kanunları ve Kimyasal Hesaplamalar", "Karışımlar", "Asitler-Bazlar ve Tuzlar", "Kimya Her Yerde"
-        ],
-        "Biyoloji": [
-            "Yaşam Bilimi Biyoloji", "Hücre", "Canlılar Dünyası", "Hücre Bölünmeleri ve Üreme", "Kalıtımın Genel İlkeleri", 
-            "Ekosistem Ekolojisi ve Güncel Çevre Sorunları"
-        ],
-        "Tarih": [
-            "Tarih Bilimine Giriş", "Uygarlığın Doğuşu ve İlk Uygarlıklar", "İlk Türk Devletleri", "İslam Tarihi ve Uygarlığı", 
-            "Türk-İslam Devletleri", "Türklerin İslamiyeti Kabulü", "Türkiye Tarihi", "Beylikten Devlete (1300-1453)", 
-            "Dünya Gücü: Osmanlı Devleti", "Osmanlı Duraklama Dönemi", "Gerileme Devri (1699-1792)", "Arayış Yılları (17. Yüzyıl)", 
-            "Avrupa ve Osmanlı Devleti (18. Yüzyıl)", "En Uzun Yüzyıl (1800-1922)", "20. Yüzyıl Başlarında Osmanlı Devleti", 
-            "1. Dünya Savaşı - Milli Mücadeleye Hazırlık", "Kurtuluş Savaşında Cepheler", "Türk İnkılabı", "Atatürkçülük ve İlkeleri", "Türk Dış Politikası"
-        ],
-        "Coğrafya": [
-            "İnsan ve Doğa", "Dünyanın Şekli ve Hareketleri", "Coğrafi Konum", "Harita Bilgisi", "Atmosfer ve Sıcaklık", "İklimler", 
-            "Basınç ve Rüzgarlar", "Nem, Yağış ve Buharlaşma", "İç Kuvvetler / Dış Kuvvetler", "Su-Toprak ve Bitkiler", 
-            "Nüfus-Göç-Yerleşme", "Türkiye'nin Yer Şekilleri", "Ekonomik Faaliyetler", "Bölgeler ve Ülkeler", "Uluslararası Ulaşım Hatları", "Çevre ve Toplum", "Doğal Afetler"
-        ],
-        "Felsefe": [
-            "Felsefenin Alanı", "Bilgi Felsefesi", "Bilim Felsefesi", "Varlık Felsefesi", "Ahlak Felsefesi", "Siyaset Felsefesi", "Sanat Felsefesi", "Din Felsefesi"
-        ],
-        "Din Kültürü": [
-            "İnsan ve Din (İnanç)", "İbadet", "Hz. Muhammed'in Hayatı", "Vahiy ve Akıl", "İslam Düşüncesi ve Yorumu", "İslamda Değerler, Sanat ve Laiklik", "Yaşayan Dinler"
-        ]
+        "Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme-Bölünebilme", "EBOB-EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü-Köklü", "Problemler(tümü)", "Kümeler", "Fonksiyonlar", "Permütasyon-Kombinasyon", "Olasılık"],
+        "Geometri": ["Doğruda-Üçgende Açılar", "Özel Üçgenler", "Üçgende Alan", "Çokgenler-Dörtgenler", "Çember-Daire", "Karma TYT Geometri", "Analitik Geometri", "Katı Cisimler"],
+        "Türkçe": ["Paragraf", "Sözcükte-Cümlede Anlam", "Yazım-Noktalama", "Dil Bilgisi", "Ses-Yapı Bilgisi"],
+        "Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Kuvvet ve Hareket", "İş, Güç ve Enerji", "Isı Sıcaklık", "Elektrik-Optik"],
+        "Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler", "Maddenin Halleri", "Asit-Baz-Tuz"],
+        "Biyoloji": ["Canlıların Ortak Özellikleri", "Hücre", "Canlılar Dünyası", "Kalıtım", "Ekosistem"]
     },
     AYT: {
-        "Matematik": [
-            "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB-EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", 
-            "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran Orantı", "Denklem Çözme", "Problemler", 
-            "Kümeler", "Kartezyen Çarpım", "Mantık", "Fonksiyonlar", "Polinomlar", "2.Dereceden Denklemler", "Permütasyon ve Kombinasyon", 
-            "Binom ve Olasılık", "İstatistik", "Karmaşık Sayılar", "2.Dereceden Eşitsizlikler", "Parabol", "Trigonometri", "Logaritma", "Diziler", "Limit", "Türev", "İntegral"
-        ],
-        "Geometri": [
-            "Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "Dik Üçgende Trigonometrik Bağıntılar", "İkizkenar ve Eşkenar Üçgen", 
-            "Üçgende Alanlar", "Üçgende Açıortay Bağıntıları", "Üçgende Kenarortay Bağıntıları", "Üçgende Eşlik ve Benzerlik", 
-            "Üçgende Açı-Kenar Bağıntıları", "Çokgenler", "Dörtgenler", "Yamuk", "Paralelkenar", "Eşkenar Dörtgen - Deltoid", "Dikdörtgen", 
-            "Çemberde Açılar", "Çemberde Uzunluk", "Daire", "Prizmalar", "Piramitler", "Küre", "Koordinat Düzlemi ve Noktanın Analitiği", 
-            "Doğrunun Analitiği", "Tekrar Eden, Dönen ve Yansıyan Şekiller", "Dönüşümlerle Geometri", "Trigonometri", "Çemberin Analitiği"
-        ],
-        "Fizik": [
-            "Vektörler", "Kuvvet, Tork ve Denge", "Kütle Merkezi", "Basit Makineler", "Hareket", "Newton'un Hareket Yasaları", 
-            "İş, Güç ve Enerji I", "Atışlar", "İtme ve Momentum", "Elektrik Alan ve Potansiyel", "Paralel Levhalar ve Sığa", 
-            "Manyetik Alan ve Manyetik Kuvvet", "İndüksiyon, Alternatif Akım ve Transformatörler", "Çembersel Hareket", 
-            "Kütle Çekim ve Kepler Yasaları", "Basit Harmonik Hareket", "Dalga Mekaniği ve Elektromanyetik Dalgalar", "Atom Modelleri", 
-            "Büyük Patlama ve Radyoaktivite", "Modern Fizik", "Modern Fiziğin Teknolojideki Uygulamaları"
-        ],
-        "Kimya": [
-            "Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük", "Kimyasal Tepkimelerde Enerji", "Tepkimelerde Hız ve Denge", 
-            "Kimya ve Elektrik", "Karbon Kimyası", "Organik Kimya", "Enerji Kaynakları ve Bilimsel Gelişmeler"
-        ],
-        "Biyoloji": [
-            "Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket Sistemi", "Sindirim Sistemi", 
-            "Dolaşım ve Bağışıklık Sistemi", "Solunum Sistemi", "Üriner Sistem", "Üreme Sistemi ve Embriyonik Gelişim", 
-            "Komünite ve Popülasyon Ekolojisi", "Nükleik Asitler", "Genetik Şifre ve Protein Sentezi", "Canlılık ve Enerji", 
-            "Fotosentez ve Kemosentez", "Hücresel Solunum", "Bitki Biyolojisi", "Canlılar ve Çevre"
-        ]
+        "Matematik": ["Polinomlar", "2. Dereceden Denklemler", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit", "Türev", "İntegral"],
+        "Geometri": ["Analitik Geometri", "Çemberin Analitiği", "Dönüşümler", "Katı Cisimler"],
+        "Fizik": ["Vektörler-Kuvvet", "Atışlar", "İtme-Momentum", "Elektrik-Manyetizma", "Çembersel Hareket", "Modern Fizik"],
+        "Kimya": ["Modern Atom", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Enerji-Hız", "Denge", "Organik Kimya"],
+        "Biyoloji": ["İnsan Fizyolojisi", "Endokrin Sistem", "Nervous System", "Bitki Biyolojisi", "Genco-Protein Sentezi", "Bitki Biyolojisi"]
     }
 };
 
 const hocaData = {
-    "Matematik": ["Mert Hoca 📐", "Eyüp B. 🧠", "Rehber Matematik 🚀", "Bıyıklı Matematik 👨🏻‍🌾", "Tunç Kurt ✏️", "Laptü Matematik 🎯", "Kendi Çözümüm / Diğer"],
-    "Geometri": ["Kenan Kara 📐", "Eyüp B. 🧠", "Mert Hoca 📏", "Kendi Çözümüm / Diğer"],
-    "Fizik": ["Özcan Aykın ⚡", "VIP Fizik 🚀", "Fizikle Barış 🧲", "Altuğ Güneş 💡", "Kendi Çözümüm / Diğer"],
-    "Kimya": ["Ferrum 🧪", "Görkem Şahin 🔬", "Kimyasal Gelişmeler 👨‍🔬", "Mesut Hoca 🧬", "Kendi Çözümüm / Diğer"],
-    "Biyoloji": ["Betül Biyoloji 🌿", "Dr. Biyoloji 🧬", "Selin Hoca 🍃", "Biosem 🔬", "Kendi Çözümüm / Diğer"],
-    "Türkçe": ["Aker Kartal 📚", "Rüştü Hoca 📖", "Kadir Gümüş ✍️", "Kendi Çözümüm / Diğer"],
-    "Tarih": ["Ramazan Yetgin 📜", "Saddet Hoca 🏛️", "Aydın Yüce 🏹", "Kendi Çözümüm / Diğer"],
-    "Coğrafya": ["Yunus Hoca 🌍", "Coğrafyanın Kodları 🗺️", "Engin Eraydın 🏔️", "Kendi Çözümüm / Diğer"],
-    "Felsefe": ["Canan Hoca 💭", "Felsefe Atölyesi 🧠", "Kendi Çözümüm / Diğer"],
-    "Din Kültürü": ["Rüştü Hoca 📖", "Kendi Çözümüm / Diğer"]
+    "Matematik": ["Mert Hoca", "Eyüp B.", "Rehber Matematik", "Bıyıklı Matematik", "Kendi Çözümüm"],
+    "Geometri": ["Kenan Kara", "Eyüp B.", "Mert Hoca"],
+    "Fizik": ["Özcan Aykın", "VIP Fizik", "Fizikle Barış"],
+    "Kimya": ["Ferrum", "Görkem Şahin", "Kimyasal Gelişmeler"],
+    "Biyoloji": ["Betül Biyoloji", "Dr. Biyoloji / Selin Hoca", "Biosem"],
+    "Türkçe": ["Aker Kartal", "Rüştü Hoca", "Kadir Gümüş"]
 };
 
-// SAĞ ÜST SEVGİLİME NOT DÜZENLEME MANTIĞI
-function hizliNotDuzenle() {
-    const mevcut = document.getElementById('quickNoteDisplay').innerText;
-    const yeniNot = prompt("Sevgiline iletmek istediğin notu yaz aşkım: 💕", mevcut === "Henüz not eklenmedi..." ? "" : mevcut);
-    
-    if (yeniNot !== null && yeniNot.trim() !== "") {
-        db.ref('hizliNot').set({
-            mesaj: yeniNot.trim(),
-            yazan: aktifProfil === 'ben' ? '👑 Sen' : '🤍 Sevgilin',
-            tarih: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
-        });
-    }
-}
-
-// SAĞ ÜST NOTU CANLI DİNLE
-db.ref('hizliNot').on('value', (snap) => {
-    const val = snap.val();
-    const display = document.getElementById('quickNoteDisplay');
-    if (val && val.mesaj) {
-        display.innerText = `"${val.mesaj}"`;
-        display.title = `Yazan: ${val.yazan} (${val.tarih})`;
-    } else {
-        display.innerText = "Henüz not eklenmedi...";
-    }
-});
-
-// DERS - KONU - HOCA SEÇİM DİNAMİK YÜKLEME
+// MÜFREDAT DOLDURMA
 function mufredatGuncelle() {
     const seviye = document.getElementById('seviye').value;
     const dersSelect = document.getElementById('dersSelect');
     dersSelect.innerHTML = '';
-
-    const dersler = Object.keys(mufredatData[seviye]);
-    dersler.forEach(d => {
+    Object.keys(mufredatData[seviye]).forEach(d => {
         dersSelect.innerHTML += `<option value="${d}">${d}</option>`;
     });
-
     konulariYukle();
     yayinlariYukle();
 }
@@ -752,25 +552,21 @@ function konulariYukle() {
     konuSelect.innerHTML = '';
     hocaSelect.innerHTML = '';
 
-    const konular = mufredatData[seviye][ders] || ["Genel Konu"];
-    konular.forEach(k => {
+    (mufredatData[seviye][ders] || ["Genel Konu"]).forEach(k => {
         konuSelect.innerHTML += `<option value="${k}">${k}</option>`;
     });
 
-    const hocalar = hocaData[ders] || ["YouTube Kanalı / Hoca Seç", "Kendi Çözümüm / Diğer"];
-    hocalar.forEach(h => {
+    (hocaData[ders] || ["Hoca Seçiniz", "Kendi Çözümüm"]).forEach(h => {
         hocaSelect.innerHTML += `<option value="${h}">${h}</option>`;
     });
 }
 
 function yayinlariYukle() {
     const yayinSelect = document.getElementById('yayinSelect');
-    yayinSelect.innerHTML = '<option value="">📚 Yayın Seçiniz...</option>';
-    
+    yayinSelect.innerHTML = '<option value="">📖 Yayın Seç...</option>';
     Object.keys(yayinlarData).forEach(y => {
         yayinSelect.innerHTML += `<option value="${y}">${y}</option>`;
     });
-
     kitaplariYukle();
 }
 
@@ -778,504 +574,15 @@ function kitaplariYukle() {
     const yayin = document.getElementById('yayinSelect').value;
     const kitapSelect = document.getElementById('kitapSelect');
     kitapSelect.innerHTML = '';
-
-    if (!yayin) {
-        kitapSelect.innerHTML = '<option value="Özel Kaynak">📖 Önce Yayın Seçiniz</option>';
-        return;
-    }
-
-    const kitaplar = yayinlarData[yayin] || ["Özel Kitap / Fasikül"];
-    kitaplar.forEach(k => {
+    if(!yayin) { kitapSelect.innerHTML = '<option value="Özel Kaynak">Önce Yayın Seç</option>'; return; }
+    (yayinlarData[yayin] || ["Özel Kitap"]).forEach(k => {
         kitapSelect.innerHTML += `<option value="${k}">${k}</option>`;
     });
 }
 
-// SAYFA İLK AÇILIŞINDA YÜKLE
 mufredatGuncelle();
 
-// MENU VE SAYFA GEÇİŞLERİ
-function toggleSidebar() {
-    const sb = document.getElementById('sidebar');
-    const overlay = document.getElementById('sidebarOverlay');
-    sb.classList.toggle('open');
-    overlay.style.display = sb.classList.contains('open') ? 'block' : 'none';
-}
-
-function sayfaDegistir(sayfaId) {
-    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-    document.getElementById(sayfaId).classList.add('active');
-    toggleSidebar();
-    if(sayfaId === 'skorSayfasi') skorGuncelle();
-    if(sayfaId === 'yksRehberSayfasi') quizSoruYukle();
-}
-
-function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
-function toggleFullScreen() {
-    if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(() => {}); }
-    else { document.exitFullscreen().catch(() => {}); }
-}
-
-// YKS GERİ SAYIM
-function updateYksTimer() {
-    const yksDate = new Date('June 20, 2027 10:00:00').getTime();
-    const now = new Date().getTime();
-    const diff = yksDate - now;
-
-    if(diff > 0) {
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        document.getElementById('yksCountdown').innerText = `${days} Gün ${hours} Saat ${mins} Dk`;
-    }
-}
-setInterval(updateYksTimer, 1000);
-updateYksTimer();
-
-// MEB İKİZ SORU GÖSTERİMİ
-function ikizSoruGoster() {
-    const el = document.getElementById('ikizSoruAlani');
-    el.style.display = el.style.display === 'none' ? 'block' : 'none';
-}
-
-// CANVAS VE RESİM YÜKLEME KARALAMA MANTIĞI
-let canvas, ctx, currentImg = null;
-let isDrawing = false;
-
-function initCanvas() {
-    canvas = document.getElementById('drawCanvas');
-    ctx = canvas.getContext('2d');
-
-    canvas.addEventListener('mousedown', startDrawing);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('mouseup', stopDrawing);
-
-    canvas.addEventListener('touchstart', (e) => { startDrawing(e.touches[0]); e.preventDefault(); });
-    canvas.addEventListener('touchmove', (e) => { draw(e.touches[0]); e.preventDefault(); });
-    canvas.addEventListener('touchend', stopDrawing);
-}
-
-function resimYukleCanvas(e) {
-    const file = e.target.files[0];
-    if(!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(event) {
-        currentImg = new Image();
-        currentImg.onload = function() {
-            document.getElementById('canvasWrap').style.display = 'block';
-            document.getElementById('drawTools').style.display = 'flex';
-            if(!canvas) initCanvas();
-
-            canvas.width = currentImg.width > 500 ? 500 : currentImg.width;
-            canvas.height = (currentImg.height * canvas.width) / currentImg.width;
-            ctx.drawImage(currentImg, 0, 0, canvas.width, canvas.height);
-        }
-        currentImg.src = event.target.result;
-    }
-    reader.readAsDataURL(file);
-}
-
-function getCanvasPos(evt) {
-    const rect = canvas.getBoundingClientRect();
-    return {
-        x: evt.clientX - rect.left,
-        y: evt.clientY - rect.top
-    };
-}
-
-function startDrawing(e) {
-    isDrawing = true;
-    const pos = getCanvasPos(e);
-    ctx.beginPath();
-    ctx.moveTo(pos.x, pos.y);
-}
-
-function draw(e) {
-    if(!isDrawing) return;
-    const pos = getCanvasPos(e);
-    ctx.lineTo(pos.x, pos.y);
-    ctx.strokeStyle = document.getElementById('drawColor').value;
-    ctx.lineWidth = 3;
-    ctx.stroke();
-}
-
-function stopDrawing() { isDrawing = false; }
-
-function canvasTemizle() {
-    if(currentImg && ctx) {
-        ctx.clearRect(0,0, canvas.width, canvas.height);
-        ctx.drawImage(currentImg, 0, 0, canvas.width, canvas.height);
-    }
-}
-
-// FOTOĞRAFLI HATA DEFTERİ KAYIT
-function fotoSoruEkle() {
-    const ders = document.getElementById('soruDers').value;
-    const not = document.getElementById('soruNot').value;
-    let imgData = canvas && document.getElementById('canvasWrap').style.display !== 'none' ? canvas.toDataURL() : null;
-
-    if(!ders && !not && !imgData) return;
-
-    db.ref('sorular/' + aktifProfil).push({ ders, not, img: imgData });
-    
-    document.getElementById('soruDers').value = '';
-    document.getElementById('soruNot').value = '';
-    document.getElementById('soruFotoInput').value = '';
-    if(document.getElementById('canvasWrap')) document.getElementById('canvasWrap').style.display = 'none';
-    if(document.getElementById('drawTools')) document.getElementById('drawTools').style.display = 'none';
-}
-
-db.ref('sorular/' + aktifProfil).on('value', (snap) => {
-    const list = document.getElementById('soruListesi');
-    list.innerHTML = '';
-    const data = snap.val();
-    if(data) {
-        Object.keys(data).reverse().forEach(k => {
-            const i = data[k];
-            list.innerHTML += `<div style="background:var(--card-color); padding:12px; border-radius:8px; border-left:4px solid #e67e22;">
-                <b>${i.ders || 'Ders Belirtilmedi'}</b><br>
-                <span>${i.not || ''}</span>
-                ${i.img ? `<br><img src="${i.img}" style="max-width:100%; margin-top:8px; border-radius:6px; border:1px solid #ddd;">` : ''}
-            </div>`;
-        });
-    }
-});
-
-// AYLARA GÖRE PLANLAMA MANTIĞI (DETAYLI SEÇİMLİ YENİ DÜZEN)
-function aylikTurGuncelle(safeAyId) {
-    const turEl = document.getElementById(`aylikTur_${safeAyId}`);
-    const dersEl = document.getElementById(`aylikDers_${safeAyId}`);
-    if(!turEl || !dersEl) return;
-
-    const secilenTur = turEl.value;
-    dersEl.innerHTML = '';
-    
-    const dersler = Object.keys(mufredatData[secilenTur]);
-    dersler.forEach(d => {
-        dersEl.innerHTML += `<option value="${d}">${d}</option>`;
-    });
-
-    aylikKonuGuncelle(safeAyId);
-}
-
-function aylikKonuGuncelle(safeAyId) {
-    const turEl = document.getElementById(`aylikTur_${safeAyId}`);
-    const dersEl = document.getElementById(`aylikDers_${safeAyId}`);
-    const konuEl = document.getElementById(`aylikKonu_${safeAyId}`);
-    if(!turEl || !dersEl || !konuEl) return;
-
-    const secilenTur = turEl.value;
-    const secilenDers = dersEl.value;
-    konuEl.innerHTML = '';
-
-    const konular = mufredatData[secilenTur][secilenDers] || ["Genel Konu"];
-    konular.forEach(k => {
-        konuEl.innerHTML += `<option value="${k}">${k}</option>`;
-    });
-}
-
-function aylikPlanEkle(ayAdi) {
-    const safeAyId = ayAdi.replace(/[^a-zA-Z0-9]/g, "_");
-    
-    const tur = document.getElementById(`aylikTur_${safeAyId}`).value;
-    const ders = document.getElementById(`aylikDers_${safeAyId}`).value;
-    const konu = document.getElementById(`aylikKonu_${safeAyId}`).value;
-    const gunSayisi = document.getElementById(`aylikGun_${safeAyId}`).value;
-
-    if(!gunSayisi || gunSayisi < 1) {
-        alert("Lütfen kaç günde biteceğini belirt aşkım!");
-        return;
-    }
-
-    db.ref('aylikPlanlar/' + aktifProfil).push({
-        ay: ayAdi,
-        tur,
-        ders,
-        konu,
-        gunSayisi: parseInt(gunSayisi)
-    });
-
-    document.getElementById(`aylikGun_${safeAyId}`).value = '';
-}
-
-function aylikPlanSil(id) {
-    db.ref('aylikPlanlar/' + aktifProfil + '/' + id).remove();
-}
-
-function aylikPlanlariCiz(data) {
-    const container = document.getElementById('aylikPlanlarContainer');
-    container.innerHTML = '';
-
-    aylar.forEach(ay => {
-        const safeAyId = ay.replace(/[^a-zA-Z0-9]/g, "_");
-        
-        let itemsHtml = '';
-        if (data) {
-            Object.keys(data).forEach(k => {
-                if (data[k].ay === ay) {
-                    const item = data[k];
-                    itemsHtml += `
-                        <div class="month-item">
-                            <div>
-                                <span class="month-item-tag">${item.tur || 'TYT'}</span>
-                                <b>${item.ders}:</b> ${item.konu}
-                                <span class="month-item-duration">⏳ ${item.gunSayisi} Günde Bitiş</span>
-                            </div>
-                            <button class="month-item-del" onclick="aylikPlanSil('${k}')">✕</button>
-                        </div>
-                    `;
-                }
-            });
-        }
-
-        container.innerHTML += `
-            <div class="month-card">
-                <div class="month-header">${ay}</div>
-                <div class="month-input-grid">
-                    <select id="aylikTur_${safeAyId}" onchange="aylikTurGuncelle('${safeAyId}')">
-                        <option value="TYT">TYT</option>
-                        <option value="AYT">AYT</option>
-                    </select>
-
-                    <select id="aylikDers_${safeAyId}" onchange="aylikKonuGuncelle('${safeAyId}')">
-                        <!-- JS DOLDURACAK -->
-                    </select>
-
-                    <select id="aylikKonu_${safeAyId}">
-                        <!-- JS DOLDURACAK -->
-                    </select>
-
-                    <input type="number" id="aylikGun_${safeAyId}" placeholder="Kaç Günde Bitecek?" min="1">
-
-                    <button onclick="aylikPlanEkle('${ay}')">+ Konu Ekle</button>
-                </div>
-                <div class="month-items-list">
-                    ${itemsHtml || '<span style="font-size:12px; color:#aaa; font-style:italic;">Henüz bu aya özel bir plan eklenmedi.</span>'}
-                </div>
-            </div>
-        `;
-    });
-
-    // Her ay için dinamik select listelerini başlat
-    aylar.forEach(ay => {
-        const safeAyId = ay.replace(/[^a-zA-Z0-9]/g, "_");
-        aylikTurGuncelle(safeAyId);
-    });
-}
-
-function aylikPlanDinle() {
-    db.ref('aylikPlanlar/' + aktifProfil).on('value', (snap) => {
-        aylikPlanlariCiz(snap.val());
-    });
-}
-
-// MİNİ TEST & QUIZ SİSTEMİ
-const ornekSorular = [
-    {
-        ders: "TYT Türkçe (Dil Bilgisi)",
-        soru: "Aşağıdaki cümlelerin hangisinde ögelerin dizilişi 'Özne - Nesne - Yüklem' şeklindedir?",
-        secenekler: [
-            "A) Baharın gelişiyle ağaçlar yeşillendi.",
-            "B) Küçük kız, elindeki oyuncağı sıkıca tutuyordu.",
-            "C) Öğretmenimiz, bu zor konuyu detaylarıyla anlattı.",
-            "D) Yolcular otobüsün gelmesini sabırsızlıkla beklediler."
-        ],
-        dogru: 1,
-        aciklama: "B şıkkında: Küçük kız (Özne), elindeki oyuncağı (Nesne), sıkıca (Zarf T.), tutuyordu (Yüklem)."
-    },
-    {
-        ders: "TYT Matematik (Problem)",
-        soru: "Bir kasanın ağırlığı boşken x kg, 2/5'i elma doluyken y kg'dır. Kasanın tamamı elma doluyken ağırlığı kaç kg olur?",
-        secenekler: [
-            "A) (5y - 3x) / 2",
-            "B) (5y - 2x) / 2",
-            "C) 5y - 2x",
-            "D) 5y + x"
-        ],
-        dogru: 0,
-        aciklama: "Sadece elmanın 2/5'i = y - x ise, tamamı = (y - x) * 5/2. Kasa ile beraber toplam = (5y - 3x) / 2 olur."
-    },
-    {
-        ders: "TYT Tarih (Tarih ve Zaman)",
-        soru: "Tarihte bilinen ilk yazılı antlaşma olan Kadeş Antlaşması hangi iki devlet arasında imzalanmıştır?",
-        secenekler: [
-            "A) Sümerler - Babil",
-            "B) Hititler - Mısır",
-            "C) Asurlar - Persler",
-            "D) Frigler - Lidyalılar"
-        ],
-        dogru: 1,
-        aciklama: "Kadeş Antlaşması MÖ 1280 yılında Mısır ve Hititler arasında yapılmıştır."
-    }
-];
-
-let mevcutSoruIndex = 0;
-
-function quizSoruYukle() {
-    const q = ornekSorular[mevcutSoruIndex];
-    document.getElementById('quizDersTag').innerText = q.ders;
-    document.getElementById('quizSoruMetni').innerText = q.soru;
-    document.getElementById('quizSonuc').innerText = '';
-    
-    const secenekDiv = document.getElementById('quizSecenekler');
-    secenekDiv.innerHTML = '';
-
-    q.secenekler.forEach((s, idx) => {
-        secenekDiv.innerHTML += `<button class="quiz-option" onclick="cevapKontrol(${idx}, this)">${s}</button>`;
-    });
-}
-
-function cevapKontrol(secilenIndex, btn) {
-    const q = ornekSorular[mevcutSoruIndex];
-    const tumButonlar = document.querySelectorAll('.quiz-option');
-    tumButonlar.forEach(b => b.disabled = true);
-
-    if (secilenIndex === q.dogru) {
-        btn.classList.add('correct');
-        document.getElementById('quizSonuc').innerHTML = `<span style="color:#2ecc71;">🎉 Tebrikler Aşkım! Doğru Cevap!</span><br><small style="color:#666;">${q.aciklama}</small>`;
-    } else {
-        btn.classList.add('wrong');
-        tumButonlar[q.dogru].classList.add('correct');
-        document.getElementById('quizSonuc').innerHTML = `<span style="color:#e74c3c;">❌ Üzülme Aşkım, Doğru Cevap Yeşil Olan!</span><br><small style="color:#666;">${q.aciklama}</small>`;
-    }
-}
-
-function sonrakiSoru() {
-    mevcutSoruIndex = (mevcutSoruIndex + 1) % ornekSorular.length;
-    quizSoruYukle();
-}
-
-// HEDEFLERİ CANLI KAYDETME VE DİNLEME
-function hedefleriKaydet() {
-    const benHedef = document.getElementById('hedefBenInput').value;
-    const sevgiliHedef = document.getElementById('hedefSevgiliInput').value;
-    
-    db.ref('yksHedefler').set({
-        ben: benHedef,
-        sevgili: sevgiliHedef
-    }, (err) => {
-        if(!err) alert("Hedefler başarıyla kaydedildi aşkım! 💖");
-    });
-}
-
-db.ref('yksHedefler').on('value', (snap) => {
-    const val = snap.val();
-    if(val) {
-        if(val.ben) document.getElementById('hedefBenInput').value = val.ben;
-        if(val.sevgili) document.getElementById('hedefSevgiliInput').value = val.sevgili;
-    }
-});
-
-// SAYAÇ MANTIĞI
-let customTimerInterval = null;
-let customTimeLeft = 25 * 60;
-let isCustomTimerRunning = false;
-
-function setCustomTimer() {
-    const mins = parseInt(document.getElementById('customTimerInput').value) || 25;
-    customTimeLeft = mins * 60;
-    updateClockDisplay();
-}
-
-function updateClockDisplay() {
-    let m = Math.floor(customTimeLeft / 60);
-    let s = customTimeLeft % 60;
-    document.getElementById('timerClockDisplay').innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
-}
-
-function startCustomTimer() {
-    if (isCustomTimerRunning) return;
-    isCustomTimerRunning = true;
-    customTimerInterval = setInterval(() => {
-        if (customTimeLeft > 0) {
-            customTimeLeft--;
-            updateClockDisplay();
-        } else {
-            clearInterval(customTimerInterval);
-            isCustomTimerRunning = false;
-            alert("Tebrikler aşkım! Süren doldu, harika bir çalışma oldu 🎉");
-        }
-    }, 1000);
-}
-
-function pauseCustomTimer() { clearInterval(customTimerInterval); isCustomTimerRunning = false; }
-function resetCustomTimer() { pauseCustomTimer(); setCustomTimer(); }
-
-// SKOR KIYASLAMA
-function skorGuncelle() {
-    db.ref('programlar').once('value', (snap) => {
-        const data = snap.val() || {};
-        ['ben', 'sevgili'].forEach(p => {
-            const pData = data[p] || [];
-            let tot = 0, comp = 0;
-            pData.forEach(i => { tot += i.toplam; comp += (i.tamamlanan || 0); });
-            const pct = tot > 0 ? Math.round((comp / tot) * 100) : 0;
-            if(p === 'ben') {
-                document.getElementById('skorBen').innerText = `%${pct}`;
-                document.getElementById('barBen').style.width = `${pct}%`;
-            } else {
-                document.getElementById('skorSevgili').innerText = `%${pct}`;
-                document.getElementById('barSevgili').style.width = `${pct}%`;
-            }
-        });
-    });
-}
-
-// DENEME NETLERİ
-function netEkle() {
-    const tur = document.getElementById('netTür').value;
-    const turkce = parseFloat(document.getElementById('netTurkce').value) || 0;
-    const mat = parseFloat(document.getElementById('netMat').value) || 0;
-    const sos = parseFloat(document.getElementById('netSos').value) || 0;
-    const fen = parseFloat(document.getElementById('netFen').value) || 0;
-    const toplam = turkce + mat + sos + fen;
-
-    db.ref('netler/' + aktifProfil).push({ tur, turkce, mat, sos, fen, toplam, tarih: new Date().toLocaleDateString() });
-}
-
-db.ref('netler/' + aktifProfil).on('value', (snap) => {
-    const list = document.getElementById('netListesi');
-    list.innerHTML = '';
-    const data = snap.val();
-    if(data) {
-        Object.keys(data).reverse().forEach(k => {
-            const i = data[k];
-            list.innerHTML += `<div style="background:var(--card-color); padding:10px; border-radius:8px; border-left:4px solid var(--accent);">
-                <b>${i.tur} (${i.tarih})</b> - Toplam Net: <b style="color:var(--accent);">${i.toplam}</b><br>
-                <small>Tr/Ed: ${i.turkce} | Mat: ${i.mat} | Sos: ${i.sos} | Fen: ${i.fen}</small>
-            </div>`;
-        });
-    }
-});
-
-// MOTİVASYON NOTLARI
-function notGonder() {
-    const msg = document.getElementById('notInput').value;
-    if(!msg) return;
-    db.ref('notlar').push({
-        yazan: aktifProfil === 'ben' ? '👑 Sen' : '🤍 Sevgilin',
-        mesaj: msg,
-        tarih: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
-    });
-    document.getElementById('notInput').value = '';
-}
-
-db.ref('notlar').on('value', (snap) => {
-    const list = document.getElementById('notlarListesi');
-    list.innerHTML = '';
-    const data = snap.val();
-    if(data) {
-        Object.keys(data).reverse().forEach(key => {
-            const item = data[key];
-            list.innerHTML += `<div style="background:var(--card-color); padding:10px; border-radius:8px; border-left:4px solid var(--accent);">
-                <b>${item.yazan}</b> <span style="font-size:10px; color:#888;">(${item.tarih})</span><br>${item.mesaj}
-            </div>`;
-        });
-    }
-});
-
-// CANLI PROGRAM DİNLEYİCİ
+// CANLI PROGRAM DİNLEME
 function liveListen() {
     db.ref('programlar/' + aktifProfil).on('value', (snapshot) => {
         localProgramData = snapshot.val() || [];
@@ -1287,140 +594,243 @@ function saveProgramData(data) { db.ref('programlar/' + aktifProfil).set(data); 
 
 function profilDegistir(profil) {
     db.ref('programlar/' + aktifProfil).off();
-    db.ref('aylikPlanlar/' + aktifProfil).off();
-    
     aktifProfil = profil;
     document.getElementById('btnBen').classList.toggle('active', profil === 'ben');
     document.getElementById('btnSevgili').classList.toggle('active', profil === 'sevgili');
-    
     liveListen();
-    aylikPlanDinle();
 }
 
+// TAHTAYI ÇİZ (GÖRSELDEN BİREBİR SAĞ DÜZEN)
 function tahtayiCiz() {
     const tahta = document.getElementById('haftalikTahta');
     tahta.innerHTML = '';
-    let toplamBirim = 0, tamamlananBirim = 0, toplamDakika = 0;
+    let toplamOdev = 0, tamamlananOdev = 0, toplamDk = 0;
 
     gunler.forEach(gun => {
-        const gunFiltre = localProgramData.filter(item => item.gun === gun);
-        let gunlukDakika = 0;
+        const gunOdevleri = localProgramData.filter(item => item.gun === gun);
         let html = `<div class="day-column"><div class="day-header">${gun}</div>`;
 
-        gunFiltre.forEach((item) => {
-            toplamBirim += item.toplam;
-            tamamlananBirim += (item.tamamlanan || 0);
-            const dk = item.toplam * item.sure;
-            toplamDakika += dk;
-            gunlukDakika += dk;
+        gunOdevleri.forEach((item) => {
+            toplamOdev++;
+            const pct = item.tamamlanan || 0;
+            if (pct >= 100) tamamlananOdev++;
+            toplamDk += (item.sure || 30);
 
-            const birimAdi = item.kategori === "YouTube Kampı" ? "Video" : "Test";
-            const isCompleted = (item.tamamlanan || 0) >= item.toplam;
-            let cardClass = "task-card" + (item.kategori === "YouTube Kampı" ? " youtube" : "") + (isCompleted ? " completed" : "");
+            // Ders Etiket Rengi Klası
+            let dersTagClass = "tag-ders";
+            if(item.seviye === "AYT") dersTagClass += " ayt";
+            if(item.ders === "Fizik") dersTagClass += " fen";
+            if(item.ders === "Biyoloji") dersTagClass += " bio";
 
             html += `
-                <div class="${cardClass}" onclick="modalAc(${item.id})">
-                    <button class="btn-del" onclick="gorevSil(${item.id}, event)">×</button>
-                    <span class="tag">${item.seviye} ${item.ders}</span>
-                    <span class="kat-tag">${item.kategori}</span><br>
-                    <b>${item.yayin ? item.yayin + ' - ' : ''}${item.kaynak} ${item.hoca ? ' (' + item.hoca + ')' : ''}</b><br>
-                    <span>${item.konu}</span><br>
-                    <div style="margin-top: 4px;"><b>${item.toplam} ${birimAdi}</b> (~${dk} dk)</div>
-                    <div style="margin-top: 4px; font-weight: bold;">İlerleme: ${item.tamamlanan || 0} / ${item.toplam}</div>
-                    ${item.ytUrl ? `<a href="${item.ytUrl}" target="_blank" class="yt-link-btn" onclick="event.stopPropagation()">▶️ Kampa Git</a>` : ''}
+                <div class="kopilot-card" onclick="solModaliAc(${item.id})">
+                    <div class="kopilot-card-title">${item.konu || item.ders}</div>
+                    <div class="kopilot-card-sub">${item.yayin || 'Kaynak'} / ${item.toplam} ${item.kategori === 'Deneme' ? 'deneme' : 'soru'}</div>
+                    
+                    <div class="kopilot-card-tags">
+                        <span class="${dersTagClass}">${item.seviye} - ${item.ders}</span>
+                        <span class="card-time">${Math.floor(item.sure/60)}sa ${item.sure%60}dk</span>
+                        <span class="card-progress">%${pct}</span>
+                    </div>
+
+                    <span class="tag-type">${item.kategori || 'Günlük'}</span>
                 </div>
             `;
         });
 
-        if (gunlukDakika > 0) {
-            html += `<div style="text-align:center; font-size:11px; color:#666; font-weight:bold; margin-top:5px;">Günlük: ~${(gunlukDakika/60).toFixed(1)} Saat</div>`;
-        }
-        tahta.innerHTML += html + `</div>`;
+        // + Ekle Butonu
+        html += `<button class="btn-add-day" onclick="hizliGunEkle('${gun}')">+</button></div>`;
+        tahta.innerHTML += html;
     });
 
-    const yuzde = toplamBirim > 0 ? Math.round((tamamlananBirim / toplamBirim) * 100) : 0;
-    document.getElementById('toplamOzet').innerText = `Haftalık Toplam: ${toplamBirim} Birim Görev (~${(toplamDakika / 60).toFixed(1)} Saat)`;
-    document.getElementById('ilerlemeYuzde').innerText = `İlerleme: %${yuzde}`;
+    const genelYuzde = toplamOdev > 0 ? Math.round((tamamlananOdev / toplamOdev) * 100) : 0;
+    document.getElementById('toplamOzet').innerText = `Haftalık Toplam: ${toplamOdev} Ödev (~${(toplamDk/60).toFixed(1)} Saat)`;
+    document.getElementById('ilerlemeYuzde').innerText = `İlerleme: %${genelYuzde}`;
 }
 
+// ÖDEV EKLEME
 function gorevEkle() {
     const seviye = document.getElementById('seviye').value;
     const kategori = document.getElementById('kategori').value;
     const ders = document.getElementById('dersSelect').value;
     const konu = document.getElementById('konuSelect').value;
-    const hoca = document.getElementById('hocaSelect').value;
-    const yayin = document.getElementById('yayinSelect').value;
-    const kaynak = document.getElementById('kitapSelect').value || "Özel Kaynak";
-    const toplamBirim = parseInt(document.getElementById('toplamBirim').value);
-    const birimSüre = parseInt(document.getElementById('birimSüre').value) || 15;
-    const ytUrl = document.getElementById('ytUrl').value;
+    const yayin = document.getElementById('yayinSelect').value || "Genel Kaynak";
+    const kitap = document.getElementById('kitapSelect').value;
+    const toplam = parseInt(document.getElementById('toplamBirim').value) || 15;
+    const sure = parseInt(document.getElementById('birimSüre').value) || 30;
     const seciliGunler = Array.from(document.querySelectorAll('.days-checkboxes input:checked')).map(cb => cb.value);
 
-    if (!toplamBirim || seciliGunler.length === 0) {
-        alert("Lütfen test/video sayısını ve en az 1 gün seç aşkım!");
-        return;
-    }
+    if (seciliGunler.length === 0) { alert("Lütfen en az 1 gün seç aşkım!"); return; }
 
-    const gunBasi = Math.floor(toplamBirim / seciliGunler.length);
-    let kalan = toplamBirim % seciliGunler.length;
-
-    seciliGunler.forEach((gun, index) => {
-        let eklenecek = gunBasi + (index < kalan ? 1 : 0);
-        if (eklenecek > 0) {
-            localProgramData.push({
-                id: Date.now() + Math.random(),
-                seviye, kategori, ders, yayin, kaynak, hoca, konu,
-                toplam: eklenecek, sure: birimSüre, tamamlanan: 0, ytUrl, gun
-            });
-        }
+    seciliGunler.forEach(gun => {
+        localProgramData.push({
+            id: Date.now() + Math.random(),
+            seviye, kategori, ders, konu, yayin, kitap, toplam, sure,
+            gun, tamamlanan: 0, gunlukIlerleme: {}
+        });
     });
 
     saveProgramData(localProgramData);
-    document.getElementById('toplamBirim').value = '';
-    document.getElementById('ytUrl').value = '';
     document.querySelectorAll('.days-checkboxes input').forEach(cb => cb.checked = false);
 }
 
-let aktifTaskId = null;
-function modalAc(id) {
-    const item = localProgramData.find(x => x.id === id);
-    if (!item) return;
-
-    aktifTaskId = id;
-    document.getElementById('modalTaskName').innerText = `${item.ders} - ${item.konu} (${item.kaynak})`;
-    document.getElementById('modalVal').innerText = item.tamamlanan || 0;
-    document.getElementById('modalMax').innerText = item.toplam;
-    
-    const range = document.getElementById('modalRange');
-    range.max = item.toplam;
-    range.value = item.tamamlanan || 0;
-
-    document.getElementById('modalOverlay').style.display = 'flex';
-}
-
-function modalSliderChange(val) {
-    document.getElementById('modalVal').innerText = val;
-    const item = localProgramData.find(x => x.id === aktifTaskId);
-    if (item) {
-        item.tamamlanan = parseInt(val);
+function hizliGunEkle(gun) {
+    const ders = prompt(`${gun} gününe hangi dersi ekleyelim aşkım? (ör: TYT Matematik)`, "TYT - Matematik");
+    if(ders) {
+        localProgramData.push({
+            id: Date.now() + Math.random(),
+            seviye: "TYT", kategori: "Soru", ders: "Matematik", konu: ders, yayin: "Bilgi Sarmal",
+            toplam: 15, sure: 40, gun: gun, tamamlanan: 0, gunlukIlerleme: {}
+        });
         saveProgramData(localProgramData);
     }
 }
 
-function modalKapat() { document.getElementById('modalOverlay').style.display = 'none'; }
-function gorevSil(id, event) {
-    event.stopPropagation();
-    localProgramData = localProgramData.filter(item => item.id !== id);
-    saveProgramData(localProgramData);
+// SOL MODAL (BİREBİR SOL GÖRSEL ARAYÜZÜ)
+let seciliOdevId = null;
+
+function solModaliAc(id) {
+    seciliOdevId = id;
+    const item = localProgramData.find(x => x.id === id);
+    if (!item) return;
+
+    document.getElementById('mTitle').innerText = item.konu || item.ders;
+    document.getElementById('mType').innerText = item.kategori || 'Soru';
+    document.getElementById('mDers').innerText = `${item.seviye} - ${item.ders}`;
+    document.getElementById('mYayin').innerText = item.yayin || '345';
+    document.getElementById('mMiktar').innerText = `${item.toplam} ${item.kategori === 'Deneme' ? 'deneme' : 'soru'}`;
+    document.getElementById('mSure').innerText = `${Math.floor(item.sure/60)}sa ${item.sure%60}dk`;
+    
+    const currentGunPct = (item.gunlukIlerleme && item.gunlukIlerleme[item.gun]) || 0;
+    document.getElementById('mGunlukIlerleme').innerText = `%${currentGunPct}`;
+    document.getElementById('mToplamIlerleme').innerText = `%${item.tamamlanan || 0}`;
+    document.getElementById('mSilGunText').innerText = item.gun;
+    document.getElementById('mIlerlemeGunText').innerText = `${item.gun} günü için yeni ilerleme ekleyin.`;
+
+    // Günlük yüzdeleri sıfırla/doldur
+    gunler.forEach(g => {
+        const val = (item.gunlukIlerleme && item.gunlukIlerleme[g]) || (g === item.gun ? item.tamamlanan : 0);
+        const el = document.getElementById(`pct-${g}`);
+        if(el) el.innerText = `%${val}`;
+    });
+
+    // Gün Seçim Dropdownlarını Ayarla
+    const ilerlemeGunSelect = document.getElementById('ilerlemeGunSelect');
+    ilerlemeGunSelect.innerHTML = '';
+    gunler.forEach(g => {
+        ilerlemeGunSelect.innerHTML += `<option value="${g}" ${g === item.gun ? 'selected' : ''}>${g}</option>`;
+    });
+
+    document.getElementById('solModalOverlay').style.display = 'flex';
 }
+
+function modalKapat() { document.getElementById('solModalOverlay').style.display = 'none'; }
+
+function tabDegistir(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+    document.querySelectorAll('.modal-tab-btn').forEach(tb => tb.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+}
+
+function ilerlemeKaydet() {
+    const item = localProgramData.find(x => x.id === seciliOdevId);
+    if(!item) return;
+
+    const eklenecek = parseInt(document.getElementById('modalSlider').value) || 0;
+    const secilenGun = document.getElementById('ilerlemeGunSelect').value;
+
+    if(!item.gunlukIlerleme) item.gunlukIlerleme = {};
+    item.gunlukIlerleme[secilenGun] = (item.gunlukIlerleme[secilenGun] || 0) + eklenecek;
+
+    // Toplam İlerleme Güncelle
+    item.tamamlanan = Math.min(100, (item.tamamlanan || 0) + eklenecek);
+
+    saveProgramData(localProgramData);
+    solModaliAc(seciliOdevId);
+}
+
+function ilerlemeSifirla() {
+    const item = localProgramData.find(x => x.id === seciliOdevId);
+    if(item) {
+        item.tamamlanan = 0;
+        item.gunlukIlerleme = {};
+        saveProgramData(localProgramData);
+        solModaliAc(seciliOdevId);
+    }
+}
+
+function gunuTasi() {
+    const item = localProgramData.find(x => x.id === seciliOdevId);
+    const yeniGun = document.getElementById('yeniGunTargetSelect').value;
+    if(item) {
+        item.gun = yeniGun;
+        saveProgramData(localProgramData);
+        solModaliAc(seciliOdevId);
+    }
+}
+
+function seciliGoreviSil() {
+    localProgramData = localProgramData.filter(x => x.id !== seciliOdevId);
+    saveProgramData(localProgramData);
+    modalKapat();
+}
+
 function tumunuTemizle() {
-    if (confirm("Bu profildeki tüm haftalık programı silmek istediğine emin misin?")) {
+    if(confirm("Tüm haftalık ödevleri silmek istediğine emin misin aşkım?")) {
         saveProgramData([]);
     }
 }
 
+// GENEL SİSTEMLER
+function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    sb.classList.toggle('open');
+    overlay.style.display = sb.classList.contains('open') ? 'block' : 'none';
+}
+
+function sayfaDegistir(sayfaId) {
+    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+    document.getElementById(sayfaId).classList.add('active');
+    toggleSidebar();
+}
+
+function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
+
+// NOTLAR & SEVGİLİME NOT
+function hizliNotDuzenle() {
+    const current = document.getElementById('quickNoteDisplay').innerText;
+    const newNote = prompt("Sevgiline iletmek istediğin notu yaz aşkım: 💕", current);
+    if (newNote) {
+        db.ref('hizliNot').set({ mesaj: newNote, yazan: aktifProfil === 'ben' ? '👑 Sen' : '🤍 Sevgilin' });
+    }
+}
+
+db.ref('hizliNot').on('value', (snap) => {
+    const val = snap.val();
+    if(val && val.mesaj) document.getElementById('quickNoteDisplay').innerText = `"${val.mesaj}"`;
+});
+
+function notGonder() {
+    const msg = document.getElementById('notInput').value;
+    if(!msg) return;
+    db.ref('notlar').push({ yazan: aktifProfil === 'ben' ? '👑 Sen' : '🤍 Sevgilin', mesaj: msg });
+    document.getElementById('notInput').value = '';
+}
+
+db.ref('notlar').on('value', (snap) => {
+    const list = document.getElementById('notlarListesi');
+    list.innerHTML = '';
+    const data = snap.val();
+    if(data) {
+        Object.keys(data).reverse().forEach(k => {
+            list.innerHTML += `<div style="background:var(--card-color); padding:8px 12px; border-radius:8px; margin-bottom:6px; font-size:12px;"><b>${data[k].yazan}:</b> ${data[k].mesaj}</div>`;
+        });
+    }
+});
+
 liveListen();
-aylikPlanDinle();
 </script>
 </body>
 </html>
