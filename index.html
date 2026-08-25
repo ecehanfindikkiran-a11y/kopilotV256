@@ -262,13 +262,10 @@
         .months-list { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
 
         /* HATA DEFTERİ VE MEB KÖŞESİ STİLLERİ */
-        .canvas-container { position: relative; width: 100%; max-width: 500px; margin: 10px auto; border: 2px dashed var(--accent); border-radius: 10px; overflow: hidden; background: #fff; }
-        canvas { display: block; width: 100%; cursor: crosshair; }
-        .draw-tools { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 8px; flex-wrap: wrap; }
-        .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
         .meb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
         .meb-card { background: var(--card-color); border: 1px solid #ffd8d8; padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); }
         .yt-link-btn { display: inline-block; margin-top: 5px; color: #ff0000; text-decoration: none; font-weight: bold; font-size: 11px; }
+        .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
     </style>
 </head>
 <body>
@@ -458,11 +455,6 @@
             <h3>📸 Fotoğraflı & Çizimli Hata Defteri</h3>
             <input type="text" id="soruDers" placeholder="Ders & Konu (ör: Mat - Permütasyon)" style="width:95%; margin-bottom:10px;">
             <textarea id="soruNot" placeholder="Soru hakkındaki notların veya hatan..." style="width:95%; height:50px; margin-bottom:10px;"></textarea>
-            
-            <div style="margin-bottom:10px;">
-                <label style="font-weight:bold; font-size:12px; display:block; margin-bottom:4px;">📷 Soru Fotoğrafı Yükle:</label>
-                <input type="file" id="soruFotoInput" accept="image/*">
-            </div>
 
             <button class="btn-add" style="margin-top:15px;" onclick="fotoSoruEkle()">Soruyu Hata Defterine Kaydet 📌</button>
             <div id="soruListesi" style="margin-top:15px; display:flex; flex-direction:column; gap:12px;"></div>
@@ -1178,7 +1170,7 @@ function netEkle() {
     const tur = document.getElementById('netTür').value;
     const turkce = document.getElementById('netTurkce').value || 0;
     const mat = document.getElementById('netMat').value || 0;
-    const sos = document.getElementById('netSos..value || 0;
+    const sos = document.getElementById('netSos').value || 0;
     const fen = document.getElementById('netFen').value || 0;
     const toplam = parseFloat(turkce) + parseFloat(mat) + parseFloat(sos) + parseFloat(fen);
 
