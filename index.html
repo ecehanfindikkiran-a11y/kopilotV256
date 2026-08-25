@@ -107,23 +107,47 @@
         .day-header { text-align: center; font-weight: 700; padding: 6px; color: #475569; border-bottom: 1px solid var(--day-border); margin-bottom: 4px; font-size: 14px; }
         
         .kopilot-card {
-            background: var(--card-color);
             border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 12px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.03);
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.3s ease;
             position: relative;
             display: flex;
             flex-direction: column;
             gap: 6px;
+            overflow: hidden;
         }
         .kopilot-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         .kopilot-card-title { font-weight: 700; font-size: 13px; color: var(--text-color); margin-bottom: 2px; }
         .kopilot-card-sub { font-size: 11px; color: #64748b; }
         
-        .kopilot-card-tags { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; flex-wrap: wrap; gap: 4px; }
+        /* YEŞİL TİK İKONU TASARIMI */
+        .completion-checkmark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 38px;
+            height: 38px;
+            background: #d1fae5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 2;
+        }
+        .completion-checkmark svg {
+            width: 20px;
+            height: 20px;
+            stroke: #059669;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .kopilot-card-tags { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; flex-wrap: wrap; gap: 4px; z-index: 1; }
         .tag-ders { background: #6c5ce7; color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
         .tag-ders.ayt { background: #e74c3c; }
         .tag-ders.fen { background: #0984e3; }
@@ -131,7 +155,7 @@
         
         .card-time { font-size: 11px; color: #64748b; font-weight: 600; }
         .card-progress { font-size: 11px; font-weight: 800; color: #20bf6b; background: #e8f8f5; padding: 2px 6px; border-radius: 6px; }
-        .tag-type { background: #2d3436; color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; margin-top: 2px; }
+        .tag-type { background: #2d3436; color: white; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; margin-top: 2px; z-index: 1; }
 
         .btn-add-day {
             border: 2px dashed #cbd5e1;
@@ -811,7 +835,7 @@ function tahtayiCiz() {
 
         gunOdevleri.forEach((item) => {
             toplamOdev++;
-            const pct = item.tamamlanan || 0;
+            const pct = Math.min(100, Math.max(0, item.tamamlanan || 0));
             if (pct >= 100) tamamlananOdev++;
             toplamDk += (item.sure || 30);
 
@@ -820,8 +844,24 @@ function tahtayiCiz() {
             if(item.ders === "Fizik") dersTagClass += " fen";
             if(item.ders === "Biyoloji") dersTagClass += " bio";
 
+            // YÜZDE ARTTIKÇA CANLILAŞAN YEŞİL ARKA PLAN HESABI
+            const alpha = (pct / 100) * 0.75;
+            const cardBgStyle = pct > 0 
+                ? `background: rgba(130, 180, 150, ${alpha});` 
+                : `background: var(--card-color);`;
+
+            // %100 TAMAMLAMADA ORTADA GÖRÜNECEK YEŞİL TİK İKONU
+            const checkmarkHtml = pct >= 100 ? `
+                <div class="completion-checkmark">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+            ` : '';
+
             html += `
-                <div class="kopilot-card" onclick="solModaliAc(${item.id})">
+                <div class="kopilot-card" style="${cardBgStyle}" onclick="solModaliAc(${item.id})">
+                    ${checkmarkHtml}
                     <div class="kopilot-card-title">${item.konu || item.ders}</div>
                     <div class="kopilot-card-sub">${item.yayin || 'Kaynak'} / ${item.toplam} ${item.kategori === 'Deneme' ? 'deneme' : 'soru'}</div>
                     
@@ -1138,7 +1178,7 @@ function netEkle() {
     const tur = document.getElementById('netTür').value;
     const turkce = document.getElementById('netTurkce').value || 0;
     const mat = document.getElementById('netMat').value || 0;
-    const sos = document.getElementById('netSos').value || 0;
+    const sos = document.getElementById('netSos..value || 0;
     const fen = document.getElementById('netFen').value || 0;
     const toplam = parseFloat(turkce) + parseFloat(mat) + parseFloat(sos) + parseFloat(fen);
 
@@ -1219,3 +1259,4 @@ liveListen();
 </script>
 </body>
 </html>
+
