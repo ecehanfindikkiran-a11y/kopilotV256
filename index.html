@@ -219,7 +219,7 @@
             background: var(--card-color);
             border-radius: 16px;
             width: 100%;
-            max-width: 400px;
+            max-width: 440px;
             max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
@@ -241,11 +241,11 @@
 
         .btn-delete-task { background: none; border: none; color: #ef4444; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 10px 0; margin-top: 5px; }
 
-        /* GÜN BAZLI YÜZDELER */
-        .days-pct-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 15px 0; text-align: center; }
-        .day-pct-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 2px; }
+        /* DİNAMİK GÜN BAZLI YÜZDELER */
+        .days-pct-flex { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; justify-content: flex-start; }
+        .day-pct-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; min-width: 70px; text-align: center; flex: 1; }
         .day-pct-name { font-size: 11px; font-weight: 700; color: #64748b; }
-        .day-pct-val { font-size: 11px; font-weight: 800; color: #1e293b; margin-top: 2px; }
+        .day-pct-val { font-size: 12px; font-weight: 800; color: #1e293b; margin-top: 2px; }
 
         /* SEKMELER */
         .modal-tabs { display: flex; border-bottom: 2px solid #f1f5f9; margin-top: 15px; }
@@ -266,6 +266,14 @@
         .meb-card { background: var(--card-color); border: 1px solid #ffd8d8; padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); }
         .yt-link-btn { display: inline-block; margin-top: 5px; color: #ff0000; text-decoration: none; font-weight: bold; font-size: 11px; }
         .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
+
+        /* KONUTUBE BÖLÜMÜ STİLLERİ */
+        .konutube-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-top: 15px; }
+        .konutube-card { background: var(--card-color); border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
+        .konutube-header { background: #ff0000; color: white; padding: 10px 15px; font-weight: bold; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .konutube-body { padding: 15px; font-size: 13px; }
+        .konutube-video-list { list-style: none; padding: 0; margin: 10px 0; font-size: 12px; max-height: 150px; overflow-y: auto; }
+        .konutube-video-list li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
     </style>
 </head>
 <body>
@@ -279,6 +287,7 @@
     </div>
     <div class="sidebar-menu">
         <button class="menu-item active" onclick="sayfaDegistir('anaSayfa')">🏠 Programım & Tahta</button>
+        <button class="menu-item" onclick="sayfaDegistir('konuTubeSayfasi')">🎥 KonuTube (Kamp Arayıcı)</button>
         <button class="menu-item" onclick="sayfaDegistir('planlamaSayfasi')">📅 Aylık & Yıllık Planlama</button>
         <button class="menu-item" onclick="sayfaDegistir('yksRehberSayfasi')">🎯 YKS Rehberi & Mini Test</button>
         <button class="menu-item" onclick="sayfaDegistir('yksHedefSayfasi')">🎓 YKS 2027 & Hedefler</button>
@@ -378,6 +387,22 @@
                 class="main-notes-textarea" 
                 placeholder="Aşkım buraya haftalık detaylı notlarını yazabilirsin...&#10;Örn:&#10;- Paragrafta günde 20 soru aksatılmayacak&#10;- Matematikte rasyonel sayılar bitecek&#10;- Fizikte vektörler soru çözümü yapılacak..." 
                 oninput="anaNotlariKaydet()"></textarea>
+        </div>
+    </div>
+
+    <!-- KONUTUBE YKS KAMP ARAYICI -->
+    <div id="konuTubeSayfasi" class="page-section">
+        <div class="feature-card">
+            <h3>🎥 KonuTube - YKS Kamp & Video Arayıcı</h3>
+            <p style="font-size: 12px; color: #64748b;">Ders ve hocanı seç, en güncel kamp videolarını dakikalarıyla gör ve programına otomatik böl!</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                <select id="ktSeviye" onchange="ktFiltrele()"><option value="TYT">TYT</option><option value="AYT">AYT</option></select>
+                <select id="ktDers" onchange="ktFiltrele()"><option value="Geometri">Geometri</option><option value="Matematik">Matematik</option><option value="Fizik">Fizik</option><option value="Kimya">Kimya</option><option value="Biyoloji">Biyoloji</option><option value="Türkçe">Türkçe</option></select>
+                <select id="ktHoca" onchange="ktFiltrele()"><option value="Kenan Kara">Kenan Kara</option><option value="Mert Hoca">Mert Hoca</option><option value="Eyüp B.">Eyüp B.</option><option value="Özcan Aykın">Özcan Aykın</option><option value="Görkem Şahin">Görkem Şahin</option><option value="Dr. Biyoloji">Dr. Biyoloji</option><option value="Rüştü Hoca">Rüştü Hoca</option></select>
+            </div>
+
+            <div id="ktSonuclar" class="konutube-grid"></div>
         </div>
     </div>
 
@@ -556,23 +581,19 @@
             <span class="badge-ders" id="mDers">TYT - Matematik</span>
         </div>
         <div class="modal-info-row">
-            <span class="modal-info-label">📖 Yayın</span>
+            <span class="modal-info-label">📖 Yayın / Kaynak</span>
             <span class="modal-info-value" id="mYayin">345</span>
         </div>
         <div class="modal-info-row">
-            <span class="modal-info-label">🔢 Miktar</span>
-            <span class="modal-info-value" id="mMiktar">1 deneme</span>
+            <span class="modal-info-label">🔢 Toplam Yük</span>
+            <span class="modal-info-value" id="mMiktar">6 Test (Günlük ~3)</span>
         </div>
         <div class="modal-info-row">
-            <span class="modal-info-label">⏱️ Tahmini Süre</span>
+            <span class="modal-info-label">⏱️ Toplam Süre</span>
             <span class="modal-info-value" id="mSure">1sa 10dk</span>
         </div>
         <div class="modal-info-row">
-            <span class="modal-info-label">📅 Günlük İlerleme</span>
-            <span class="badge-pct-orange" id="mGunlukIlerleme">%10</span>
-        </div>
-        <div class="modal-info-row">
-            <span class="modal-info-label">☑️ Toplam İlerleme</span>
+            <span class="modal-info-label">☑️ Genel İlerleme</span>
             <div style="display:flex; align-items:center; gap:8px;">
                 <span class="badge-pct" id="mToplamIlerleme">%100</span>
                 <button onclick="ilerlemeSifirla()" style="background:none; border:none; color:#64748b; font-size:11px; cursor:pointer; font-weight:bold;">🔄 Sıfırla</button>
@@ -580,60 +601,45 @@
         </div>
 
         <button class="btn-delete-task" onclick="seciliGoreviSil()">
-            🗑️ <span id="mSilGunText">Salı</span> gününden bu ödevi kaldır
+            🗑️ Bu Ödevi Programdan Tamamen Kaldır
         </button>
 
-        <!-- HAFTALIK GÜN BAZLI İLERLEME YÜZDELERİ -->
-        <div class="days-pct-grid">
-            <div class="day-pct-box"><div class="day-pct-name">Pts</div><div class="day-pct-val" id="pct-Pazartesi">%0</div></div>
-            <div class="day-pct-box"><div class="day-pct-name">Slı</div><div class="day-pct-val" id="pct-Salı">%0</div></div>
-            <div class="day-pct-box"><div class="day-pct-name">Çrş</div><div class="day-pct-val" id="pct-Çarşamba">%0</div></div>
-            <div class="day-pct-box"><div class="day-pct-name">Prş</div><div class="day-pct-val" id="pct-Perşembe">%0</div></div>
-            <div class="day-pct-box"><div class="day-pct-name">Cma</div><div class="day-pct-val" id="pct-Cuma">%0</div></div>
-            <div class="day-pct-box"><div class="day-pct-name">Cts</div><div class="day-pct-val" id="pct-Cumartesi">%0</div></div>
-            <div class="day-pct-box"><div class="day-pct-name">Pzr</div><div class="day-pct-val" id="pct-Pazar">%0</div></div>
+        <!-- SADECE SEÇİLİ GÜNLERİN YÜZDELERİ (GÜN EKLE BUTONLU) -->
+        <div style="margin-top: 15px;">
+            <div style="font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 5px;">📅 Atanmış Günler ve Durum:</div>
+            <div class="days-pct-flex" id="atanmisGunlerContainer"></div>
         </div>
 
         <div class="modal-tabs">
             <button class="modal-tab-btn active" onclick="tabDegistir('tabIlerleme', this)">İlerleme Ekle</button>
-            <button class="modal-tab-btn" onclick="tabDegistir('tabGun', this)">Gün Değiştir</button>
+            <button class="modal-tab-btn" onclick="tabDegistir('tabGun', this)">Gün Yönetimi & Ekle</button>
         </div>
 
         <div id="tabIlerleme" class="tab-content active">
             <div class="progress-box-card">
-                <div class="progress-box-title">Yeni İlerleme Ekle</div>
-                <div style="font-size:12px; color:#64748b; margin-bottom:8px;" id="mIlerlemeGunText">Salı günü için yeni ilerleme ekleyin.</div>
-                
+                <div class="progress-box-title">Günlük İlerleme Gir</div>
                 <div style="margin-bottom:10px;">
-                    <label style="font-size:11px; font-weight:700; color:#475569; display:block;">Gün:</label>
+                    <label style="font-size:11px; font-weight:700; color:#475569; display:block;">İlerleme Yapılan Gün:</label>
                     <select id="ilerlemeGunSelect" style="width:100%; font-weight:bold;"></select>
                 </div>
 
                 <div style="font-size:12px; font-weight:700; color:#1e293b; margin-bottom:4px;">
-                    Eklenecek Yüzde: <span id="sliderValDisplay" style="color:var(--accent);">+%50</span>
+                    Eklenecek Tamamlanma Yüzdesi: <span id="sliderValDisplay" style="color:var(--accent);">+%50</span>
                 </div>
                 <input type="range" id="modalSlider" min="0" max="100" value="50" style="width:100%;" oninput="document.getElementById('sliderValDisplay').innerText = '+%' + this.value">
 
-                <button class="btn-save-progress" onclick="ilerlemeKaydet()">Ekle & Kaydet</button>
+                <button class="btn-save-progress" onclick="ilerlemeKaydet()">İlerlemeyi Kaydet</button>
             </div>
         </div>
 
         <div id="tabGun" class="tab-content">
             <div class="progress-box-card">
-                <div class="progress-box-title">Ödevi Başka Güne Taşı</div>
+                <div class="progress-box-title">➕ Programa Yeni Gün Ekle</div>
+                <p style="font-size:11px; color:#64748b; margin-top:0;">Yeni gün eklediğinde toplam soru ve süre günler arasında eşit olarak bölüştürülür!</p>
                 <div style="margin-bottom:10px;">
-                    <label style="font-size:11px; font-weight:700; color:#475569; display:block;">Yeni Gün Seçin:</label>
-                    <select id="yeniGunTargetSelect" style="width:100%; font-weight:bold;">
-                        <option value="Pazartesi">Pazartesi</option>
-                        <option value="Salı">Salı</option>
-                        <option value="Çarşamba">Çarşamba</option>
-                        <option value="Perşembe">Perşembe</option>
-                        <option value="Cuma">Cuma</option>
-                        <option value="Cumartesi">Cumartesi</option>
-                        <option value="Pazar">Pazar</option>
-                    </select>
+                    <select id="yeniGunEkleSelect" style="width:100%; font-weight:bold;"></select>
                 </div>
-                <button class="btn-save-progress" style="background:var(--accent);" onclick="gunuTasi()">Günü Değiştir</button>
+                <button class="btn-save-progress" style="background:var(--accent);" onclick="odeveGunEkle()">Günü Programa Ekle ✨</button>
             </div>
         </div>
 
@@ -664,6 +670,15 @@ const aylar = [
 let aktifProfil = 'ben';
 let localProgramData = [];
 let noteSaveTimeout = null;
+
+const konutubeVerileri = [
+    { seviye: "TYT", ders: "Geometri", hoca: "Kenan Kara", konu: "Doğruda ve Üçgende Açılar", videolar: ["1. Doğruda Açılar 1 (28 dk)", "2. Doğruda Açılar 2 (22 dk)", "3. Üçgende Açılar 1 (35 dk)", "4. Üçgende Açılar 2 (30 dk)", "5. Zirve Soru Çözümü (40 dk)"], toplamDk: 155 },
+    { seviye: "TYT", ders: "Geometri", hoca: "Kenan Kara", konu: "Özel Üçgenler", videolar: ["1. Dik Üçgen Pisagor (30 dk)", "2. Öklid Bağıntıları (25 dk)", "3. 30-60-90 & Özel Açılar (35 dk)", "4. İkizkenar Üçgen (32 dk)", "5. Eşkenar Üçgen (28 dk)"], toplamDk: 150 },
+    { seviye: "TYT", ders: "Matematik", hoca: "Mert Hoca", konu: "Sayı Basamakları", videolar: ["1. Sayı Basamakları Konu Anlatımı (45 dk)", "2. Basamak Analizi Soru Çözümü (38 dk)", "3. Efişinado Testi (50 dk)"], toplamDk: 133 },
+    { seviye: "AYT", ders: "Matematik", hoca: "Eyüp B.", konu: "Trigonometri", videolar: ["1. Yönlü Açılar ve Birim Çember (40 dk)", "2. Trigonometrik Fonksiyonlar (50 dk)", "3. Toplam Fark Formülleri (45 dk)", "4. Trigonometrik Denklemler (55 dk)"], toplamDk: 190 },
+    { seviye: "TYT", ders: "Fizik", hoca: "Özcan Aykın", konu: "Vektörler ve Kuvvet", videolar: ["1. Vektörlerin Özellikleri (25 dk)", "2. Bileşke Vektör Bulma (30 dk)", "3. Kesişen Kuvvetler (35 dk)"], toplamDk: 90 },
+    { seviye: "AYT", ders: "Kimya", hoca: "Görkem Şahin", konu: "Modern Atom Teorisi", videolar: ["1. Quantum Sayıları (35 dk)", "2. Elektron Dizilimleri (40 dk)", "3. Periyodik Özellikler (45 dk)"], toplamDk: 120 }
+];
 
 const yayinlarData = {
     "345 Yayınları": ["345 TYT Matematik", "345 AYT Matematik", "345 TYT Türkçe", "345 TYT Fizik", "345 AYT Fizik", "345 TYT Kimya", "345 AYT Biyoloji", "345 TYT Fen Denemeleri"],
@@ -822,27 +837,29 @@ function tahtayiCiz() {
     let toplamOdev = 0, tamamlananOdev = 0, toplamDk = 0;
 
     gunler.forEach(gun => {
-        const gunOdevleri = localProgramData.filter(item => item.gun === gun);
+        const gunOdevleri = localProgramData.filter(item => item.atanmisGunler && item.atanmisGunler.includes(gun));
         let html = `<div class="day-column"><div class="day-header">${gun}</div>`;
 
         gunOdevleri.forEach((item) => {
             toplamOdev++;
-            const pct = Math.min(100, Math.max(0, item.tamamlanan || 0));
+            const gunSayisi = item.atanmisGunler ? item.atanmisGunler.length : 1;
+            const gunlukYuk = Math.ceil(item.toplam / gunSayisi);
+            const gunlukSure = Math.ceil(item.sure / gunSayisi);
+
+            const pct = Math.min(100, Math.max(0, (item.gunlukIlerleme && item.gunlukIlerleme[gun]) || 0));
             if (pct >= 100) tamamlananOdev++;
-            toplamDk += (item.sure || 30);
+            toplamDk += gunlukSure;
 
             let dersTagClass = "tag-ders";
             if(item.seviye === "AYT") dersTagClass += " ayt";
             if(item.ders === "Fizik") dersTagClass += " fen";
             if(item.ders === "Biyoloji") dersTagClass += " bio";
 
-            // YÜZDE ARTTIKÇA CANLILAŞAN YEŞİL ARKA PLAN HESABI
             const alpha = (pct / 100) * 0.75;
             const cardBgStyle = pct > 0 
                 ? `background: rgba(130, 180, 150, ${alpha});` 
                 : `background: var(--card-color);`;
 
-            // %100 TAMAMLAMADA ORTADA GÖRÜNECEK YEŞİL TİK İKONU
             const checkmarkHtml = pct >= 100 ? `
                 <div class="completion-checkmark">
                     <svg viewBox="0 0 24 24">
@@ -855,11 +872,11 @@ function tahtayiCiz() {
                 <div class="kopilot-card" style="${cardBgStyle}" onclick="solModaliAc(${item.id})">
                     ${checkmarkHtml}
                     <div class="kopilot-card-title">${item.konu || item.ders}</div>
-                    <div class="kopilot-card-sub">${item.yayin || 'Kaynak'} / ${item.toplam} ${item.kategori === 'Deneme' ? 'deneme' : 'soru'}</div>
+                    <div class="kopilot-card-sub">${item.yayin || 'Kaynak'} / Günlük: ${gunlukYuk} ${item.kategori === 'Deneme' ? 'deneme' : 'birim'}</div>
                     
                     <div class="kopilot-card-tags">
                         <span class="${dersTagClass}">${item.seviye} - ${item.ders}</span>
-                        <span class="card-time">${Math.floor(item.sure/60)}sa ${item.sure%60}dk</span>
+                        <span class="card-time">${gunlukSure} dk</span>
                         <span class="card-progress">%${pct}</span>
                     </div>
 
@@ -873,7 +890,7 @@ function tahtayiCiz() {
     });
 
     const genelYuzde = toplamOdev > 0 ? Math.round((tamamlananOdev / toplamOdev) * 100) : 0;
-    document.getElementById('toplamOzet').innerText = `Haftalık Toplam: ${toplamOdev} Ödev (~${(toplamDk/60).toFixed(1)} Saat)`;
+    document.getElementById('toplamOzet').innerText = `Haftalık Toplam Yük: ${toplamOdev} Ödev Bloğu (~${(toplamDk/60).toFixed(1)} Saat)`;
     document.getElementById('ilerlemeYuzde').innerText = `İlerleme: %${genelYuzde}`;
 }
 
@@ -890,12 +907,10 @@ function gorevEkle() {
 
     if (seciliGunler.length === 0) { alert("Lütfen en az 1 gün seç aşkım!"); return; }
 
-    seciliGunler.forEach(gun => {
-        localProgramData.push({
-            id: Date.now() + Math.random(),
-            seviye, kategori, ders, konu, yayin, kitap, toplam, sure,
-            gun, tamamlanan: 0, gunlukIlerleme: {}
-        });
+    localProgramData.push({
+        id: Date.now() + Math.random(),
+        seviye, kategori, ders, konu, yayin, kitap, toplam, sure,
+        atanmisGunler: seciliGunler, tamamlanan: 0, gunlukIlerleme: {}
     });
 
     saveProgramData(localProgramData);
@@ -903,12 +918,12 @@ function gorevEkle() {
 }
 
 function hizliGunEkle(gun) {
-    const ders = prompt(`${gun} gününe hangi dersi ekleyelim aşkım? (ör: TYT Matematik)`, "TYT - Matematik");
+    const ders = prompt(`${gun} gününe hangi dersi ekleyelim aşkım? (ör: TYT Matematik - Sayı Basamakları)`, "TYT - Matematik");
     if(ders) {
         localProgramData.push({
             id: Date.now() + Math.random(),
-            seviye: "TYT", kategori: "Soru", ders: "Matematik", konu: ders, yayin: "Bilgi Sarmal",
-            toplam: 15, sure: 40, gun: gun, tamamlanan: 0, gunlukIlerleme: {}
+            seviye: "TYT", kategori: "Soru", ders: "Matematik", konu: ders, yayin: "345 Yayınları",
+            toplam: 12, sure: 40, atanmisGunler: [gun], tamamlanan: 0, gunlukIlerleme: {}
         });
         saveProgramData(localProgramData);
     }
@@ -921,32 +936,71 @@ function solModaliAc(id) {
     const item = localProgramData.find(x => x.id === id);
     if (!item) return;
 
+    if (!item.atanmisGunler) item.atanmisGunler = [item.gun || "Pazartesi"];
+
     document.getElementById('mTitle').innerText = item.konu || item.ders;
     document.getElementById('mType').innerText = item.kategori || 'Soru';
     document.getElementById('mDers').innerText = `${item.seviye} - ${item.ders}`;
     document.getElementById('mYayin').innerText = item.yayin || '345';
-    document.getElementById('mMiktar').innerText = `${item.toplam} ${item.kategori === 'Deneme' ? 'deneme' : 'soru'}`;
-    document.getElementById('mSure').innerText = `${Math.floor(item.sure/60)}sa ${item.sure%60}dk`;
     
-    const currentGunPct = (item.gunlukIlerleme && item.gunlukIlerleme[item.gun]) || 0;
-    document.getElementById('mGunlukIlerleme').innerText = `%${currentGunPct}`;
+    const gunSayisi = item.atanmisGunler.length;
+    const gunlukYuk = Math.ceil(item.toplam / gunSayisi);
+    document.getElementById('mMiktar').innerText = `${item.toplam} Toplam (Günlük ~${gunlukYuk})`;
+    document.getElementById('mSure').innerText = `${Math.floor(item.sure/60)}sa ${item.sure%60}dk`;
     document.getElementById('mToplamIlerleme').innerText = `%${item.tamamlanan || 0}`;
-    document.getElementById('mSilGunText').innerText = item.gun;
-    document.getElementById('mIlerlemeGunText').innerText = `${item.gun} günü için yeni ilerleme ekleyin.`;
 
-    gunler.forEach(g => {
-        const val = (item.gunlukIlerleme && item.gunlukIlerleme[g]) || (g === item.gun ? item.tamamlanan : 0);
-        const el = document.getElementById(`pct-${g}`);
-        if(el) el.innerText = `%${val}`;
+    // SADECE SEÇİLİ GÜNLERİN YÜZDELERİNİ ÇİZ
+    const container = document.getElementById('atanmisGunlerContainer');
+    container.innerHTML = '';
+
+    item.atanmisGunler.forEach(g => {
+        const val = (item.gunlukIlerleme && item.gunlukIlerleme[g]) || 0;
+        container.innerHTML += `
+            <div class="day-pct-box">
+                <div class="day-pct-name">${g}</div>
+                <div class="day-pct-val">%${val}</div>
+                <button onclick="odevdenGunCikar('${g}')" style="background:none; border:none; color:#ef4444; font-size:10px; cursor:pointer; margin-top:3px; font-weight:bold;">Kaldır ✕</button>
+            </div>
+        `;
     });
 
     const ilerlemeGunSelect = document.getElementById('ilerlemeGunSelect');
     ilerlemeGunSelect.innerHTML = '';
-    gunler.forEach(g => {
-        ilerlemeGunSelect.innerHTML += `<option value="${g}" ${g === item.gun ? 'selected' : ''}>${g}</option>`;
+    item.atanmisGunler.forEach(g => {
+        ilerlemeGunSelect.innerHTML += `<option value="${g}">${g}</option>`;
+    });
+
+    const yeniGunEkleSelect = document.getElementById('yeniGunEkleSelect');
+    yeniGunEkleSelect.innerHTML = '';
+    const eklenmeyenGunler = gunler.filter(g => !item.atanmisGunler.includes(g));
+    eklenmeyenGunler.forEach(g => {
+        yeniGunEkleSelect.innerHTML += `<option value="${g}">${g}</option>`;
     });
 
     document.getElementById('solModalOverlay').style.display = 'flex';
+}
+
+function odeveGunEkle() {
+    const item = localProgramData.find(x => x.id === seciliOdevId);
+    const eklenecekGun = document.getElementById('yeniGunEkleSelect').value;
+    if(item && eklenecekGun) {
+        if(!item.atanmisGunler.includes(eklenecekGun)) {
+            item.atanmisGunler.push(eklenecekGun);
+            saveProgramData(localProgramData);
+            solModaliAc(seciliOdevId);
+        }
+    }
+}
+
+function odevdenGunCikar(gun) {
+    const item = localProgramData.find(x => x.id === seciliOdevId);
+    if(item && item.atanmisGunler.length > 1) {
+        item.atanmisGunler = item.atanmisGunler.filter(g => g !== gun);
+        saveProgramData(localProgramData);
+        solModaliAc(seciliOdevId);
+    } else {
+        alert("En az 1 gün tanımlı kalmalıdır aşkım!");
+    }
 }
 
 function modalKapat() { document.getElementById('solModalOverlay').style.display = 'none'; }
@@ -966,9 +1020,11 @@ function ilerlemeKaydet() {
     const secilenGun = document.getElementById('ilerlemeGunSelect').value;
 
     if(!item.gunlukIlerleme) item.gunlukIlerleme = {};
-    item.gunlukIlerleme[secilenGun] = (item.gunlukIlerleme[secilenGun] || 0) + eklenecek;
+    item.gunlukIlerleme[secilenGun] = Math.min(100, (item.gunlukIlerleme[secilenGun] || 0) + eklenecek);
 
-    item.tamamlanan = Math.min(100, (item.tamamlanan || 0) + eklenecek);
+    let toplamP = 0;
+    item.atanmisGunler.forEach(g => { toplamP += (item.gunlukIlerleme[g] || 0); });
+    item.tamamlanan = Math.min(100, Math.round(toplamP / item.atanmisGunler.length));
 
     saveProgramData(localProgramData);
     solModaliAc(seciliOdevId);
@@ -979,16 +1035,6 @@ function ilerlemeSifirla() {
     if(item) {
         item.tamamlanan = 0;
         item.gunlukIlerleme = {};
-        saveProgramData(localProgramData);
-        solModaliAc(seciliOdevId);
-    }
-}
-
-function gunuTasi() {
-    const item = localProgramData.find(x => x.id === seciliOdevId);
-    const yeniGun = document.getElementById('yeniGunTargetSelect').value;
-    if(item) {
-        item.gun = yeniGun;
         saveProgramData(localProgramData);
         solModaliAc(seciliOdevId);
     }
@@ -1006,6 +1052,66 @@ function tumunuTemizle() {
     }
 }
 
+// KONUTUBE FİLTRELEME & PROGRAMA EKLEME
+function ktFiltrele() {
+    const seviye = document.getElementById('ktSeviye').value;
+    const ders = document.getElementById('ktDers').value;
+    const hoca = document.getElementById('ktHoca').value;
+
+    const res = konutubeVerileri.filter(v => v.seviye === seviye && v.ders === ders && v.hoca === hoca);
+    const container = document.getElementById('ktSonuclar');
+    container.innerHTML = '';
+
+    if(res.length === 0) {
+        container.innerHTML = '<div style="grid-column:1/-1; color:#94a3b8; font-size:13px;">Aranan kritere uygun kamp videosu bulunamadı.</div>';
+        return;
+    }
+
+    res.forEach((item, idx) => {
+        let vList = item.videolar.map(v => `<li><span>▶️ ${v}</span></li>`).join('');
+        container.innerHTML += `
+            <div class="konutube-card">
+                <div class="konutube-header">
+                    <span>${item.hoca} - ${item.konu}</span>
+                    <span>${item.videolar.length} Video</span>
+                </div>
+                <div class="konutube-body">
+                    <b>Kamp İçeriği:</b>
+                    <ul class="konutube-video-list">${vList}</ul>
+                    <div style="font-size:11px; font-weight:bold; color:var(--accent); margin-bottom:10px;">
+                        ⏱️ Toplam Süre: ${item.toplamDk} Dakika
+                    </div>
+                    <button class="draw-btn" style="width:100%; padding:10px;" onclick="ktKampiniEkle(${idx})">
+                        ➕ Programıma Günlere Bölerek Ekle
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+function ktKampiniEkle(idx) {
+    const item = konutubeVerileri[idx];
+    if(!item) return;
+
+    localProgramData.push({
+        id: Date.now() + Math.random(),
+        seviye: item.seviye,
+        kategori: "Konu",
+        ders: item.ders,
+        konu: `${item.hoca} ile ${item.konu}`,
+        yayin: "YouTube Kampı",
+        toplam: item.videolar.length,
+        sure: item.toplamDk,
+        atanmisGunler: ["Pazartesi", "Çarşamba", "Cuma"],
+        tamamlanan: 0,
+        gunlukIlerleme: {}
+    });
+
+    saveProgramData(localProgramData);
+    alert(`✨ ${item.hoca} - ${item.konu} kampı haftalık programına eklendi!`);
+}
+
 function toggleSidebar() {
     const sb = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
@@ -1016,6 +1122,7 @@ function toggleSidebar() {
 function sayfaDegistir(sayfaId) {
     document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
     document.getElementById(sayfaId).classList.add('active');
+    if(sayfaId === 'konuTubeSayfasi') ktFiltrele();
     toggleSidebar();
 }
 
