@@ -123,7 +123,6 @@
         .kopilot-card-title { font-weight: 700; font-size: 13px; color: var(--text-color); margin-bottom: 2px; }
         .kopilot-card-sub { font-size: 11px; color: #64748b; }
         
-        /* YEŞİL TİK İKONU TASARIMI */
         .completion-checkmark {
             position: absolute;
             top: 50%;
@@ -184,48 +183,13 @@
             padding: 20px;
             box-shadow: 0 4px 15px rgba(255, 107, 129, 0.08);
         }
-        .main-notes-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-        .main-notes-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .main-notes-textarea {
-            width: 100%;
-            min-height: 140px;
-            border: 1px solid #ffd8d8;
-            border-radius: 12px;
-            padding: 15px;
-            font-size: 14px;
-            line-height: 1.6;
-            resize: vertical;
-            box-sizing: border-box;
-            font-family: inherit;
-            background: #ffffff;
-            color: var(--text-color);
-        }
+        .main-notes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .main-notes-title { font-size: 16px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+        .main-notes-textarea { width: 100%; min-height: 140px; border: 1px solid #ffd8d8; border-radius: 12px; padding: 15px; font-size: 14px; line-height: 1.6; resize: vertical; box-sizing: border-box; font-family: inherit; background: #ffffff; color: var(--text-color); }
 
         /* DETAY MODALI */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 3000; padding: 15px; }
-        .sol-modal {
-            background: var(--card-color);
-            border-radius: 16px;
-            width: 100%;
-            max-width: 440px;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            position: relative;
-        }
+        .sol-modal { background: var(--card-color); border-radius: 16px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; }
         .sol-modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 15px; }
         .sol-modal-title { font-size: 18px; font-weight: 800; color: #1e293b; margin: 0; }
         .sol-modal-close { background: none; border: none; font-size: 20px; color: #64748b; cursor: pointer; font-weight: bold; }
@@ -237,17 +201,14 @@
         .badge-type { background: #2d3436; color: white; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
         .badge-ders { background: #6c5ce7; color: white; padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
         .badge-pct { background: #20bf6b; color: white; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
-        .badge-pct-orange { background: #ff9f43; color: white; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
 
         .btn-delete-task { background: none; border: none; color: #ef4444; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 10px 0; margin-top: 5px; }
 
-        /* DİNAMİK GÜN BAZLI YÜZDELER */
         .days-pct-flex { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; justify-content: flex-start; }
         .day-pct-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; min-width: 70px; text-align: center; flex: 1; }
         .day-pct-name { font-size: 11px; font-weight: 700; color: #64748b; }
         .day-pct-val { font-size: 12px; font-weight: 800; color: #1e293b; margin-top: 2px; }
 
-        /* SEKMELER */
         .modal-tabs { display: flex; border-bottom: 2px solid #f1f5f9; margin-top: 15px; }
         .modal-tab-btn { border: none; background: none; padding: 8px 12px; font-weight: 700; font-size: 13px; color: #94a3b8; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }
         .modal-tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
@@ -261,19 +222,20 @@
         .btn-save-progress { background: #1e293b; color: white; border: none; width: 100%; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 10px; }
         .months-list { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
 
-        /* HATA DEFTERİ VE MEB KÖŞESİ STİLLERİ */
-        .meb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
-        .meb-card { background: var(--card-color); border: 1px solid #ffd8d8; padding: 12px; border-radius: 8px; border-left: 4px solid var(--accent); }
-        .yt-link-btn { display: inline-block; margin-top: 5px; color: #ff0000; text-decoration: none; font-weight: bold; font-size: 11px; }
-        .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
-
-        /* KONUTUBE BÖLÜMÜ STİLLERİ */
-        .konutube-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-top: 15px; }
+        /* KONUTUBE BÖLÜMÜ YENİ DETAYLI TASARIMI */
+        .konutube-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 15px; margin-top: 15px; }
         .konutube-card { background: var(--card-color); border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column; justify-content: space-between; }
-        .konutube-header { background: #ff0000; color: white; padding: 10px 15px; font-weight: bold; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .konutube-header { background: #ff0000; color: white; padding: 12px 15px; font-weight: bold; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
         .konutube-body { padding: 15px; font-size: 13px; }
-        .konutube-video-list { list-style: none; padding: 0; margin: 10px 0; font-size: 12px; max-height: 150px; overflow-y: auto; }
-        .konutube-video-list li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
+        .konutube-video-list { list-style: none; padding: 0; margin: 10px 0; font-size: 12px; max-height: 220px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; }
+        .konutube-video-list li { padding: 6px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+        .konutube-video-list li:last-child { border-bottom: none; }
+        .konutube-video-list label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+        
+        .kt-days-select { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; padding: 8px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .kt-days-select label { font-size: 11px; font-weight: bold; color: #475569; cursor: pointer; display: flex; align-items: center; gap: 2px; }
+
+        .draw-btn { padding: 6px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; font-size: 12px; background: var(--accent); color: white; }
     </style>
 </head>
 <body>
@@ -287,7 +249,7 @@
     </div>
     <div class="sidebar-menu">
         <button class="menu-item active" onclick="sayfaDegistir('anaSayfa')">🏠 Programım & Tahta</button>
-        <button class="menu-item" onclick="sayfaDegistir('konuTubeSayfasi')">🎥 KonuTube (Kamp Arayıcı)</button>
+        <button class="menu-item" onclick="sayfaDegistir('konuTubeSayfasi')">🎥 KonuTube (Tüm YT Kampları)</button>
         <button class="menu-item" onclick="sayfaDegistir('planlamaSayfasi')">📅 Aylık & Yıllık Planlama</button>
         <button class="menu-item" onclick="sayfaDegistir('yksRehberSayfasi')">🎯 YKS Rehberi & Mini Test</button>
         <button class="menu-item" onclick="sayfaDegistir('yksHedefSayfasi')">🎓 YKS 2027 & Hedefler</button>
@@ -374,7 +336,7 @@
         <!-- HAFTALIK TAHTA -->
         <div class="weekly-board" id="haftalikTahta"></div>
 
-        <!-- ANA SAYFA ALTINA EKLENEN KOCAMAN ÖDEV NOTLARI ALANI -->
+        <!-- DEV ÖDEV NOTLARI ALANI -->
         <div class="main-notes-section">
             <div class="main-notes-header">
                 <div class="main-notes-title">
@@ -390,23 +352,23 @@
         </div>
     </div>
 
-    <!-- KONUTUBE YKS KAMP ARAYICI -->
+    <!-- KONUTUBE YKS KAMP ARAYICI (GÜNCELLENEN BÖLÜM) -->
     <div id="konuTubeSayfasi" class="page-section">
         <div class="feature-card">
-            <h3>🎥 KonuTube - YKS Kamp & Video Arayıcı</h3>
-            <p style="font-size: 12px; color: #64748b;">Ders ve hocanı seç, en güncel kamp videolarını dakikalarıyla gör ve programına otomatik böl!</p>
+            <h3>🎥 KonuTube - YouTube Kamp & Video Odası</h3>
+            <p style="font-size: 12px; color: #64748b;">Aker Kartal, Mert Hoca, Kenan Kara, Özcan Aykın, Dr. Biyoloji ve tüm hocaların bütün kamp videoları burada! İzlediğin videoları tikle, seçtiğin günlere bölerek programa tek tıkla ekle!</p>
             
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
                 <select id="ktSeviye" onchange="ktFiltrele()"><option value="TYT">TYT</option><option value="AYT">AYT</option></select>
-                <select id="ktDers" onchange="ktFiltrele()"><option value="Geometri">Geometri</option><option value="Matematik">Matematik</option><option value="Fizik">Fizik</option><option value="Kimya">Kimya</option><option value="Biyoloji">Biyoloji</option><option value="Türkçe">Türkçe</option></select>
-                <select id="ktHoca" onchange="ktFiltrele()"><option value="Kenan Kara">Kenan Kara</option><option value="Mert Hoca">Mert Hoca</option><option value="Eyüp B.">Eyüp B.</option><option value="Özcan Aykın">Özcan Aykın</option><option value="Görkem Şahin">Görkem Şahin</option><option value="Dr. Biyoloji">Dr. Biyoloji</option><option value="Rüştü Hoca">Rüştü Hoca</option></select>
+                <select id="ktDers" onchange="ktFiltrele()"><option value="Türkçe">Türkçe / Edebiyat</option><option value="Matematik">Matematik</option><option value="Geometri">Geometri</option><option value="Fizik">Fizik</option><option value="Kimya">Kimya</option><option value="Biyoloji">Biyoloji</option></select>
+                <select id="ktHoca" onchange="ktFiltrele()"></select>
             </div>
 
             <div id="ktSonuclar" class="konutube-grid"></div>
         </div>
     </div>
 
-    <!-- 2. SEKME: AYLIK PLANLAMA -->
+    <!-- AYLIK PLANLAMA -->
     <div id="planlamaSayfasi" class="page-section">
         <div class="feature-card">
             <h3>📅 Aylara Göre Çalışma & Konu Planlaması</h3>
@@ -414,7 +376,7 @@
         </div>
     </div>
 
-    <!-- 3. SEKME: YKS REHBERİ -->
+    <!-- YKS REHBERİ -->
     <div id="yksRehberSayfasi" class="page-section">
         <div class="feature-card">
             <h3>💡 YKS Çalışma Taktikleri</h3>
@@ -422,7 +384,7 @@
         </div>
     </div>
 
-    <!-- 4. SEKME: YKS HEDEFLER -->
+    <!-- YKS HEDEFLER -->
     <div id="yksHedefSayfasi" class="page-section">
         <div class="feature-card" style="text-align: center;">
             <h3>🎯 YKS 2027 Geri Sayım</h3>
@@ -437,44 +399,33 @@
         </div>
     </div>
 
-    <!-- 5. SEKME: MEB & ÖSYM -->
+    <!-- MEB & ÖSYM -->
     <div id="mebSayfasi" class="page-section">
         <div class="feature-card">
             <h3>📖 MEB & ÖSYM Resmi Kaynaklar</h3>
             <p style="font-size:12px; color:#666;">Resmi MEB müfredatı özetleri, ÖSYM çıkmış soruları ve ikiz soru pratikleri!</p>
 
-            <div class="meb-grid">
-                <div class="meb-card">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:10px;">
+                <div style="background:var(--card-color); border:1px solid #ffd8d8; padding:12px; border-radius:8px; border-left:4px solid var(--accent);">
                     <b>📖 MEB Konu Özetleri</b>
                     <p style="font-size:11px; color:#666;">Kazanım bazlı hızlı özet notları.</p>
-                    <a href="https://ogmmateryal.eba.gov.tr/" target="_blank" class="yt-link-btn">➡️ OGM Materyal'e Git</a>
+                    <a href="https://ogmmateryal.eba.gov.tr/" target="_blank" style="color:#ff0000; text-decoration:none; font-weight:bold; font-size:11px;">➡️ OGM Materyal'e Git</a>
                 </div>
-                <div class="meb-card">
+                <div style="background:var(--card-color); border:1px solid #ffd8d8; padding:12px; border-radius:8px; border-left:4px solid var(--accent);">
                     <b>📝 MEB Mini Denemeler</b>
                     <p style="font-size:11px; color:#666;">MEB'in yayınladığı online denemeler.</p>
-                    <a href="https://ogmmateryal.eba.gov.tr/yks-kamptestleri" target="_blank" class="yt-link-btn">➡️ MEB Denemelere Bak</a>
+                    <a href="https://ogmmateryal.eba.gov.tr/yks-kamptestleri" target="_blank" style="color:#ff0000; text-decoration:none; font-weight:bold; font-size:11px;">➡️ MEB Denemelere Bak</a>
                 </div>
-                <div class="meb-card">
+                <div style="background:var(--card-color); border:1px solid #ffd8d8; padding:12px; border-radius:8px; border-left:4px solid var(--accent);">
                     <b>🎓 ÖSYM Çıkmış Sorular</b>
                     <p style="font-size:11px; color:#666;">Son yılların TYT ve AYT arşivleri.</p>
-                    <a href="https://www.osym.gov.tr" target="_blank" class="yt-link-btn">➡️ ÖSYM Arşivine Git</a>
+                    <a href="https://www.osym.gov.tr" target="_blank" style="color:#ff0000; text-decoration:none; font-weight:bold; font-size:11px;">➡️ ÖSYM Arşivine Git</a>
                 </div>
-                <div class="meb-card">
-                    <b>👯 İkiz Sorular (Benzer Pratik)</b>
-                    <p style="font-size:11px; color:#666;">Çıkmış soruların mantığında ikiz sorular.</p>
-                    <button class="draw-btn" style="margin-top:5px;" onclick="ikizSoruGoster()">İkiz Soru Çöz ✨</button>
-                </div>
-            </div>
-            
-            <div id="ikizSoruAlani" style="display:none; margin-top:15px; padding:15px; background:var(--card-color); border-radius:8px; border:2px dashed var(--accent);">
-                <h4 style="color:var(--accent); margin-top:0;">✨ Günün ÖSYM İkiz Sorusu (Matematik)</h4>
-                <p style="font-size:13px;"><b>Soru:</b> Bir veri grubundaki sayılar küçükten büyüğe sıralandığında veri sayısı tek ise ortadaki sayıya medyan denir. Sayı dizisi: 3, 5, 8, x, 12, 15. Bu veri dizisinin medyanı 9 olduğuna göre x kaçtır?</p>
-                <button class="draw-btn" onclick="alert('Çözüm: Sayı adedi 6 (çift). Medyan ortadaki iki sayının ortalamasıdır: (8 + x) / 2 = 9 => 8 + x = 18 => x = 10 olur!')">Çözümü Göster 💡</button>
             </div>
         </div>
     </div>
 
-    <!-- 6. SEKME: HATA DEFTERİ -->
+    <!-- HATA DEFTERİ -->
     <div id="soruSayfasi" class="page-section">
         <div class="feature-card">
             <h3>📸 Fotoğraflı & Çizimli Hata Defteri</h3>
@@ -486,7 +437,7 @@
         </div>
     </div>
 
-    <!-- 7. SEKME: ÇALIŞMA SAYACI -->
+    <!-- ÇALIŞMA SAYACI -->
     <div id="sayacSayfasi" class="page-section">
         <div class="timer-container">
             <h3>⏱️ Odaklanma Sayacı (Pomodoro)</h3>
@@ -504,11 +455,10 @@
         </div>
     </div>
 
-    <!-- 8. SEKME: TATLI YARIŞ PANOSU -->
+    <!-- SKOR PANOSU -->
     <div id="skorSayfasi" class="page-section">
         <div class="feature-card">
             <h3>🏆 Haftalık Başarı Kıyaslaması</h3>
-            <p>Bu haftaki ders tamamlama oranlarınız:</p>
             <div style="margin-bottom: 15px;">
                 <b>👑 Sen: <span id="skorBen">%0</span></b>
                 <div style="background:#ddd; border-radius:10px; height:15px; overflow:hidden;">
@@ -524,7 +474,7 @@
         </div>
     </div>
 
-    <!-- 9. SEKME: DENEME NET TAKİBİ -->
+    <!-- NET TAKİBİ -->
     <div id="netSayfasi" class="page-section">
         <div class="feature-card">
             <h3>📚 Deneme Net Kaydı</h3>
@@ -540,11 +490,10 @@
         </div>
     </div>
 
-    <!-- 10. SEKME: ODAKLANMA SESLERİ -->
+    <!-- ODAKLANMA SESLERİ -->
     <div id="muzikSayfasi" class="page-section">
         <div class="feature-card" style="text-align:center;">
             <h3>🎵 Arkaplan Çalışma Sesleri</h3>
-            <p>Ders çalışırken odaklanmana yardımcı olacak playlistler:</p>
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
                 <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" class="btn-timer-action" style="text-decoration:none;">🎧 Lo-Fi Study Music</a>
                 <a href="https://www.youtube.com/watch?v=mPZkdNF6084" target="_blank" class="btn-timer-action" style="background:#34495e; text-decoration:none;">🌧️ Yağmur Sesi</a>
@@ -553,7 +502,7 @@
         </div>
     </div>
 
-    <!-- 11. SEKME: MOTİVASYON NOTLARI -->
+    <!-- MOTİVASYON NOTLARI -->
     <div id="notlarSayfasi" class="page-section">
         <div class="feature-card">
             <h3>💌 Canlı Motivasyon Notları</h3>
@@ -568,13 +517,13 @@
 <div class="modal-overlay" id="solModalOverlay">
     <div class="sol-modal">
         <div class="sol-modal-header">
-            <h3 class="sol-modal-title" id="mTitle">Deneme Çözme</h3>
+            <h3 class="sol-modal-title" id="mTitle">Ödev Detayı</h3>
             <button class="sol-modal-close" onclick="modalKapat()">✕</button>
         </div>
 
         <div class="modal-info-row">
             <span class="modal-info-label">🏷️ Ödev Tipi</span>
-            <span class="badge-type" id="mType">Deneme</span>
+            <span class="badge-type" id="mType">Konu</span>
         </div>
         <div class="modal-info-row">
             <span class="modal-info-label"># Ders</span>
@@ -586,7 +535,7 @@
         </div>
         <div class="modal-info-row">
             <span class="modal-info-label">🔢 Toplam Yük</span>
-            <span class="modal-info-value" id="mMiktar">6 Test (Günlük ~3)</span>
+            <span class="modal-info-value" id="mMiktar">10 Video</span>
         </div>
         <div class="modal-info-row">
             <span class="modal-info-label">⏱️ Toplam Süre</span>
@@ -604,7 +553,6 @@
             🗑️ Bu Ödevi Programdan Tamamen Kaldır
         </button>
 
-        <!-- SADECE SEÇİLİ GÜNLERİN YÜZDELERİ (GÜN EKLE BUTONLU) -->
         <div style="margin-top: 15px;">
             <div style="font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 5px;">📅 Atanmış Günler ve Durum:</div>
             <div class="days-pct-flex" id="atanmisGunlerContainer"></div>
@@ -635,7 +583,6 @@
         <div id="tabGun" class="tab-content">
             <div class="progress-box-card">
                 <div class="progress-box-title">➕ Programa Yeni Gün Ekle</div>
-                <p style="font-size:11px; color:#64748b; margin-top:0;">Yeni gün eklediğinde toplam soru ve süre günler arasında eşit olarak bölüştürülür!</p>
                 <div style="margin-bottom:10px;">
                     <select id="yeniGunEkleSelect" style="width:100%; font-weight:bold;"></select>
                 </div>
@@ -664,48 +611,118 @@ const db = firebase.database();
 const gunler = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
 const aylar = [
     "Ocak ❄️", "Şubat ❄️", "Mart 🌸", "Nisan 🌸", "Mayıs 🌸", "Haziran ☀️",
-    "Temmuz ☀️", "Ağustos ☀️", "Eylul 🍂", "Ekim 🍂", "Kasım 🍂", "Aralık ❄️"
+    "Temmuz ☀️", "Ağustos ☀️", "Eylül 🍂", "Ekim 🍂", "Kasım 🍂", "Aralık ❄️"
 ];
 
 let aktifProfil = 'ben';
 let localProgramData = [];
 let noteSaveTimeout = null;
 
+// DETAYLI YOUTUBE KAMPLARI ARŞİVİ (Fotoğraflarda Gönderdiğin Tüm Hocalar)
 const konutubeVerileri = [
-    { seviye: "TYT", ders: "Geometri", hoca: "Kenan Kara", konu: "Doğruda ve Üçgende Açılar", videolar: ["1. Doğruda Açılar 1 (28 dk)", "2. Doğruda Açılar 2 (22 dk)", "3. Üçgende Açılar 1 (35 dk)", "4. Üçgende Açılar 2 (30 dk)", "5. Zirve Soru Çözümü (40 dk)"], toplamDk: 155 },
-    { seviye: "TYT", ders: "Geometri", hoca: "Kenan Kara", konu: "Özel Üçgenler", videolar: ["1. Dik Üçgen Pisagor (30 dk)", "2. Öklid Bağıntıları (25 dk)", "3. 30-60-90 & Özel Açılar (35 dk)", "4. İkizkenar Üçgen (32 dk)", "5. Eşkenar Üçgen (28 dk)"], toplamDk: 150 },
-    { seviye: "TYT", ders: "Matematik", hoca: "Mert Hoca", konu: "Sayı Basamakları", videolar: ["1. Sayı Basamakları Konu Anlatımı (45 dk)", "2. Basamak Analizi Soru Çözümü (38 dk)", "3. Efişinado Testi (50 dk)"], toplamDk: 133 },
-    { seviye: "AYT", ders: "Matematik", hoca: "Eyüp B.", konu: "Trigonometri", videolar: ["1. Yönlü Açılar ve Birim Çember (40 dk)", "2. Trigonometrik Fonksiyonlar (50 dk)", "3. Toplam Fark Formülleri (45 dk)", "4. Trigonometrik Denklemler (55 dk)"], toplamDk: 190 },
-    { seviye: "TYT", ders: "Fizik", hoca: "Özcan Aykın", konu: "Vektörler ve Kuvvet", videolar: ["1. Vektörlerin Özellikleri (25 dk)", "2. Bileşke Vektör Bulma (30 dk)", "3. Kesişen Kuvvetler (35 dk)"], toplamDk: 90 },
-    { seviye: "AYT", ders: "Kimya", hoca: "Görkem Şahin", konu: "Modern Atom Teorisi", videolar: ["1. Quantum Sayıları (35 dk)", "2. Elektron Dizilimleri (40 dk)", "3. Periyodik Özellikler (45 dk)"], toplamDk: 120 }
+    {
+        seviye: "TYT", ders: "Türkçe", hoca: "Aker Kartal", kampAdi: "2027 TYT Türkçe Kampı (71 Video)",
+        videolar: [
+            "2027 ~ Türkçe Derse Giriş (11:44)",
+            "1) Ses Bilgisi - 1 (37:19)",
+            "2) Ses Bilgisi - 2 (32:10)",
+            "3) Yazım Kuralları - 1 (40:05)",
+            "4) Yazım Kuralları - 2 (38:12)",
+            "5) Noktalama İşaretleri - 1 (35:20)",
+            "6) Noktalama İşaretleri - 2 (29:45)",
+            "7) Sözcükte Anlam (42:10)",
+            "8) Cümlede Anlam (45:00)",
+            "9) Paragrafta Yapı & Teknikler (50:15)",
+            "10) Paragrafta Soru Tipleri (48:30)"
+        ], toplamDk: 410
+    },
+    {
+        seviye: "TYT", ders: "Matematik", hoca: "Mert Hoca", kampAdi: "70 Günde TYT Matematik Kampı (164 Video)",
+        videolar: [
+            "70 Günde TYT Matematik-2026 Başlıyor! Yol Haritası (55:19)",
+            "Sözleşme İmzalıyoruz! 0.Gün (12:35)",
+            "Sayı Kümleri | 1.Gün - 1.Video (42:10)",
+            "Sayı Kümleri | 1.Gün - 2.Video (38:15)",
+            "Tek ve Çift Sayılar | 2.Gün (45:00)",
+            "Pozitif ve Negatif Sayılar | 3.Gün (35:20)",
+            "Arşık Sayılar | 4.Gün (40:10)",
+            "Sayı Basamakları & Basamak Analizi | 5.Gün (50:00)",
+            "Bölme - Bölünebilme | 6.Gün (48:30)",
+            "EBOB - EKOK | 7.Gün (55:10)"
+        ], toplamDk: 420
+    },
+    {
+        seviye: "TYT", ders: "Geometri", hoca: "Kenan Kara", kampAdi: "TYT-AYT Geometri Kampı",
+        videolar: [
+            "Doğruda Açılar 1 (28 dk)",
+            "Doğruda Açılar 2 (22 dk)",
+            "Üçgende Açılar 1 (35 dk)",
+            "Üçgende Açılar 2 (30 dk)",
+            "Dik Üçgen & Pisagor (30 dk)",
+            "Öklid Bağıntıları (25 dk)",
+            "30-60-90 & Özel Açılar (35 dk)",
+            "İkizkenar Üçgen (32 dk)",
+            "Eşkenar Üçgen (28 dk)"
+        ], toplamDk: 265
+    },
+    {
+        seviye: "TYT", ders: "Fizik", hoca: "Özcan Aykın", kampAdi: "TYT Fizik Kampı (55 Gün)",
+        videolar: [
+            "Fizik Bilimine Giriş - 1 (25 dk)",
+            "Fiziksel Nicelikler - 2 (28 dk)",
+            "Madde ve Özellikleri - Özkütle (35 dk)",
+            "Dayanıklılık ve Yüzey Gerilimi (30 dk)",
+            "Vektörler ve Kuvvet (32 dk)",
+            "Hareket ve Hız Grafikleri (40 dk)"
+        ], toplamDk: 190
+    },
+    {
+        seviye: "TYT", ders: "Biyoloji", hoca: "Dr. Biyoloji", kampAdi: "TYT Biyoloji Nokta Atışı Kampı",
+        videolar: [
+            "Canlıların Ortak Özellikleri (30 dk)",
+            "Karbonhidratlar ve Yağlar (35 dk)",
+            "Proteinler ve Enzimler (40 dk)",
+            "Hücre Zarı ve Madde Geçişleri (45 dk)",
+            "Hücre Organelleri (50 dk)"
+        ], toplamDk: 200
+    },
+    {
+        seviye: "AYT", ders: "Biyoloji", hoca: "Betül Biyoloji", kampAdi: "AYT Biyoloji Sistemler Kampı",
+        videolar: [
+            "Sinir Sistemi - Nöron Yapısı (35 dk)",
+            "Impuls İletimi ve Beyin (42 dk)",
+            "Endokrin Sistem - Hormonlar (45 dk)",
+            "Duyu Organları - Göz ve Kulak (38 dk)",
+            "Destek ve Hareket Sistemi (40 dk)"
+        ], toplamDk: 200
+    },
+    {
+        seviye: "AYT", ders: "Kimya", hoca: "Ferrum / Görkem Şahin", kampAdi: "AYT Kimya Kampı",
+        videolar: [
+            "Modern Atom Teorisi - Kuantum Sayıları (35 dk)",
+            "Elektron Dizilimi & Periyodik Cetvel (40 dk)",
+            "Gaz Yasaları & İdeal Gaz Denklemi (45 dk)",
+            "Sıvı Çözeltiler & Derişim (50 dk)",
+            "Kimyasal Tepkimelerde Enerji (38 dk)"
+        ], toplamDk: 208
+    }
 ];
 
 const yayinlarData = {
     "345 Yayınları": ["345 TYT Matematik", "345 AYT Matematik", "345 TYT Türkçe", "345 TYT Fizik", "345 AYT Fizik", "345 TYT Kimya", "345 AYT Biyoloji", "345 TYT Fen Denemeleri"],
-    "Bilgi Sarmal": ["Bilgi Sarmal TYT Matematik", "Bilgi Sarmal AYT Matematik", "Bilgi Sarmal Paragraf", "Bilgi Sarmal Problem", "Bilgi Sarmal Türkçe", "Bilgi Sarmal Geometri", "Bilgi Sarmal TYT Fizik"],
-    "3D Yayınları": ["3D TYT Matematik", "3D AYT Matematik", "3D Geometri", "3D TYT Türkçe", "3D Branş Denemeleri", "3D VDD Matematik"],
-    "Orijinal Yayınları": ["Orijinal TYT Matematik", "Orijinal AYT Matematik", "Orijinal Geometri", "Orijinal Mikro TYT", "Orijinal LTİ Fasikülü"],
+    "Bilgi Sarmal": ["Bilgi Sarmal TYT Matematik", "Bilgi Sarmal AYT Matematik", "Bilgi Sarmal Paragraf", "Bilgi Sarmal Problem", "Bilgi Sarmal Türkçe", "Bilgi Sarmal Geometri"],
+    "3D Yayınları": ["3D TYT Matematik", "3D AYT Matematik", "3D Geometri", "3D TYT Türkçe", "3D VDD Matematik"],
+    "Orijinal Yayınları": ["Orijinal TYT Matematik", "Orijinal AYT Matematik", "Orijinal Geometri"],
     "Barış Yayınları": ["Barış Çelenk TYT Matematik", "Barış Çelenk AYT Matematik", "Barış Geometri", "Barış Türev-İntegral Fasikülü"],
-    "Apotemi Yayınları": ["Apotemi Trigonometri", "Apotemi Türev", "Apotemi İntegral", "Apotemi Problem", "Apotemi Sistemler", "Apotemi TYT Fen Denemeleri"],
-    "Acil Yayınları": ["Acil TYT Matematik", "Acil AYT Matematik", "Acil Geometri", "Acil İlaç Serisi"],
-    "Mert Hoca Yayınları": ["70 Günde TYT Matematik", "42 Günde AYT Matematik", "60 Günde Geometri", "Efişinado Testleri"],
-    "Eyüp B. Yayınları": ["Eyüp B. TYT Matematik VDD", "Eyüp B. AYT Matematik VDD", "Eyüp B. Geometri VDD"],
-    "Aydın Yayınları": ["Aydın TYT Kimya", "Aydın AYT Kimya", "Aydın TYT-AYT Fizik"],
-    "Biyotik Yayınları": ["Biyotik TYT Biyoloji", "Biyotik AYT Biyoloji", "Biyotik Denemeleri"],
-    "Orbital Yayınları": ["Orbital TYT Kimya", "Orbital AYT Kimya"],
-    "KR Akademi": ["Poster Notlar Serisi", "Haritalarla Coğrafya", "YKS Soru Bankası"],
-    "Karekök Yayınları": ["Karekök Sıfır Matematik", "Karekök AYT Matematik"],
-    "Paraf Yayınları": ["Paraf TYT Matematik", "Paraf Z-Takım"],
-    "Hız ve Renk": ["Hız ve Renk Paragraf", "Hız ve Renk Problem", "Hız ve Renk TYT Fizik"],
-    "Limit Yayınları": ["Limit Edebiyat El Kitabı", "Limit Türkçe Soru Bankası"],
-    "VIP Yayınları": ["VIP Fizik Fasikülleri", "VIP TYT Fen"],
+    "Apotemi Yayınları": ["Apotemi Trigonometri", "Apotemi Türev", "Apotemi İntegral", "Apotemi Problem"],
+    "Acil Yayınları": ["Acil TYT Matematik", "Acil AYT Matematik", "Acil Geometri"],
     "Diğer / Özel": ["Deneme Deposu", "Yaprak Test", "Fasikül"]
 };
 
 const mufredatData = {
     TYT: {
         "Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme-Bölünebilme", "EBOB-EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü-Köklü", "Problemler(tümü)", "Kümeler", "Fonksiyonlar", "Permütasyon-Kombinasyon", "Olasılık"],
-        "Geometri": ["Doğruda-Üçgende Açılar", "Özel Üçgenler", "Üçgende Alan", "Çokgenler-Dörtgenler", "Çember-Daire", "Karma TYT Geometri", "Analitik Geometri", "Katı Cisimler"],
+        "Geometri": ["Doğruda-Üçgende Açılar", "Özel Üçgenler", "Üçgende Alan", "Çokgenler-Dörtgenler", "Çember-Daire", "Analitik Geometri", "Katı Cisimler"],
         "Türkçe": ["Paragraf", "Sözcükte-Cümlede Anlam", "Yazım-Noktalama", "Dil Bilgisi", "Ses-Yapı Bilgisi"],
         "Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Kuvvet ve Hareket", "İş, Güç ve Enerji", "Isı Sıcaklık", "Elektrik-Optik"],
         "Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler", "Maddenin Halleri", "Asit-Baz-Tuz"],
@@ -716,7 +733,7 @@ const mufredatData = {
         "Geometri": ["Analitik Geometri", "Çemberin Analitiği", "Dönüşümler", "Katı Cisimler"],
         "Fizik": ["Vektörler-Kuvvet", "Atışlar", "İtme-Momentum", "Elektrik-Manyetizma", "Çembersel Hareket", "Modern Fizik"],
         "Kimya": ["Modern Atom", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Enerji-Hız", "Denge", "Organik Kimya"],
-        "Biyoloji": ["İnsan Fizyolojisi", "Endokrin Sistem", "Sinir Sistemi", "Bitki Biyolojisi", "Genco-Protein Sentezi"]
+        "Biyoloji": ["İnsan Fizyologisı", "Endokrin Sistem", "Sinir Sistemi", "Bitki Biyolojisi", "Genco-Protein Sentezi"]
     }
 };
 
@@ -729,14 +746,11 @@ const hocaData = {
     "Türkçe": ["Aker Kartal", "Rüştü Hoca", "Kadir Gümüş"]
 };
 
-// TAM EKRAN FONKSİYONU
 function toggleFullscreen() {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(err => console.log(err));
     } else {
-        if (document.exitFullscreen) {
-            document.exitFullscreen();
-        }
+        if (document.exitFullscreen) document.exitFullscreen();
     }
 }
 
@@ -799,8 +813,7 @@ function liveListen() {
     });
 
     db.ref('anaNotlar/' + aktifProfil).on('value', (snapshot) => {
-        const notMetni = snapshot.val() || '';
-        document.getElementById('mainNotesInput').value = notMetni;
+        document.getElementById('mainNotesInput').value = snapshot.val() || '';
     });
 
     db.ref('hedef/' + aktifProfil).on('value', (snapshot) => {
@@ -812,7 +825,6 @@ function liveListen() {
 
 function saveProgramData(data) { db.ref('programlar/' + aktifProfil).set(data); }
 
-// DEV NOT ALANINI OTOMATİK KAYDETME
 function anaNotlariKaydet() {
     clearTimeout(noteSaveTimeout);
     const val = document.getElementById('mainNotesInput').value;
@@ -856,15 +868,11 @@ function tahtayiCiz() {
             if(item.ders === "Biyoloji") dersTagClass += " bio";
 
             const alpha = (pct / 100) * 0.75;
-            const cardBgStyle = pct > 0 
-                ? `background: rgba(130, 180, 150, ${alpha});` 
-                : `background: var(--card-color);`;
+            const cardBgStyle = pct > 0 ? `background: rgba(130, 180, 150, ${alpha});` : `background: var(--card-color);`;
 
             const checkmarkHtml = pct >= 100 ? `
                 <div class="completion-checkmark">
-                    <svg viewBox="0 0 24 24">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
             ` : '';
 
@@ -918,7 +926,7 @@ function gorevEkle() {
 }
 
 function hizliGunEkle(gun) {
-    const ders = prompt(`${gun} gününe hangi dersi ekleyelim aşkım? (ör: TYT Matematik - Sayı Basamakları)`, "TYT - Matematik");
+    const ders = prompt(`${gun} gününe hangi dersi ekleyelim aşkım?`, "TYT - Matematik");
     if(ders) {
         localProgramData.push({
             id: Date.now() + Math.random(),
@@ -949,7 +957,6 @@ function solModaliAc(id) {
     document.getElementById('mSure').innerText = `${Math.floor(item.sure/60)}sa ${item.sure%60}dk`;
     document.getElementById('mToplamIlerleme').innerText = `%${item.tamamlanan || 0}`;
 
-    // SADECE SEÇİLİ GÜNLERİN YÜZDELERİNİ ÇİZ
     const container = document.getElementById('atanmisGunlerContainer');
     container.innerHTML = '';
 
@@ -1052,37 +1059,72 @@ function tumunuTemizle() {
     }
 }
 
-// KONUTUBE FİLTRELEME & PROGRAMA EKLEME
+// YENİ KONUTUBE FİLTRELEME VE TİKLİ VİDEO YÖNETİMİ
+function hocaListesiniGuncelle() {
+    const ders = document.getElementById('ktDers').value;
+    const hocaSel = document.getElementById('ktHoca');
+    hocaSel.innerHTML = '<option value="Tümü">Tüm Hocalar</option>';
+    
+    const hocalar = [...new Set(konutubeVerileri.filter(v => v.ders === ders).map(v => v.hoca))];
+    hocalar.forEach(h => {
+        hocaSel.innerHTML += `<option value="${h}">${h}</option>`;
+    });
+    ktFiltrele();
+}
+
 function ktFiltrele() {
     const seviye = document.getElementById('ktSeviye').value;
     const ders = document.getElementById('ktDers').value;
     const hoca = document.getElementById('ktHoca').value;
 
-    const res = konutubeVerileri.filter(v => v.seviye === seviye && v.ders === ders && v.hoca === hoca);
+    let res = konutubeVerileri.filter(v => v.seviye === seviye && v.ders === ders);
+    if(hoca && hoca !== 'Tümü') res = res.filter(v => v.hoca === hoca);
+
     const container = document.getElementById('ktSonuclar');
     container.innerHTML = '';
 
     if(res.length === 0) {
-        container.innerHTML = '<div style="grid-column:1/-1; color:#94a3b8; font-size:13px;">Aranan kritere uygun kamp videosu bulunamadı.</div>';
+        container.innerHTML = '<div style="grid-column:1/-1; color:#94a3b8; font-size:13px;">Seçilen kriterde kamp bulunamadı.</div>';
         return;
     }
 
     res.forEach((item, idx) => {
-        let vList = item.videolar.map(v => `<li><span>▶️ ${v}</span></li>`).join('');
+        let vList = item.videolar.map((v, vIdx) => `
+            <li>
+                <label>
+                    <input type="checkbox" id="kt_vid_${idx}_${vIdx}" value="${v}">
+                    <span>▶️ ${v}</span>
+                </label>
+            </li>
+        `).join('');
+
         container.innerHTML += `
             <div class="konutube-card">
                 <div class="konutube-header">
-                    <span>${item.hoca} - ${item.konu}</span>
+                    <span>${item.hoca} - ${item.kampAdi}</span>
                     <span>${item.videolar.length} Video</span>
                 </div>
                 <div class="konutube-body">
-                    <b>Kamp İçeriği:</b>
+                    <b>Kamp Video Listesi (İzlediklerini İşaretle):</b>
                     <ul class="konutube-video-list">${vList}</ul>
-                    <div style="font-size:11px; font-weight:bold; color:var(--accent); margin-bottom:10px;">
-                        ⏱️ Toplam Süre: ${item.toplamDk} Dakika
+                    
+                    <div style="font-size:11px; font-weight:bold; color:var(--accent); margin: 8px 0;">
+                        ⏱️ Toplam Kamp Süresi: ~${item.toplamDk} Dk
                     </div>
-                    <button class="draw-btn" style="width:100%; padding:10px;" onclick="ktKampiniEkle(${idx})">
-                        ➕ Programıma Günlere Bölerek Ekle
+
+                    <div style="font-size:11px; font-weight:bold; color:#475569;">Eklenecek Günleri Seç:</div>
+                    <div class="kt-days-select" id="kt_days_${idx}">
+                        <label><input type="checkbox" value="Pazartesi" checked> Pts</label>
+                        <label><input type="checkbox" value="Salı"> Slı</label>
+                        <label><input type="checkbox" value="Çarşamba" checked> Çrş</label>
+                        <label><input type="checkbox" value="Perşembe"> Prş</label>
+                        <label><input type="checkbox" value="Cuma" checked> Cma</label>
+                        <label><input type="checkbox" value="Cumartesi"> Cts</label>
+                        <label><input type="checkbox" value="Pazar"> Pzr</label>
+                    </div>
+
+                    <button class="draw-btn" style="width:100%; padding:10px; margin-top:5px;" onclick="ktKampiniEkle(${idx})">
+                        ➕ Seçili/Tüm Videoları Günlere Bölerek Ekle
                     </button>
                 </div>
             </div>
@@ -1094,22 +1136,43 @@ function ktKampiniEkle(idx) {
     const item = konutubeVerileri[idx];
     if(!item) return;
 
+    // Seçili günleri al
+    const daysContainer = document.getElementById(`kt_days_${idx}`);
+    const secilenGunler = Array.from(daysContainer.querySelectorAll('input:checked')).map(cb => cb.value);
+
+    if(secilenGunler.length === 0) {
+        alert("Lütfen kamp videolarını bölmek için en az 1 gün seç aşkım!");
+        return;
+    }
+
+    // Seçili videolar var mı kontrol et, yoksa tümünü ekle
+    let secilenVideolar = [];
+    item.videolar.forEach((v, vIdx) => {
+        const cb = document.getElementById(`kt_vid_${idx}_${vIdx}`);
+        if(cb && cb.checked) secilenVideolar.push(v);
+    });
+
+    const eklenecekVideoSayisi = secilenVideolar.length > 0 ? secilenVideolar.length : item.videolar.length;
+    const baslik = secilenVideolar.length > 0 
+        ? `${item.hoca} (${secilenVideolar.length} Seçili Video)` 
+        : `${item.hoca} - ${item.kampAdi}`;
+
     localProgramData.push({
         id: Date.now() + Math.random(),
         seviye: item.seviye,
         kategori: "Konu",
         ders: item.ders,
-        konu: `${item.hoca} ile ${item.konu}`,
+        konu: baslik,
         yayin: "YouTube Kampı",
-        toplam: item.videolar.length,
-        sure: item.toplamDk,
-        atanmisGunler: ["Pazartesi", "Çarşamba", "Cuma"],
+        toplam: eklenecekVideoSayisi,
+        sure: Math.ceil(item.toplamDk * (eklenecekVideoSayisi / item.videolar.length)),
+        atanmisGunler: secilenGunler,
         tamamlanan: 0,
         gunlukIlerleme: {}
     });
 
     saveProgramData(localProgramData);
-    alert(`✨ ${item.hoca} - ${item.konu} kampı haftalık programına eklendi!`);
+    alert(`✨ ${baslik} seçilen günlere (${secilenGunler.join(', ')}) başarıyla bölündü ve programa eklendi!`);
 }
 
 function toggleSidebar() {
@@ -1122,7 +1185,7 @@ function toggleSidebar() {
 function sayfaDegistir(sayfaId) {
     document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
     document.getElementById(sayfaId).classList.add('active');
-    if(sayfaId === 'konuTubeSayfasi') ktFiltrele();
+    if(sayfaId === 'konuTubeSayfasi') hocaListesiniGuncelle();
     toggleSidebar();
 }
 
@@ -1156,7 +1219,7 @@ db.ref('notlar').on('value', (snap) => {
     }
 });
 
-// AYLIK PLANLAMA BÖLÜMÜ OLUŞTURMA
+// AYLIK PLANLAMA BÖLÜMÜ
 function aylikPlanlariOlustur() {
     const container = document.getElementById('aylikPlanlarContainer');
     if (!container) return;
@@ -1264,12 +1327,6 @@ function pauseCustomTimer() {
 function resetCustomTimer() {
     pauseCustomTimer();
     setCustomTimer();
-}
-
-// MEB İKİZ SORU
-function ikizSoruGoster() {
-    const alan = document.getElementById('ikizSoruAlani');
-    if(alan) alan.style.display = alan.style.display === 'none' ? 'block' : 'none';
 }
 
 // DENEME NET TAKİBİ
