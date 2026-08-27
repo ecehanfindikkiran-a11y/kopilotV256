@@ -1101,7 +1101,7 @@ function aylikHedefSil(ayIdx, itemIdx) {
 
 aylikPlanlariOlustur();
 
-// YKS GERİ SAYIM
+// YKS 2027 GERİ SAYIM
 function updateCountdown() {
     const yksDate = new Date('June 20, 2027 10:15:00').getTime();
     const now = new Date().getTime();
@@ -1170,7 +1170,7 @@ function netEkle() {
     const tur = document.getElementById('netTür').value;
     const turkce = document.getElementById('netTurkce').value || 0;
     const mat = document.getElementById('netMat').value || 0;
-    const sos = document.getElementById('netSos"><option>TYT</option>';
+    const sos = document.getElementById('netSos').value || 0;
     const fen = document.getElementById('netFen').value || 0;
     const toplam = parseFloat(turkce) + parseFloat(mat) + parseFloat(sos) + parseFloat(fen);
 
@@ -1215,37 +1215,41 @@ db.ref('hataDefteri/' + aktifProfil).on('value', snap => {
     if(data) {
         Object.keys(data).reverse().forEach(k => {
             const item = data[k];
-            list.innerHTML += `<div style="background:var(--card-color); padding:12px; border-radius:8px; border-left:4px solid var(--accent); font-size:13px;">
-                <div style="font-weight:bold; color:var(--accent); margin-bottom:4px;">📌 ${item.ders} <span style="font-size:11px; color:#64748b; font-weight:normal;">(${item.tarih})</span></div>
-                <div>${item.not}</div>
+            list.innerHTML += `<div style="background:var(--card-color); padding:10px; border-radius:8px; font-size:12px; border-left:4px solid var(--accent);">
+                <b>${item.ders}</b> (${item.tarih})<br>${item.not}
             </div>`;
         });
     }
 });
 
-// SKOR TABLOSUNU GÜNCELLEME
+// SKOR KIYASLAMA
 function skorlariGuncelle() {
     db.ref('programlar/ben').once('value', snapBen => {
-        const benData = snapBen.val() || [];
-        const benYuzde = benData.length > 0 ? Math.round((benData.filter(x => (x.tamamlanan || 0) >= 100).length / benData.length) * 100) : 0;
-        
-        document.getElementById('skorBen').innerText = `%${benYuzde}`;
-        document.getElementById('barBen').style.width = `${benYuzde}%`;
-
         db.ref('programlar/sevgili').once('value', snapSevgili => {
+            const benData = snapBen.val() || [];
             const sevgiliData = snapSevgili.val() || [];
-            const sevgiliYuzde = sevgiliData.length > 0 ? Math.round((sevgiliData.filter(x => (x.tamamlanan || 0) >= 100).length / sevgiliData.length) * 100) : 0;
-            
-            document.getElementById('skorSevgili').innerText = `%${sevgiliYuzde}`;
-            document.getElementById('barSevgili').style.width = `${sevgiliYuzde}%`;
+
+            const calcPct = (arr) => {
+                if(arr.length === 0) return 0;
+                const fin = arr.filter(x => (x.tamamlanan || 0) >= 100).length;
+                return Math.round((fin / arr.length) * 100);
+            };
+
+            const pBen = calcPct(benData);
+            const pSevgili = calcPct(sevgiliData);
+
+            if (document.getElementById('skorBen')) document.getElementById('skorBen').innerText = `%${pBen}`;
+            if (document.getElementById('barBen')) document.getElementById('barBen').style.width = `${pBen}%`;
+
+            if (document.getElementById('skorSevgili')) document.getElementById('skorSevgili').innerText = `%${pSevgili}`;
+            if (document.getElementById('barSevgili')) document.getElementById('barSevgili').style.width = `${pSevgili}%`;
         });
     });
 }
 
-// SAYFA İLK AÇILDIĞINDA BAŞLAT
 liveListen();
 </script>
-
 </body>
 </html>
+
 
