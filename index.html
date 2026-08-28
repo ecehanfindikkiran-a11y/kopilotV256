@@ -687,31 +687,128 @@ const yayinlarData = {
     "Diğer / Özel": ["Deneme Deposu", "Yaprak Test", "Fasikül"]
 };
 
+// YÜKLENEN MÜFREDAT BELGESİNDEKİ TÜM KONULAR EKLENDİ
 const mufredatData = {
     TYT: {
-        "Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme-Bölünebilme", "EBOB-EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü-Köklü", "Problemler(tümü)", "Kümeler", "Fonksiyonlar", "Permütasyon-Kombinasyon", "Olasılık"],
-        "Geometri": ["Doğruda-Üçgende Açılar", "Özel Üçgenler", "Üçgende Alan", "Çokgenler-Dörtgenler", "Çember-Daire", "Karma TYT Geometri", "Analitik Geometri", "Katı Cisimler"],
-        "Türkçe": ["Paragraf", "Sözcükte-Cümlede Anlam", "Yazım-Noktalama", "Dil Bilgisi", "Ses-Yapı Bilgisi"],
-        "Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Kuvvet ve Hareket", "İş, Güç ve Enerji", "Isı Sıcaklık", "Elektrik-Optik"],
-        "Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler", "Maddenin Halleri", "Asit-Baz-Tuz"],
-        "Biyoloji": ["Canlıların Ortak Özellikleri", "Hücre", "Canlılar Dünyası", "Kalıtım", "Ekosistem"]
+        "Türkçe": [
+            "Sözcükte Anlam", "Cümlede Anlam", "Paragrafta Anlam", "Anlatım Biçimleri", 
+            "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı", 
+            "Sözcük Türleri", "Edat-Bağlaç-Ünlem", "Fiil-Ek Fiil", "Fiilimsi", 
+            "Fiilde Çatı", "Deyim ve Atasözü", "Cümlenin Öğeleri", "Cümle Türleri", 
+            "Anlatım Bozuklukları"
+        ],
+        "Matematik": [
+            "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB-EKOK", 
+            "Rasyonel Sayılar-Ondalık Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", 
+            "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran-Orantı", 
+            "Denklem Çözme", "Problemler", "Kümeler-Kartezyen Çarpımı", "Fonksiyonlar", 
+            "Permütasyon", "Kombinasyon", "Binom", "Olasılık", "İstatistik", 
+            "2. Dereceden Denklemler", "Karmaşık Sayılar", "Polinomlar", "Mantık", "Veri Analizi"
+        ],
+        "Geometri": [
+            "Doğruda ve Üçgende Açılar", "Üçgende Açı-Kenar Bağıntıları", "Üçgende Benzerlik", 
+            "Üçgende Açıortay-Kenarortay", "Dik Üçgen", "İkizkenar Üçgen", "Eşkenar Üçgen", 
+            "Üçgende Alan", "Çokgenler", "Dörtgenler", "Yamuk-Paralelkenar", "Eşkenar Dörtgen", 
+            "Dikdörtgen", "Kare", "Deltoid", "Çemberde Açı", "Çemberde Uzunluk", 
+            "Dairenin Çevresi ve Alanı", "Doğrunun Analitik İncelenmesi", "Çemberin Analitik İncelenmesi", 
+            "Katı Cisimler (Prizma, Küp, Piramit, Dikdörtgenler Prizması, Silindir, Konı, Küre)"
+        ],
+        "Fizik": [
+            "Fizik Bilimine Giriş", "Madde ve Özellikleri", "Kuvvet ve Hareket", "İş, Güç ve Enerji", 
+            "Isı, Sıcaklık ve Genleşme", "Basınç", "Kaldırma Kuvveti", "Elektrik ve Manyetizma", 
+            "Dalgalar", "Optik"
+        ],
+        "Kimya": [
+            "Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", 
+            "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları ve Kimyasal Hesaplamalar", 
+            "Karışımlar", "Asitler-Bazlar ve Tuzlar", "Kimya Her Yerde"
+        ],
+        "Biyoloji": [
+            "Yaşam Bilimi Biyoloji", "Hücre", "Canlılar Dünyası", "Hücre Bölünmeleri ve Üreme", 
+            "Kalıtımın Genel İlkeleri", "Ekosistem Ekolojisi ve Güncel Çevre Sorunları"
+        ],
+        "Tarih": [
+            "Tarih Bilimine Giriş", "Uygarlığın Doğuşu ve İlk Uygarlıklar", "İlk Türk Devletleri", 
+            "İslam Tarihi ve Uygarlığı", "Türk-İslam Devletleri", "Türkler'in İslamiyeti Kabulü", 
+            "Türkiye Tarihi", "Beylikten Devlete (1300-1453)", "Dünya Gücü: Osmanlı Devleti", 
+            "Osmanlı Duraklama Dönemi", "Gerileme Devri (1699-1792)", "Arayış Yılları (17. Yüzyıl)", 
+            "Avrupa ve Osmanlı Devleti (18. Yüzyıl)", "En Uzun Yüzyıl (1800-1922)", 
+            "20. Yüzyıl Başlarında Osmanlı Devleti", "XIX. YY Osmanlı Devleti", 
+            "1.Dünya Savaşı-Milli Mücadeleye Hazırlık D.", "Kurtuluş Savaşında Cepheler", 
+            "Türk İnkılabı", "Atatürkçülük ve Atatürk İlkeleri", "Türk Dış Politikası"
+        ],
+        "Coğrafya": [
+            "İnsan ve Doğa", "Dünya'nın Şekli ve Hareketleri", "Coğrafi Konum", "Harita Bilgisi", 
+            "Atmosfer ve Sıcaklık", "İklimler", "Basınç ve Rüzgarlar", "Nem, Yağış ve Buharlaşma", 
+            "İç Kuvvetler / Dış Kuvvetler", "Su-Toprak ve Bitkiler", "Nüfus-Göç-Yerleşme", 
+            "Türkiye'nin Yer Şekilleri", "Ekonomik Faaliyetler", "Bölgeler ve Ülkeler", 
+            "Uluslararası Ulaşım Hatları", "Çevre ve Toplum", "Doğal Afetler"
+        ],
+        "Felsefe": [
+            "Felsefe'nin Alanı", "Bilgi Felsefesi", "Bilim Felsefesi", "Varlık Felsefesi", 
+            "Ahlak Felsefesi", "Siyaset Felsefesi", "Sanat Felsefesi", "Din Felsefesi"
+        ],
+        "Din Kültürü": [
+            "İnsan ve Din (İnanç)", "İbadet", "Hz. Muhammed'in Hayatı", "Vahiy ve Akıl", 
+            "İslam Düşüncesi ve Yorumu", "İslamda Değerler, Sanat ve Laiklik", "Yaşayan Dinler"
+        ]
     },
     AYT: {
-        "Matematik": ["Polinomlar", "2. Dereceden Denklemler", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit", "Türev", "İntegral"],
-        "Geometri": ["Analitik Geometri", "Çemberin Analitiği", "Dönüşümler", "Katı Cisimler"],
-        "Fizik": ["Vektörler-Kuvvet", "Atışlar", "İtme-Momentum", "Elektrik-Manyetizma", "Çembersel Hareket", "Modern Fizik"],
-        "Kimya": ["Modern Atom", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Enerji-Hız", "Denge", "Organik Kimya"],
-        "Biyoloji": ["İnsan Fizyolojisi", "Endokrin Sistem", "Sinir Sistemi", "Bitki Biyolojisi", "Genco-Protein Sentezi"]
+        "Matematik": [
+            "Temel Kavramlar", "Sayı Basamakları", "Bölme ve Bölünebilme", "EBOB-EKOK", 
+            "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", 
+            "Köklü Sayılar", "Çarpanlara Ayırma", "Oran Orantı", "Denklem Çözme", "Problemler", 
+            "Kümeler", "Kartezyen Çarpım", "Mantık", "Fonksiyonlar", "Polinomlar", 
+            "2.Dereceden Denklemler", "Permütasyon ve Kombinasyon", "Binom ve Olasılık", 
+            "İstatistik", "Karmaşık Sayılar", "2.Dereceden Eşitsizlikler", "Parabol", 
+            "Trigonometri", "Logaritma", "Diziler", "Limit", "Türev", "İntegral"
+        ],
+        "Geometri": [
+            "Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "Dik Üçgende Trigonometrik Bağıntılar", 
+            "İkizkenar ve Eşkenar Üçgen", "Üçgende Alanlar", "Üçgende Açıortay Bağıntıları", 
+            "Üçgende Kenarortay Bağıntıları", "Üçgende Eşlik ve Benzerlik", "Üçgende Açı-Kenar Bağıntıları", 
+            "Çokgenler", "Dörtgenler", "Yamuk", "Paralelkenar", "Eşkenar Dörtgen - Deltoid", 
+            "Dikdörtgen", "Çemberde Açılar", "Çemberde Uzunluk", "Daire", "Prizmalar", "Piramitler", 
+            "Küre", "Koordinat Düzlemi ve Noktanın Analitiği", "Doğrunun Analitiği", 
+            "Tekrar Eden, Dönen ve Yansıyan Şekiller", "Dönüşümlerle Geometri", "Trigonometri", 
+            "Çemberin Analitiği"
+        ],
+        "Fizik": [
+            "Vektörler", "Kuvvet, Tork ve Denge", "Kütle Merkezi", "Basit Makineler", "Hareket", 
+            "Newton'un Hareket Yasaları", "İş, Güç ve Enerji I", "Atışlar", "İtme ve Momentum", 
+            "Elektrik Alan ve Potansiyel", "Paralel Levhalar ve Sığa", "Manyetik Alan ve Manyetik Kuvvet", 
+            "İndüksiyon, Alternatif Akım ve Transformatörler", "Çembersel Hareket", 
+            "Kütle Çekim ve Kepler Yasaları", "Basit Harmonik Hareket", "Dalga Mekaniği ve Elektromanyetik Dalgalar", 
+            "Atom Modelleri", "Büyük Patlama ve Radyoaktivite", "Modern Fizik", 
+            "Modern Fiziğin Teknolojideki Uygulamaları"
+        ],
+        "Kimya": [
+            "Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler ve Çözünürlük", "Kimyasal Tepkimelerde Enerji", 
+            "Tepkimelerde Hız ve Denge", "Kimya ve Elektrik", "Karbon Kimyası", "Organik Kimya", 
+            "Enerji Kaynakları ve Bilimsel Gelişmeler"
+        ],
+        "Biyoloji": [
+            "Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket Sistemi", 
+            "Sindirim Sistemi", "Dolaşım ve Bağışıklık Sistemi", "Solunum Sistemi", "Üriner Sistem", 
+            "Üreme Sistemi ve Embriyonik Gelişim", "Komünite ve Popülasyon Ekolojisi", "Nükleik Asitler", 
+            "Genetik Şifre ve Protein Sentezi", "Canlılık ve Enerji", "Fotosentez ve Kemosentez", 
+            "Hücresel Solunum", "Bitki Biyolojisi", "Canlılar ve Çevre"
+        ]
     }
 };
 
+// BELGEDEKİ ÖZEL REHBERLİK HOCALARI DAHİL EDİLDİ
 const hocaData = {
     "Matematik": ["Mert Hoca", "Eyüp B.", "Rehber Matematik", "Bıyıklı Matematik", "Kendi Çözümüm"],
     "Geometri": ["Kenan Kara", "Eyüp B.", "Mert Hoca"],
     "Fizik": ["Özcan Aykın", "VIP Fizik", "Fizikle Barış"],
     "Kimya": ["Ferrum", "Görkem Şahin", "Kimyasal Gelişmeler"],
-    "Biyoloji": ["Betül Biyoloji", "Dr. Biyoloji / Selin Hoca", "Biosem"],
-    "Türkçe": ["Aker Kartal", "Rüştü Hoca", "Kadir Gümüş"]
+    "Biyoloji": ["Betül Biyoloji", "Dr. Biyoloji", "Selin Hoca", "Biosem"],
+    "Türkçe": ["Aker Kartal", "Rüştü Hoca", "Kadir Gümüş"],
+    "Tarih": ["Ramazan Yetgin", "Aydın Yüce"],
+    "Coğrafya": ["Yunus Hoca", "Bayram Meral"],
+    "Felsefe": ["Caner Hoca"],
+    "Din Kültürü": ["Kendi Çözümüm"]
 };
 
 // TAM EKRAN FONKSİYONU
@@ -1251,5 +1348,4 @@ liveListen();
 </script>
 </body>
 </html>
-
 
