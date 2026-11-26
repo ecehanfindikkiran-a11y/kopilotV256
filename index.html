@@ -3,1206 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YKS PİLOT - Kişisel Çalışma & Takip Platformu</title>
+  <title>YKS PİLOT — Kişisel YKS Takip &amp; Rehberlik Paneli</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sidebar: '#0b0d0e',
+            workspace: '#f8fafc',
+            emeraldBrand: '#10b981',
+            purpleBrand: '#7c3aed',
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02)',
+            soft: '0 8px 30px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .sidebar-bg { background-color: #0b0f13; }
-    .nav-active { background-color: rgba(16, 185, 129, 0.14); border: 1px solid #10b981; color: #ffffff; }
-    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-    .card-shadow { box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04); }
+    * { box-sizing: border-box; }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Sleek scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Custom Checkbox for Topic Matrix & Dashboard */
+    .matrix-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #cbd5e1;
+      border-radius: 7px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+    .matrix-checkbox:hover {
+      border-color: #10b981;
+      background-color: #ecfdf5;
+    }
+    .matrix-checkbox:checked {
+      background-color: #10b981;
+      border-color: #10b981;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 14px 14px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* View animation */
+    .view-fade {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sidebar active pill */
+    .nav-item {
+      transition: all 0.16s ease;
+      border: 1px solid transparent;
+    }
+    .nav-item.active {
+      background-color: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.75);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .nav-item:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+
+    /* Progress ring animation */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.5s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row">
+<body class="min-h-screen bg-[#f8fafc] overflow-x-hidden">
 
-  <!-- GİRİŞ / KAYIT EKRANI -->
-  <div id="auth-screen" class="fixed inset-0 z-50 bg-[#0b0f13] flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl">
-      <div class="text-center mb-6">
-        <div class="inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
-          <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg">▲</span>
-          YKS <span class="text-emerald-600">PİLOT</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-1">Kişisel YKS Çalışma, Program ve Deneme Analiz Asistanı</p>
-      </div>
-
-      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6 text-sm font-semibold">
-        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">Giriş Yap</button>
-        <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-500 hover:text-slate-800 transition">Kayıt Ol</button>
-      </div>
-
-      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-        <div id="name-field" class="hidden">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">İsim Soyisim</label>
-          <input type="text" id="auth-name" placeholder="Örn: Ecehan Fındıkkıran" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">E-posta (Gmail)</label>
-          <input type="email" id="auth-email" required placeholder="ornek@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Şifre</label>
-          <input type="password" id="auth-password" required minlength="6" placeholder="En az 6 karakter" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm" />
-        </div>
-        <div id="auth-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-3"></div>
-        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition shadow-lg shadow-emerald-500/20">Giriş Yap</button>
-      </form>
+  <!-- ================= LOADING SPLASH ================= -->
+  <div id="loadingScreen" class="fixed inset-0 z-[80] bg-[#0b0d0e] flex flex-col items-center justify-center text-white px-4">
+    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mb-4 animate-pulse">
+      <svg class="w-8 h-8 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+      </svg>
     </div>
+    <div class="text-2xl font-extrabold tracking-tight text-emerald-400">YKS <span class="text-white">PİLOT</span></div>
+    <p class="text-xs text-slate-400 mt-2">Bulut hesabın kontrol ediliyor...</p>
   </div>
 
-  <!-- MOBİL ÜST MENÜ -->
-  <header class="md:hidden sidebar-bg text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30">
-    <div class="flex items-center gap-2 font-extrabold text-lg">
-      <span class="text-emerald-400">▲</span> YKS <span class="text-emerald-400">PİLOT</span>
-    </div>
-    <div class="flex items-center gap-3">
-      <span id="sync-badge-mobile" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-medium">Buluta Kaydedildi ✓</span>
-      <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-white/10 text-white">☰</button>
-    </div>
-  </header>
+  <!-- ================= AUTH SCREEN (LOGIN / REGISTER) ================= -->
+  <div id="authScreen" class="hidden min-h-screen bg-[#0b0d0e] relative flex items-center justify-center p-4 overflow-hidden">
+    <!-- Subtle ambient glows -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
 
-  <!-- SOL YAN MENÜ -->
-  <aside id="sidebar" class="hidden md:flex flex-col justify-between w-64 sidebar-bg text-slate-300 p-5 shrink-0 fixed md:sticky top-0 h-screen z-40">
-    <div>
-      <div class="flex items-center justify-between mb-6 px-2">
-        <div class="flex items-center gap-2 text-2xl font-extrabold text-white tracking-tight">
-          <span class="text-emerald-400">▲</span> YKS <span class="text-emerald-400">PİLOT</span>
+    <div class="w-full max-w-md relative z-10">
+      <!-- Brand Header -->
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 mb-3 shadow-lg">
+          <svg class="w-8 h-8 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+          </svg>
         </div>
-        <button onclick="toggleMobileMenu()" class="md:hidden text-slate-400 text-xl">✕</button>
+        <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">YKS <span class="text-white">PİLOT</span></h1>
+        <p class="text-sm text-slate-400 mt-1.5">Kişisel YKS Koçluk, Program &amp; Deneme Takip Panelin</p>
       </div>
 
-      <div class="mb-5 px-2">
-        <span id="sync-badge" class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Buluta Kaydedildi ✓
-        </span>
-      </div>
-
-      <nav class="space-y-1.5 text-sm font-semibold">
-        <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn nav-active w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3">🏠 Ana Sayfa</button>
-        <button onclick="navigate('programs')" data-nav="programs" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3">📅 Programlarım</button>
-        <button onclick="navigate('timer')" data-nav="timer" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3">⏱️ Çalışma Sayacı</button>
-        <button onclick="navigate('mistakes')" data-nav="mistakes" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3">📕 Yanlış Defteri</button>
-        <button onclick="navigate('exams')" data-nav="exams" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3">📊 Deneme Analizi</button>
-        <button onclick="navigate('resources')" data-nav="resources" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/5 transition flex items-center gap-3">📚 Konu & Kaynak Takibi</button>
-      </nav>
-    </div>
-
-    <div class="border-t border-white/10 pt-4 px-2 flex items-center justify-between gap-2">
-      <div class="overflow-hidden">
-        <p id="user-display-name" class="text-sm font-bold text-white truncate">Öğrenci</p>
-        <p id="user-display-email" class="text-xs text-slate-400 truncate">ogrenci@gmail.com</p>
-      </div>
-      <button onclick="logoutUser()" title="Çıkış Yap" class="p-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-emerald-400 hover:text-rose-400 transition shrink-0">⎋</button>
-    </div>
-  </aside>
-
-  <!-- ANA İÇERİK ALANI -->
-  <main class="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full overflow-x-hidden">
-
-    <!-- 1. ANA SAYFA -->
-    <section id="view-dashboard" class="view-section space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow">
-          <p class="text-xs font-bold text-slate-400 uppercase">Son TYT Net</p>
-          <p id="dash-tyt-net" class="text-3xl font-extrabold text-emerald-500 mt-1">0.00</p>
-          <p id="dash-tyt-diff" class="text-xs font-semibold text-emerald-600 mt-1">▲ +0.00 son deneme</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow">
-          <p class="text-xs font-bold text-slate-400 uppercase">Son AYT Net</p>
-          <p id="dash-ayt-net" class="text-3xl font-extrabold text-indigo-500 mt-1">0.00</p>
-          <p id="dash-ayt-diff" class="text-xs font-semibold text-indigo-600 mt-1">▲ +0.00 son deneme</p>
-        </div>
-        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-2xl p-5 card-shadow">
-          <p class="text-xs font-bold uppercase opacity-80">19 Haziran YKS Geri Sayım</p>
-          <p id="dash-countdown" class="text-3xl font-extrabold mt-1">-- Gün</p>
-          <p class="text-xs opacity-90 mt-1">Hedefine her gün bir adım daha yakınsın!</p>
-        </div>
-      </div>
-
-      <button onclick="navigate('exams'); openExamModal();" class="w-full py-3.5 bg-white hover:bg-emerald-50 text-slate-800 font-bold text-sm rounded-2xl border border-slate-200 transition card-shadow">+ Yeni Deneme Sonucu Ekle</button>
-
-      <div>
-        <h2 class="text-base font-extrabold text-slate-800 mb-3">Hızlı Erişim</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <button onclick="navigate('exams')" class="bg-white p-4 rounded-2xl border border-slate-100 hover:border-emerald-300 text-left transition card-shadow">
-            <span class="text-xl">📊</span>
-            <p class="font-bold text-sm text-slate-800 mt-2">Deneme Analizi</p>
+      <!-- Auth Card -->
+      <div class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 p-6 sm:p-7">
+        <!-- Segmented Tab Switch -->
+        <div class="bg-slate-100 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-6">
+          <button id="authTabLogin" type="button" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-sm font-bold bg-white text-slate-900 shadow-xs transition">
+            Giriş Yap
           </button>
-          <button onclick="navigate('resources')" class="bg-white p-4 rounded-2xl border border-slate-100 hover:border-emerald-300 text-left transition card-shadow">
-            <span class="text-xl">📚</span>
-            <p class="font-bold text-sm text-slate-800 mt-2">Çalışma Kaynaklarım</p>
-          </button>
-          <button onclick="navigate('mistakes')" class="bg-white p-4 rounded-2xl border border-slate-100 hover:border-emerald-300 text-left transition card-shadow">
-            <span class="text-xl">📕</span>
-            <p class="font-bold text-sm text-slate-800 mt-2">Yanlış Defteri</p>
-          </button>
-          <button onclick="navigate('timer')" class="bg-white p-4 rounded-2xl border border-slate-100 hover:border-emerald-300 text-left transition card-shadow">
-            <span class="text-xl">⏱️</span>
-            <p class="font-bold text-sm text-slate-800 mt-2">Çalışma Sayacı</p>
-          </button>
-          <button onclick="navigate('programs')" class="bg-white p-4 rounded-2xl border border-slate-100 hover:border-emerald-300 text-left transition card-shadow">
-            <span class="text-xl">📅</span>
-            <p class="font-bold text-sm text-slate-800 mt-2">Haftalık Programım</p>
-          </button>
-          <button onclick="navigate('programs'); openTaskModal();" class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 hover:bg-emerald-100 text-left transition card-shadow">
-            <span class="text-xl">➕</span>
-            <p class="font-bold text-sm text-emerald-800 mt-2">Programa Görev Ekle</p>
+          <button id="authTabRegister" type="button" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 transition">
+            Kayıt Ol
           </button>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-extrabold text-slate-800">Bugünün Programı (<span id="dash-today-name"></span>)</h3>
-            <button onclick="navigate('programs')" class="text-xs font-bold text-emerald-600">Tüm Hafta →</button>
-          </div>
-          <div id="dash-today-tasks" class="space-y-2.5 text-sm"></div>
+        <!-- Error Banner -->
+        <div id="authErrorBox" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span id="authErrorText"></span>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-extrabold text-slate-800">Bu Hafta Çalışma</h3>
-            <span id="dash-week-total" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Toplam 0.0 saat</span>
-          </div>
-          <div class="h-44">
-            <canvas id="dashWeekChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. PROGRAMLARIM -->
-    <section id="view-programs" class="view-section hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-xl font-extrabold text-slate-900">Haftalık Çalışma Programım</h1>
-          <p class="text-xs text-slate-500">Görev kartlarındaki yüzde rozetine tıklayarak ilerlemeni güncelleyebilirsin.</p>
-        </div>
-        <button onclick="openTaskModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-500/20">+ Görev Ekle</button>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3" id="program-grid"></div>
-    </section>
-
-    <!-- 3. ÇALIŞMA SAYACI -->
-    <section id="view-timer" class="view-section hidden space-y-6 max-w-2xl mx-auto">
-      <div class="bg-white rounded-3xl p-8 border border-slate-100 card-shadow text-center space-y-5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Bugünkü Çalışma</span>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="text-slate-500">Günlük Hedef (saat):</span>
-            <input type="number" id="daily-goal-input" step="0.5" min="1" max="16" onchange="updateDailyGoal(this.value)" class="w-16 px-2 py-1 border rounded-lg font-bold text-center" />
-          </div>
-        </div>
-
-        <div class="w-52 h-52 mx-auto rounded-full border-8 border-emerald-500/20 flex flex-col items-center justify-center relative">
-          <p id="timer-today-display" class="text-3xl font-extrabold text-slate-900">0sa 0dk</p>
-          <p id="timer-goal-label" class="text-xs text-slate-400 mt-1">5.00 saatlik hedef</p>
-          <p id="live-stopwatch" class="text-sm font-mono font-bold text-emerald-600 mt-2">00:00:00</p>
-        </div>
-
-        <div class="flex flex-wrap justify-center gap-2">
-          <button id="btn-start-timer" onclick="startStopwatch()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">▶ Sayacı Başlat</button>
-          <button id="btn-pause-timer" onclick="pauseStopwatch()" class="hidden px-5 py-2.5 rounded-xl bg-amber-500 text-white font-bold text-sm">⏸ Duraklat</button>
-          <button onclick="saveStopwatchSession()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">💾 Süreyi Kaydet</button>
-          <button onclick="openManualTimeModal()" class="px-4 py-2.5 rounded-xl border border-dashed border-emerald-500 text-emerald-600 font-bold text-sm">+ Manuel Ekle</button>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-6 border border-slate-100 card-shadow space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-slate-800">Bu Hafta Özeti</h3>
-          <span id="week-remaining-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Hedefe 35sa kaldı</span>
-        </div>
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="bg-slate-50 p-3 rounded-xl">
-            <p class="text-xs text-slate-400">Tamamlanan</p>
-            <p id="week-completed-hours" class="text-xl font-extrabold text-slate-800">0.0 sa</p>
-          </div>
-          <div class="bg-slate-50 p-3 rounded-xl">
-            <p class="text-xs text-slate-400">Haftalık Hedef</p>
-            <p id="week-target-hours" class="text-xl font-extrabold text-emerald-600">35.0 sa</p>
-          </div>
-        </div>
-        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
-          <div id="week-progress-bar" class="bg-emerald-500 h-full transition-all" style="width: 0%"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. YANLIŞ DEFTERİ -->
-    <section id="view-mistakes" class="view-section hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-xl font-extrabold text-slate-900">Yanlış & Soru Defteri</h1>
-          <p class="text-xs text-slate-500">Yapamadığın soruların fotoğrafını ve çözüm notunu kaydet, tekrar et.</p>
-        </div>
-        <button onclick="openMistakeModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">+ Yeni Soru Ekle</button>
-      </div>
-
-      <div class="flex gap-2">
-        <button onclick="filterMistakes('unsolved')" id="mistake-tab-unsolved" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Tekrar Edilecekler</button>
-        <button onclick="filterMistakes('solved')" id="mistake-tab-solved" class="px-4 py-2 rounded-xl bg-white text-slate-600 border text-xs font-bold">Öğrenildi ✓</button>
-      </div>
-
-      <div id="mistakes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- 5. DENEME ANALİZİ -->
-    <section id="view-exams" class="view-section hidden space-y-5">
-      <button onclick="openExamModal()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/20">+ Deneme Ekle</button>
-
-      <div class="bg-white rounded-2xl p-5 border border-slate-100 card-shadow space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="font-extrabold text-slate-800">Net Analizi</h2>
-          <div class="flex items-center gap-2 text-xs">
-            <button onclick="setChartType('line')" id="btn-chart-line" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white font-bold">Noktalı Çizgi</button>
-            <button onclick="setChartType('bar')" id="btn-chart-bar" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-bold">Sütun Grafik</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-          <button onclick="switchExamTab('TYT')" id="exam-tab-TYT" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm">TYT <span id="count-TYT" class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">0</span></button>
-          <button onclick="switchExamTab('AYT')" id="exam-tab-AYT" class="py-2 rounded-lg text-slate-500">AYT <span id="count-AYT" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span></button>
-          <button onclick="switchExamTab('Branş')" id="exam-tab-Branş" class="py-2 rounded-lg text-slate-500">Branş <span id="count-Branş" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700">0</span></button>
-        </div>
-
-        <div id="branch-filter-wrapper" class="hidden">
-          <select id="branch-filter-select" onchange="renderExams()" class="px-3 py-2 rounded-xl border text-xs font-bold">
-            <option value="ALL">Tüm Branşlar</option>
-            <option value="TYT Türkçe">TYT Türkçe</option>
-            <option value="TYT Matematik">TYT Matematik</option>
-            <option value="TYT Fen">TYT Fen</option>
-            <option value="TYT Sosyal">TYT Sosyal</option>
-            <option value="AYT Matematik">AYT Matematik</option>
-            <option value="AYT Fizik">AYT Fizik</option>
-            <option value="AYT Kimya">AYT Kimya</option>
-            <option value="AYT Biyoloji">AYT Biyoloji</option>
-            <option value="AYT Edebiyat">AYT Edebiyat</option>
-          </select>
-        </div>
-
-        <div id="exams-list" class="space-y-2"></div>
-
-        <div class="pt-4 border-t">
-          <h3 class="text-xs font-bold text-slate-400 uppercase mb-3">Net Gelişim Grafiği</h3>
-          <div class="h-64">
-            <canvas id="examChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. KONU & KAYNAK TAKİBİ -->
-    <section id="view-resources" class="view-section hidden space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-xl font-extrabold text-slate-900">Konulara Göre Kaynak Takibi</h1>
-          <p class="text-xs text-slate-500">Buraya eklediğin kaynaklar Programlarım sekmesindeki "Kaynak Seç" listesine otomatik aktarılır.</p>
-        </div>
-        <button onclick="openResourceModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">+ Kaynak Ekle</button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3 bg-white p-4 rounded-2xl border border-slate-100 card-shadow">
-        <select id="resource-subject-select" onchange="renderResources()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-800">
-          <option value="TYT Türkçe">TYT — Türkçe</option>
-          <option value="TYT Matematik">TYT — Matematik</option>
-          <option value="TYT Geometri">TYT — Geometri</option>
-          <option value="TYT Fizik">TYT — Fizik</option>
-          <option value="TYT Kimya">TYT — Kimya</option>
-          <option value="TYT Biyoloji">TYT — Biyoloji</option>
-          <option value="AYT Matematik">AYT — Matematik</option>
-          <option value="AYT Fizik">AYT — Fizik</option>
-          <option value="AYT Kimya">AYT — Kimya</option>
-          <option value="AYT Biyoloji">AYT — Biyoloji</option>
-          <option value="AYT Edebiyat">AYT — Edebiyat</option>
-        </select>
-        <input type="text" id="topic-search-input" oninput="renderResources()" placeholder="Konu ara..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm flex-1 min-w-[180px]" />
-        <button onclick="addCustomTopic()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">+ Özel Konu Ekle</button>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-100 card-shadow overflow-x-auto custom-scroll">
-        <table class="w-full text-left border-collapse min-w-[600px]" id="resources-table"></table>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL: GÖREV EKLE (PROGRAMLARIM) -->
-  <div id="modal-task" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">Programa Görev Ekle</h3>
-        <button onclick="closeModals()" class="text-slate-400 text-xl">✕</button>
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1.5">Gün Seç (Birden fazla işaretleyebilirsin)</label>
-        <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 text-xs font-bold" id="task-days-checkboxes"></div>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Ders</label>
-          <select id="task-subject" onchange="populateTaskResources()" class="w-full px-3 py-2 rounded-xl border text-sm font-semibold">
-            <option value="TYT Türkçe">TYT Türkçe</option>
-            <option value="TYT Matematik">TYT Matematik</option>
-            <option value="TYT Geometri">TYT Geometri</option>
-            <option value="TYT Fizik">TYT Fizik</option>
-            <option value="TYT Kimya">TYT Kimya</option>
-            <option value="TYT Biyoloji">TYT Biyoloji</option>
-            <option value="AYT Matematik">AYT Matematik</option>
-            <option value="AYT Fizik">AYT Fizik</option>
-            <option value="AYT Kimya">AYT Kimya</option>
-            <option value="AYT Biyoloji">AYT Biyoloji</option>
-            <option value="AYT Edebiyat">AYT Edebiyat</option>
-            <option value="Genel">Genel / Deneme</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Görev Türü</label>
-          <select id="task-type" onchange="updateTaskUnitLabels()" class="w-full px-3 py-2 rounded-xl border text-sm font-semibold">
-            <option value="Soru">Soru Çözümü (Test)</option>
-            <option value="Konu">Konu Videosu</option>
-            <option value="Günlük">Günlük Rutin (Paragraf/Problem)</option>
-            <option value="Tekrar">Genel Tekrar</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Konu / Başlık</label>
-        <input type="text" id="task-topic" placeholder="Örn: Paragrafta Anlam veya Türev" class="w-full px-3.5 py-2 rounded-xl border text-sm" />
-      </div>
-
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Kaynak Seç (Konu & Kaynak Takibinden Gelir)</label>
-        <select id="task-resource" class="w-full px-3.5 py-2 rounded-xl border text-sm font-semibold"></select>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label id="task-count-label" class="block text-xs font-bold text-slate-500 mb-1">Test / Video Sayısı</label>
-          <input type="number" id="task-count" value="2" min="1" class="w-full px-3.5 py-2 rounded-xl border text-sm font-bold" />
-        </div>
-        <div>
-          <label id="task-avg-label" class="block text-xs font-bold text-slate-500 mb-1">Ort. Test/Video Süresi (dk)</label>
-          <input type="number" id="task-avg-min" value="20" min="1" class="w-full px-3.5 py-2 rounded-xl border text-sm font-bold" />
-        </div>
-      </div>
-
-      <button onclick="saveTask()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">Programıma Ekle</button>
-    </div>
-  </div>
-
-  <!-- MODAL: KAYNAK EKLE -->
-  <div id="modal-resource" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">Yeni Kaynak Ekle</h3>
-        <button onclick="closeModals()" class="text-slate-400 text-xl">✕</button>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Ders</label>
-        <select id="res-subject" class="w-full px-3.5 py-2 rounded-xl border text-sm font-semibold">
-          <option value="TYT Türkçe">TYT Türkçe</option>
-          <option value="TYT Matematik">TYT Matematik</option>
-          <option value="TYT Geometri">TYT Geometri</option>
-          <option value="TYT Fizik">TYT Fizik</option>
-          <option value="TYT Kimya">TYT Kimya</option>
-          <option value="TYT Biyoloji">TYT Biyoloji</option>
-          <option value="AYT Matematik">AYT Matematik</option>
-          <option value="AYT Fizik">AYT Fizik</option>
-          <option value="AYT Kimya">AYT Kimya</option>
-          <option value="AYT Biyoloji">AYT Biyoloji</option>
-          <option value="AYT Edebiyat">AYT Edebiyat</option>
-        </select>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Kaynak / Kitap Adı</label>
-        <input type="text" id="res-name" placeholder="Örn: 345 TYT Matematik Soru Bankası" class="w-full px-3.5 py-2 rounded-xl border text-sm" />
-      </div>
-      <button onclick="saveResource()" class="w-full py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm">Kaynağı Kaydet</button>
-    </div>
-  </div>
-
-  <!-- MODAL: DENEME EKLE -->
-  <div id="modal-exam" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">Deneme Sonucu Ekle</h3>
-        <button onclick="closeModals()" class="text-slate-400 text-xl">✕</button>
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Deneme Türü</label>
-          <select id="exam-type" onchange="renderExamLessonInputs()" class="w-full px-3 py-2 rounded-xl border text-sm font-bold">
-            <option value="TYT">TYT Genel</option>
-            <option value="AYT">AYT Genel</option>
-            <option value="Branş">Branş Denemesi</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Yayın / Deneme Adı</label>
-          <input type="text" id="exam-title" placeholder="Örn: Özdebir TG-3" class="w-full px-3 py-2 rounded-xl border text-sm" />
-        </div>
-      </div>
-      <div id="exam-branch-selector" class="hidden">
-        <label class="block text-xs font-bold text-slate-500 mb-1">Branş Dersi</label>
-        <select id="exam-branch-name" class="w-full px-3 py-2 rounded-xl border text-sm font-bold">
-          <option value="TYT Türkçe">TYT Türkçe</option>
-          <option value="TYT Matematik">TYT Matematik</option>
-          <option value="TYT Fen">TYT Fen</option>
-          <option value="TYT Sosyal">TYT Sosyal</option>
-          <option value="AYT Matematik">AYT Matematik</option>
-          <option value="AYT Fizik">AYT Fizik</option>
-          <option value="AYT Kimya">AYT Kimya</option>
-          <option value="AYT Biyoloji">AYT Biyoloji</option>
-          <option value="AYT Edebiyat">AYT Edebiyat</option>
-        </select>
-      </div>
-      <div id="exam-lessons-container" class="space-y-2.5"></div>
-      <button onclick="saveExam()" class="w-full py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm">Denemeyi Kaydet</button>
-    </div>
-  </div>
-
-  <!-- MODAL: MANUEL SÜRE EKLE -->
-  <div id="modal-manual-time" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">Manuel Süre Ekle</h3>
-        <button onclick="closeModals()" class="text-slate-400 text-xl">✕</button>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Eklemek İstediğin Dakika</label>
-        <input type="number" id="manual-minutes-input" value="45" min="1" class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold" />
-      </div>
-      <button onclick="saveManualMinutes()" class="w-full py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm">Süreyi Ekle</button>
-    </div>
-  </div>
-
-  <!-- MODAL: YANLIŞ SORU EKLE -->
-  <div id="modal-mistake" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">Yanlış Defterine Soru Ekle</h3>
-        <button onclick="closeModals()" class="text-slate-400 text-xl">✕</button>
-      </div>
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Ders</label>
-          <select id="mistake-subject" class="w-full px-3 py-2 rounded-xl border text-sm font-semibold">
-            <option value="TYT Türkçe">TYT Türkçe</option>
-            <option value="TYT Matematik">TYT Matematik</option>
-            <option value="TYT Geometri">TYT Geometri</option>
-            <option value="TYT Fizik">TYT Fizik</option>
-            <option value="TYT Kimya">TYT Kimya</option>
-            <option value="TYT Biyoloji">TYT Biyoloji</option>
-            <option value="AYT Matematik">AYT Matematik</option>
-            <option value="AYT Fizik">AYT Fizik</option>
-            <option value="AYT Kimya">AYT Kimya</option>
-            <option value="AYT Biyoloji">AYT Biyoloji</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-500 mb-1">Konu</label>
-          <input type="text" id="mistake-topic" placeholder="Örn: Optikte Kırılma" class="w-full px-3 py-2 rounded-xl border text-sm" />
-        </div>
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Soru Fotoğrafı (İsteğe Bağlı)</label>
-        <input type="file" id="mistake-image" accept="image/*" class="w-full text-xs" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-500 mb-1">Çözüm / Hata Notun</label>
-        <textarea id="mistake-note" rows="3" placeholder="Nerede hata yaptığını veya püf noktasını yaz..." class="w-full px-3.5 py-2 rounded-xl border text-sm"></textarea>
-      </div>
-      <button onclick="saveMistake()" class="w-full py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm">Soruyu Kaydet</button>
-    </div>
-  </div>
-
-  <!-- FIREBASE & UYGULAMA MANTIĞI -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAP5qPZIUx-s_jjvUl02XI7WLkM5TAQ32U",
-      authDomain: "eceplot.firebaseapp.com",
-      projectId: "eceplot",
-      storageBucket: "eceplot.firebasestorage.app",
-      messagingSenderId: "858147143213",
-      appId: "1:858147143213:web:3f4d2bb5cf3c753bdf42a4"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    const DAYS = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
-    const DEFAULT_TOPICS = {
-      "TYT Türkçe": ["Sözcükte Anlam", "Cümlede Anlam", "Paragrafta Anlam", "Ses Bilgisi", "Yazım Kuralları", "Noktalama İşaretleri", "Sözcükte Yapı", "İsim - Sıfat - Zamir", "Fiiller", "Cümlenin Ögeleri"],
-      "TYT Matematik": ["Temel Kavramlar", "Sayı Basamakları", "Bölme - Bölünebilme", "EBOB - EKOK", "Rasyonel Sayılar", "Basit Eşitsizlikler", "Mutlak Değer", "Üslü Sayılar", "Köklü Sayılar", "Çarpanlara Ayırma", "Oran - Orantı", "Problemler", "Kümeler", "Fonksiyonlar", "Permütasyon - Kombinasyon - Olasılık"],
-      "TYT Geometri": ["Doğruda ve Üçgende Açılar", "Dik ve Özel Üçgenler", "Üçgende Alan ve Benzerlik", "Çokgenler ve Dörtgenler", "Çember ve Daire", "Katı Cisimler"],
-      "TYT Fizik": ["Fizik Bilimine Giriş", "Madde ve Özellikleri", "Hareket ve Kuvvet", "İş, Güç ve Enerji", "Isı ve Sıcaklık", "Elektrostatik", "Optik", "Dalgalar"],
-      "TYT Kimya": ["Kimya Bilimi", "Atom ve Periyodik Sistem", "Kimyasal Türler Arası Etkileşimler", "Maddenin Halleri", "Doğa ve Kimya", "Kimyanın Temel Kanunları", "Karışımlar", "Asitler, Bazlar ve Tuzlar"],
-      "TYT Biyoloji": ["Yaşam Bilimi Biyoloji", "Hücre", "Canlılar Dünyası", "Hücre Bölünmeleri", "Kalıtım", "Ekosistem Ekolojisi"],
-      "AYT Matematik": ["Polinomlar", "İkinci Dereceden Denklemler", "Parabol", "Eşitsizlikler", "Trigonometri", "Logaritma", "Diziler", "Limit ve Süreklilik", "Türev", "İntegral"],
-      "AYT Fizik": ["Vektörler ve Kuvvet", "Atışlar", "İtme ve Momentum", "Tork ve Denge", "Elektrik ve Manyetizma", "Çembersel Hareket", "Basit Harmonik Hareket", "Modern Fizik"],
-      "AYT Kimya": ["Modern Atom Teorisi", "Gazlar", "Sıvı Çözeltiler", "Kimyasal Tepkimelerde Enerji", "Hız ve Denge", "Asit-Baz Dengesi", "Kimya ve Elektrik", "Organik Kimya"],
-      "AYT Biyoloji": ["Sinir Sistemi", "Endokrin Sistem", "Duyu Organları", "Destek ve Hareket", "Sindirim Sistemi", "Dolaşım Sistemi", "Solunum ve Boşaltım", "Üreme Sistemi", "Genden Proteine", "Canlılık ve Enerji", "Bitki Biyolojisi"],
-      "AYT Edebiyat": ["Şiir Bilgisi", "Halk Edebiyatı", "Divan Edebiyatı", "Tanzimat Edebiyatı", "Servetifünun ve Fecriati", "Milli Edebiyat", "Cumhuriyet Dönemi Edebiyatı"]
-    };
-
-    let currentUser = null;
-    let authMode = 'login';
-    let currentExamTab = 'TYT';
-    let currentChartType = 'line';
-    let mistakeFilter = 'unsolved';
-    let examChartInstance = null;
-    let dashWeekChartInstance = null;
-    let stopwatchInterval = null;
-    let stopwatchSeconds = 0;
-
-    let state = {
-      tasks: [],
-      resources: [
-        { id: 'r1', subject: 'TYT Türkçe', name: 'Hız ve Renk Paragraf' },
-        { id: 'r2', subject: 'TYT Matematik', name: '345 TYT Matematik' }
-      ],
-      customTopics: {},
-      completedChecks: {},
-      exams: [],
-      mistakes: [],
-      studyLogs: {},
-      dailyGoal: 5
-    };
-
-    function setSyncStatus(status) {
-      const text = status === 'saving' ? 'Kaydediliyor...' : 'Buluta Kaydedildi ✓';
-      document.getElementById('sync-badge').innerHTML = `<span class="w-2 h-2 rounded-full ${status === 'saving' ? 'bg-amber-400 animate-ping' : 'bg-emerald-400'}"></span> ${text}`;
-      document.getElementById('sync-badge-mobile').textContent = text;
-    }
-
-    async function saveToCloud() {
-      if (!currentUser) return;
-      setSyncStatus('saving');
-      try {
-        await setDoc(doc(db, 'users', currentUser.uid), state);
-        setSyncStatus('saved');
-      } catch (e) {
-        console.error("Bulut kayıt hatası:", e);
-      }
-    }
-
-    async function loadFromCloud(uid) {
-      const snap = await getDoc(doc(db, 'users', uid));
-      if (snap.exists()) {
-        state = { ...state, ...snap.data() };
-      } else {
-        await saveToCloud();
-      }
-      renderAll();
-    }
-
-    window.switchAuthTab = (mode) => {
-      authMode = mode;
-      document.getElementById('name-field').classList.toggle('hidden', mode === 'login');
-      document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Giriş Yap' : 'Hesap Oluştur ve Başla';
-      document.getElementById('tab-login').className = mode === 'login' ? 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition' : 'py-2 rounded-lg text-slate-500 transition';
-      document.getElementById('tab-register').className = mode === 'register' ? 'py-2 rounded-lg bg-white text-slate-900 shadow-sm transition' : 'py-2 rounded-lg text-slate-500 transition';
-      document.getElementById('auth-error').classList.add('hidden');
-    };
-
-    window.handleAuthSubmit = async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
-      const name = document.getElementById('auth-name').value.trim();
-      const errBox = document.getElementById('auth-error');
-      errBox.classList.add('hidden');
-
-      try {
-        if (authMode === 'register') {
-          if (!name) throw new Error("Lütfen isim ve soyismini gir.");
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await updateProfile(cred.user, { displayName: name });
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (err) {
-        let msg = "Bir hata oluştu: " + err.message;
-        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = "E-posta veya şifre hatalı.";
-        if (err.code === 'auth/email-already-in-use') msg = "Bu e-posta adresi zaten kayıtlı. Giriş Yap sekmesini dene.";
-        if (err.code === 'auth/weak-password') msg = "Şifren en az 6 karakter olmalı.";
-        errBox.textContent = msg;
-        errBox.classList.remove('hidden');
-      }
-    };
-
-    window.logoutUser = () => signOut(auth);
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (user) {
-        document.getElementById('auth-screen').classList.add('hidden');
-        document.getElementById('user-display-name').textContent = user.displayName || user.email.split('@')[0];
-        document.getElementById('user-display-email').textContent = user.email;
-        await loadFromCloud(user.uid);
-      } else {
-        document.getElementById('auth-screen').classList.remove('hidden');
-      }
-    });
-
-    window.toggleMobileMenu = () => {
-      document.getElementById('sidebar').classList.toggle('hidden');
-      document.getElementById('sidebar').classList.toggle('flex');
-    };
-
-    window.navigate = (viewId) => {
-      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(`view-${viewId}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
-      document.querySelector(`[data-nav="${viewId}"]`)?.classList.add('nav-active');
-      if (window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
-      renderAll();
-    };
-
-    window.closeModals = () => {
-      document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add('hidden'));
-    };
-
-    // PROGRAMLARIM
-    window.openTaskModal = () => {
-      const box = document.getElementById('task-days-checkboxes');
-      box.innerHTML = DAYS.map(d => `
-        <label class="flex items-center justify-center gap-1 p-2 border rounded-xl cursor-pointer hover:bg-emerald-50">
-          <input type="checkbox" value="${d}" class="task-day-cb accent-emerald-500" />
-          <span>${d.slice(0,3)}</span>
-        </label>
-      `).join('');
-      populateTaskResources();
-      document.getElementById('modal-task').classList.remove('hidden');
-    };
-
-    window.populateTaskResources = () => {
-      const subj = document.getElementById('task-subject').value;
-      const sel = document.getElementById('task-resource');
-      const filtered = state.resources.filter(r => r.subject === subj);
-      const list = filtered.length ? filtered : state.resources;
-      sel.innerHTML = `<option value="Genel Çalışma / Video">Genel Çalışma / Video</option>` +
-        list.map(r => `<option value="${r.name}">${r.name} (${r.subject})</option>`).join('');
-    };
-
-    window.updateTaskUnitLabels = () => {
-      const type = document.getElementById('task-type').value;
-      document.getElementById('task-count-label').textContent = type === 'Konu' ? 'Video Sayısı' : 'Test / Soru Sayısı';
-      document.getElementById('task-avg-label').textContent = type === 'Konu' ? 'Ort. Video Dakikası' : 'Ort. Test Dakikası';
-    };
-
-    window.saveTask = async () => {
-      const selectedDays = Array.from(document.querySelectorAll('.task-day-cb:checked')).map(c => c.value);
-      if (!selectedDays.length) return alert("En az bir gün seçmelisin!");
-      const subject = document.getElementById('task-subject').value;
-      const type = document.getElementById('task-type').value;
-      const topic = document.getElementById('task-topic').value.trim() || subject;
-      const resource = document.getElementById('task-resource').value;
-      const count = parseInt(document.getElementById('task-count').value) || 1;
-      const avgMin = parseInt(document.getElementById('task-avg-min').value) || 15;
-
-      selectedDays.forEach(day => {
-        state.tasks.push({
-          id: Date.now() + Math.random().toString(36).slice(2, 6),
-          day, subject, type, topic, resource, count,
-          totalMinutes: count * avgMin,
-          progress: 0
-        });
-      });
-
-      closeModals();
-      renderPrograms();
-      renderDashboard();
-      await saveToCloud();
-    };
-
-    window.cycleTaskProgress = async (id) => {
-      const t = state.tasks.find(x => x.id === id);
-      if (!t) return;
-      t.progress = t.progress === 0 ? 50 : t.progress === 50 ? 100 : 0;
-      renderPrograms();
-      renderDashboard();
-      await saveToCloud();
-    };
-
-    window.deleteTask = async (id) => {
-      state.tasks = state.tasks.filter(x => x.id !== id);
-      renderPrograms();
-      renderDashboard();
-      await saveToCloud();
-    };
-
-    function renderPrograms() {
-      const grid = document.getElementById('program-grid');
-      grid.innerHTML = DAYS.map(day => {
-        const dayTasks = state.tasks.filter(t => t.day === day);
-        const totalMin = dayTasks.reduce((a, b) => a + b.totalMinutes, 0);
-        const sa = Math.floor(totalMin / 60);
-        const dk = totalMin % 60;
-        return `
-          <div class="bg-white rounded-2xl p-3.5 border border-slate-100 card-shadow flex flex-col">
-            <div class="text-center pb-3 mb-3 border-b border-slate-100">
-              <p class="font-extrabold text-sm text-slate-800">${day}</p>
-              <p class="text-[11px] font-semibold text-slate-400">${sa} sa ${dk} dk</p>
-            </div>
-            <div class="space-y-2.5 flex-1">
-              ${dayTasks.map(t => {
-                const badgeColor = t.progress === 100 ? 'bg-emerald-100 text-emerald-700' : t.progress === 50 ? 'bg-amber-100 text-amber-700' : 'bg-rose-50 text-rose-600';
-                return `
-                  <div class="p-3 rounded-xl border border-slate-100 bg-slate-50/60 hover:border-emerald-300 transition relative group">
-                    <button onclick="deleteTask('${t.id}')" class="hidden group-hover:block absolute top-2 right-2 text-[10px] text-rose-500 font-bold">✕</button>
-                    <p class="font-bold text-xs text-slate-800 pr-4">${t.topic}</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5 truncate">${t.resource}</p>
-                    <div class="flex items-center justify-between text-[10px] text-slate-400 mt-2">
-                      <span>${t.subject}</span>
-                      <span>${t.count} ${t.type === 'Konu' ? 'video' : 'test'}</span>
-                    </div>
-                    <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100">
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-600">${t.type}</span>
-                      <button onclick="cycleTaskProgress('${t.id}')" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md ${badgeColor}">%${t.progress}</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // KONU & KAYNAK TAKİBİ
-    window.openResourceModal = () => document.getElementById('modal-resource').classList.remove('hidden');
-
-    window.saveResource = async () => {
-      const subject = document.getElementById('res-subject').value;
-      const name = document.getElementById('res-name').value.trim();
-      if (!name) return;
-      state.resources.push({ id: 'r' + Date.now(), subject, name });
-      document.getElementById('res-name').value = '';
-      closeModals();
-      renderResources();
-      await saveToCloud();
-    };
-
-    window.addCustomTopic = async () => {
-      const subj = document.getElementById('resource-subject-select').value;
-      const name = prompt(`${subj} dersi için eklemek istediğin konu adı:`);
-      if (!name || !name.trim()) return;
-      if (!state.customTopics[subj]) state.customTopics[subj] = [];
-      state.customTopics[subj].push(name.trim());
-      renderResources();
-      await saveToCloud();
-    };
-
-    window.toggleTopicCheck = async (key) => {
-      state.completedChecks[key] = !state.completedChecks[key];
-      renderResources();
-      await saveToCloud();
-    };
-
-    function renderResources() {
-      const subj = document.getElementById('resource-subject-select').value;
-      const search = document.getElementById('topic-search-input').value.toLowerCase();
-      const topics = [...(DEFAULT_TOPICS[subj] || []), ...(state.customTopics[subj] || [])].filter(t => t.toLowerCase().includes(search));
-      const books = state.resources.filter(r => r.subject === subj);
-
-      const table = document.getElementById('resources-table');
-      if (!books.length) {
-        table.innerHTML = `<tr><td class="p-8 text-center text-sm text-slate-400">Bu ders için henüz kaynak eklemedin. Sağ üstteki <b>+ Kaynak Ekle</b> butonunu kullan!</td></tr>`;
-        return;
-      }
-
-      table.innerHTML = `
-        <thead>
-          <tr class="border-b border-slate-100 text-xs font-extrabold text-slate-600 bg-slate-50">
-            <th class="p-4">Konular (${subj})</th>
-            ${books.map(b => `<th class="p-4 text-center">${b.name}</th>`).join('')}
-            <th class="p-4 text-center">Tamamlanma</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100 text-sm">
-          ${topics.map(topic => {
-            let doneCount = 0;
-            const cells = books.map(b => {
-              const key = `${subj}__${topic}__${b.id}`;
-              const checked = !!state.completedChecks[key];
-              if (checked) doneCount++;
-              return `<td class="p-4 text-center"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTopicCheck('${key}')" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer" /></td>`;
-            }).join('');
-            const pct = Math.round((doneCount / books.length) * 100);
-            return `
-              <tr class="hover:bg-slate-50/70">
-                <td class="p-4 font-semibold text-slate-800">${topic}</td>
-                ${cells}
-                <td class="p-4 text-center font-bold text-xs text-emerald-600">%${pct}</td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      `;
-    }
-
-    // ÇALIŞMA SAYACI
-    function getTodayKey() {
-      return new Date().toISOString().split('T')[0];
-    }
-
-    window.startStopwatch = () => {
-      if (stopwatchInterval) return;
-      document.getElementById('btn-start-timer').classList.add('hidden');
-      document.getElementById('btn-pause-timer').classList.remove('hidden');
-      stopwatchInterval = setInterval(() => {
-        stopwatchSeconds++;
-        const h = String(Math.floor(stopwatchSeconds / 3600)).padStart(2, '0');
-        const m = String(Math.floor((stopwatchSeconds % 3600) / 60)).padStart(2, '0');
-        const s = String(stopwatchSeconds % 60).padStart(2, '0');
-        document.getElementById('live-stopwatch').textContent = `${h}:${m}:${s}`;
-      }, 1000);
-    };
-
-    window.pauseStopwatch = () => {
-      clearInterval(stopwatchInterval);
-      stopwatchInterval = null;
-      document.getElementById('btn-start-timer').classList.remove('hidden');
-      document.getElementById('btn-pause-timer').classList.add('hidden');
-    };
-
-    window.saveStopwatchSession = async () => {
-      pauseStopwatch();
-      const mins = Math.max(1, Math.round(stopwatchSeconds / 60));
-      if (stopwatchSeconds < 10) return alert("Kaydetmek için sayacı biraz çalıştır.");
-      const key = getTodayKey();
-      state.studyLogs[key] = (state.studyLogs[key] || 0) + mins;
-      stopwatchSeconds = 0;
-      document.getElementById('live-stopwatch').textContent = "00:00:00";
-      renderTimer();
-      renderDashboard();
-      await saveToCloud();
-    };
-
-    window.openManualTimeModal = () => document.getElementById('modal-manual-time').classList.remove('hidden');
-
-    window.saveManualMinutes = async () => {
-      const mins = parseInt(document.getElementById('manual-minutes-input').value) || 0;
-      if (mins <= 0) return;
-      const key = getTodayKey();
-      state.studyLogs[key] = (state.studyLogs[key] || 0) + mins;
-      closeModals();
-      renderTimer();
-      renderDashboard();
-      await saveToCloud();
-    };
-
-    window.updateDailyGoal = async (val) => {
-      state.dailyGoal = parseFloat(val) || 5;
-      renderTimer();
-      await saveToCloud();
-    };
-
-    function renderTimer() {
-      const todayMin = state.studyLogs[getTodayKey()] || 0;
-      document.getElementById('timer-today-display').textContent = `${Math.floor(todayMin / 60)}sa ${todayMin % 60}dk`;
-      document.getElementById('daily-goal-input').value = state.dailyGoal;
-      document.getElementById('timer-goal-label').textContent = `${state.dailyGoal.toFixed(2)} saatlik hedef`;
-
-      const weekTotalMin = Object.values(state.studyLogs).slice(-7).reduce((a, b) => a + b, 0);
-      const completedHours = +(weekTotalMin / 60).toFixed(1);
-      const targetHours = +(state.dailyGoal * 7).toFixed(1);
-      const rem = Math.max(0, +(targetHours - completedHours).toFixed(1));
-
-      document.getElementById('week-completed-hours').textContent = `${completedHours} sa`;
-      document.getElementById('week-target-hours').textContent = `${targetHours} sa`;
-      document.getElementById('week-remaining-badge').textContent = `Hedefe ${rem}sa kaldı`;
-      document.getElementById('week-progress-bar').style.width = `${Math.min(100, (completedHours / targetHours) * 100)}%`;
-    }
-
-    // YANLIŞ DEFTERİ
-    window.openMistakeModal = () => document.getElementById('modal-mistake').classList.remove('hidden');
-
-    function compressImage(file) {
-      return new Promise((resolve) => {
-        if (!file) return resolve('');
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const scale = Math.min(1, 600 / img.width);
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.65));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    window.saveMistake = async () => {
-      const subject = document.getElementById('mistake-subject').value;
-      const topic = document.getElementById('mistake-topic').value.trim() || 'Genel Soru';
-      const note = document.getElementById('mistake-note').value.trim();
-      const file = document.getElementById('mistake-image').files[0];
-      const imgData = await compressImage(file);
-
-      state.mistakes.unshift({
-        id: 'm' + Date.now(),
-        subject, topic, note, imgData,
-        solved: false,
-        date: new Date().toLocaleDateString('tr-TR')
-      });
-
-      document.getElementById('mistake-topic').value = '';
-      document.getElementById('mistake-note').value = '';
-      document.getElementById('mistake-image').value = '';
-      closeModals();
-      renderMistakes();
-      await saveToCloud();
-    };
-
-    window.filterMistakes = (f) => {
-      mistakeFilter = f;
-      document.getElementById('mistake-tab-unsolved').className = f === 'unsolved' ? 'px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold' : 'px-4 py-2 rounded-xl bg-white text-slate-600 border text-xs font-bold';
-      document.getElementById('mistake-tab-solved').className = f === 'solved' ? 'px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold' : 'px-4 py-2 rounded-xl bg-white text-slate-600 border text-xs font-bold';
-      renderMistakes();
-    };
-
-    window.toggleMistakeSolved = async (id) => {
-      const m = state.mistakes.find(x => x.id === id);
-      if (m) m.solved = !m.solved;
-      renderMistakes();
-      await saveToCloud();
-    };
-
-    function renderMistakes() {
-      const list = state.mistakes.filter(m => mistakeFilter === 'solved' ? m.solved : !m.solved);
-      const grid = document.getElementById('mistakes-grid');
-      if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-sm text-slate-400 border">Bu sekmede henüz soru bulunmuyor.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map(m => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-100 card-shadow flex flex-col justify-between space-y-3">
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
           <div>
-            <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-bold px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700">${m.subject}</span>
-              <span class="text-slate-400">${m.date}</span>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">E-posta (Gmail)</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="loginEmail" type="email" required placeholder="ornek@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
             </div>
-            <p class="font-extrabold text-sm text-slate-800">${m.topic}</p>
-            ${m.imgData ? `<img src="${m.imgData}" class="w-full h-40 object-cover rounded-xl mt-2 border" />` : ''}
-            <p class="text-xs text-slate-600 mt-2 bg-slate-50 p-2.5 rounded-xl">${m.note || 'Not eklenmemiş.'}</p>
           </div>
-          <button onclick="toggleMistakeSolved('${m.id}')" class="w-full py-2 rounded-xl text-xs font-bold ${m.solved ? 'bg-slate-100 text-slate-600' : 'bg-emerald-500 text-white'}">
-            ${m.solved ? 'Tekrar Listesine Geri Al' : 'Öğrendim Olarak İşaretle ✓'}
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Şifre</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="loginPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>Giriş Yap</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
-        </div>
-      `).join('');
-    }
+        </form>
 
-    // DENEME ANALİZİ
-    const EXAM_STRUCTURE = {
-      TYT: [
-        { name: "Türkçe", max: 40 },
-        { name: "Sosyal Bilimler", max: 20 },
-        { name: "Temel Matematik", max: 40 },
-        { name: "Fen Bilimleri", max: 20 }
-      ],
-      AYT: [
-        { name: "Matematik", max: 40 },
-        { name: "Fizik / Edebiyat", max: 40 },
-        { name: "Kimya / Tarih-1", max: 40 },
-        { name: "Biyoloji / Coğrafya-1", max: 40 }
-      ],
-      Branş: [
-        { name: "Branş Testi", max: 40 }
-      ]
-    };
-
-    window.openExamModal = () => {
-      renderExamLessonInputs();
-      document.getElementById('modal-exam').classList.remove('hidden');
-    };
-
-    window.renderExamLessonInputs = () => {
-      const type = document.getElementById('exam-type').value;
-      document.getElementById('exam-branch-selector').classList.toggle('hidden', type !== 'Branş');
-      const container = document.getElementById('exam-lessons-container');
-      container.innerHTML = EXAM_STRUCTURE[type].map((l, idx) => `
-        <div class="grid grid-cols-3 gap-2 items-center bg-slate-50 p-2.5 rounded-xl text-xs">
-          <span class="font-bold text-slate-700">${l.name}</span>
-          <input type="number" id="exam-d-${idx}" placeholder="Doğru" min="0" max="${l.max}" class="px-2.5 py-1.5 rounded-lg border bg-white font-bold" />
-          <input type="number" id="exam-y-${idx}" placeholder="Yanlış" min="0" max="${l.max}" class="px-2.5 py-1.5 rounded-lg border bg-white font-bold" />
-        </div>
-      `).join('');
-    };
-
-    window.saveExam = async () => {
-      const type = document.getElementById('exam-type').value;
-      const title = document.getElementById('exam-title').value.trim() || `${type} Denemesi`;
-      const branch = type === 'Branş' ? document.getElementById('exam-branch-name').value : null;
-
-      let totalNet = 0;
-      const details = EXAM_STRUCTURE[type].map((l, idx) => {
-        const d = parseFloat(document.getElementById(`exam-d-${idx}`).value) || 0;
-        const y = parseFloat(document.getElementById(`exam-y-${idx}`).value) || 0;
-        const net = +(d - y / 4).toFixed(2);
-        totalNet += net;
-        return { lesson: l.name, d, y, net };
-      });
-
-      state.exams.push({
-        id: 'e' + Date.now(),
-        type, title, branch,
-        totalNet: +totalNet.toFixed(2),
-        details,
-        date: new Date().toLocaleDateString('tr-TR')
-      });
-
-      closeModals();
-      renderExams();
-      renderDashboard();
-      await saveToCloud();
-    };
-
-    window.switchExamTab = (tab) => {
-      currentExamTab = tab;
-      ['TYT', 'AYT', 'Branş'].forEach(t => {
-        document.getElementById(`exam-tab-${t}`).className = t === tab ? 'py-2 rounded-lg bg-white text-slate-900 shadow-sm' : 'py-2 rounded-lg text-slate-500';
-      });
-      document.getElementById('branch-filter-wrapper').classList.toggle('hidden', tab !== 'Branş');
-      renderExams();
-    };
-
-    window.setChartType = (type) => {
-      currentChartType = type;
-      document.getElementById('btn-chart-line').className = type === 'line' ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-white font-bold' : 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-bold';
-      document.getElementById('btn-chart-bar').className = type === 'bar' ? 'px-3 py-1.5 rounded-lg bg-emerald-500 text-white font-bold' : 'px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-bold';
-      renderExams();
-    };
-
-    function renderExams() {
-      ['TYT', 'AYT', 'Branş'].forEach(t => {
-        document.getElementById(`count-${t}`).textContent = state.exams.filter(e => e.type === t).length;
-      });
-
-      let filtered = state.exams.filter(e => e.type === currentExamTab);
-      if (currentExamTab === 'Branş') {
-        const bf = document.getElementById('branch-filter-select').value;
-        if (bf !== 'ALL') filtered = filtered.filter(e => e.branch === bf);
-      }
-
-      const listEl = document.getElementById('exams-list');
-      if (!filtered.length) {
-        listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Henüz ${currentExamTab} denemesi eklenmemiş.</p>`;
-      } else {
-        listEl.innerHTML = filtered.slice().reverse().map(e => `
-          <div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-100 bg-slate-50/70">
-            <div>
-              <p class="font-bold text-sm text-slate-800">${e.title} ${e.branch ? `(${e.branch})` : ''}</p>
-              <p class="text-[11px] text-slate-400">${e.date} • ${e.details.map(d => `${d.lesson}: ${d.net}`).join(' | ')}</p>
+        <!-- Register Form -->
+        <form id="registerForm" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">İsim Soyisim</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="regName" type="text" required minlength="2" placeholder="Örn: Ecehan F." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
             </div>
-            <span class="text-base font-extrabold text-emerald-600">${e.totalNet} Net</span>
           </div>
-        `).join('');
-      }
-
-      const ctx = document.getElementById('examChart').getContext('2d');
-      if (examChartInstance) examChartInstance.destroy();
-      examChartInstance = new Chart(ctx, {
-        type: currentChartType,
-        data: {
-          labels: filtered.map(e => e.title),
-          datasets: [{
-            label: `${currentExamTab} Net`,
-            data: filtered.map(e => e.totalNet),
-            borderColor: '#10b981',
-            backgroundColor: currentChartType === 'bar' ? 'rgba(16, 185, 129, 0.7)' : 'rgba(16, 185, 129, 0.15)',
-            borderWidth: 3,
-            pointRadius: 5,
-            tension: 0.3,
-            fill: true
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-
-    // ANA SAYFA ÖZETİ
-    function renderDashboard() {
-      const tytExams = state.exams.filter(e => e.type === 'TYT');
-      const aytExams = state.exams.filter(e => e.type === 'AYT');
-
-      const lastTyt = tytExams[tytExams.length - 1]?.totalNet || 0;
-      const prevTyt = tytExams[tytExams.length - 2]?.totalNet ?? lastTyt;
-      const diffTyt = +(lastTyt - prevTyt).toFixed(2);
-      document.getElementById('dash-tyt-net').textContent = lastTyt.toFixed(2);
-      document.getElementById('dash-tyt-diff').textContent = `${diffTyt >= 0 ? '▲ +' : '▼ '}${diffTyt.toFixed(2)} son deneme`;
-
-      const lastAyt = aytExams[aytExams.length - 1]?.totalNet || 0;
-      const prevAyt = aytExams[aytExams.length - 2]?.totalNet ?? lastAyt;
-      const diffAyt = +(lastAyt - prevAyt).toFixed(2);
-      document.getElementById('dash-ayt-net').textContent = lastAyt.toFixed(2);
-      document.getElementById('dash-ayt-diff').textContent = `${diffAyt >= 0 ? '▲ +' : '▼ '}${diffAyt.toFixed(2)} son deneme`;
-
-      const now = new Date();
-      let target = new Date(now.getFullYear(), 5, 19);
-      if (now > target) target = new Date(now.getFullYear() + 1, 5, 19);
-      const daysLeft = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
-      document.getElementById('dash-countdown').textContent = `${daysLeft} Gün`;
-
-      const dayIndex = (now.getDay() + 6) % 7;
-      const todayName = DAYS[dayIndex];
-      document.getElementById('dash-today-name').textContent = todayName;
-      const todayTasks = state.tasks.filter(t => t.day === todayName);
-      document.getElementById('dash-today-tasks').innerHTML = todayTasks.length
-        ? todayTasks.map(t => `<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50"><span class="font-semibold">${t.topic} <span class="text-xs text-slate-400">(${t.resource})</span></span><span class="text-xs font-bold text-emerald-600">%${t.progress}</span></div>`).join('')
-        : `<p class="text-xs text-slate-400 py-4 text-center">Bugün için henüz görev eklenmemiş.</p>`;
-
-      const weekMin = Object.values(state.studyLogs).slice(-7).reduce((a, b) => a + b, 0);
-      document.getElementById('dash-week-total').textContent = `Toplam ${(weekMin / 60).toFixed(1)} saat`;
-
-      const last7Days = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date();
-        d.setDate(d.getDate() - (6 - i));
-        const key = d.toISOString().split('T')[0];
-        return { label: d.toLocaleDateString('tr-TR', { weekday: 'short' }), hours: +((state.studyLogs[key] || 0) / 60).toFixed(1) };
-      });
-
-      const ctx = document.getElementById('dashWeekChart').getContext('2d');
-      if (dashWeekChartInstance) dashWeekChartInstance.destroy();
-      dashWeekChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: last7Days.map(x => x.label),
-          datasets: [{ label: 'Saat', data: last7Days.map(x => x.hours), backgroundColor: '#10b981', borderRadius: 8 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      });
-    }
-
-    function renderAll() {
-      renderDashboard();
-      renderPrograms();
-      renderTimer();
-      renderMistakes();
-      renderExams();
-      renderResources();
-    }
-  </script>
-</body>
-</html>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">E-posta (Gmail)</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="regEmail" type="email" required placeholder="ornek@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Şifre (En az 6 karakter)</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
