@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YKS PİLOT — Öğrenci Takip Paneli</title>
+  <title>YKS PİLOT — Kişisel YKS Takip &amp; Rehberlik Paneli</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,10 +21,10 @@
             sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
           },
           colors: {
-            sidebar: '#0A0D0C',
-            workspace: '#F6F8F9',
-            emeraldBrand: '#10B981',
-            purpleBrand: '#7C3AED',
+            sidebar: '#0b0d0e',
+            workspace: '#f8fafc',
+            emeraldBrand: '#10b981',
+            purpleBrand: '#7c3aed',
           },
           boxShadow: {
             card: '0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02)',
@@ -43,27 +44,27 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      background-color: #F6F8F9;
-      color: #0F172A;
+      background-color: #f8fafc;
+      color: #0f172a;
       font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Custom sleek scrollbars */
+    /* Sleek scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* Custom Checkbox for Topic Matrix */
+    /* Custom Checkbox for Topic Matrix & Dashboard */
     .matrix-checkbox {
       appearance: none;
       -webkit-appearance: none;
       width: 24px;
       height: 24px;
-      border: 2px solid #CBD5E1;
+      border: 2px solid #cbd5e1;
       border-radius: 7px;
-      background-color: #FFFFFF;
+      background-color: #ffffff;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -71,28 +72,28 @@
       transition: all 0.16s ease;
     }
     .matrix-checkbox:hover {
-      border-color: #10B981;
-      background-color: #ECFDF5;
+      border-color: #10b981;
+      background-color: #ecfdf5;
     }
     .matrix-checkbox:checked {
-      background-color: #10B981;
-      border-color: #10B981;
+      background-color: #10b981;
+      border-color: #10b981;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
       background-size: 14px 14px;
       background-position: center;
       background-repeat: no-repeat;
     }
 
-    /* Smooth fade-in for views */
+    /* View animation */
     .view-fade {
-      animation: fadeSlideIn 0.22s ease-out;
+      animation: fadeSlideIn 0.2s ease-out;
     }
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Sidebar active pill exact Kopilot feel */
+    /* Sidebar active pill */
     .nav-item {
       transition: all 0.16s ease;
       border: 1px solid transparent;
@@ -100,15 +101,15 @@
     .nav-item.active {
       background-color: rgba(16, 185, 129, 0.14);
       border-color: rgba(16, 185, 129, 0.75);
-      color: #FFFFFF;
+      color: #ffffff;
       font-weight: 600;
     }
     .nav-item:not(.active):hover {
       background-color: rgba(255, 255, 255, 0.06);
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
-    /* Circular timer ring transition */
+    /* Progress ring animation */
     .progress-ring-circle {
       transition: stroke-dashoffset 0.5s ease;
       transform: rotate(-90deg);
@@ -116,103 +117,229 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+<body class="min-h-screen bg-[#f8fafc] overflow-x-hidden">
 
-  <!-- ================= MOBILE / TABLET TOP HEADER ================= -->
-  <header class="lg:hidden sticky top-0 z-30 bg-[#0A0D0C] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
-    <button onclick="toggleSidebar(true)" class="p-2 -ml-1 rounded-xl hover:bg-white/10 transition" aria-label="Menüyü Aç">
-      <i data-lucide="menu" class="w-6 h-6 text-emerald-400"></i>
-    </button>
-    <div class="flex items-center gap-2">
-      <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center">
-        <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
-        </svg>
-      </div>
-      <span class="font-extrabold tracking-tight text-lg text-emerald-400">YKS <span class="text-white">PİLOT</span></span>
+  <!-- ================= LOADING SPLASH ================= -->
+  <div id="loadingScreen" class="fixed inset-0 z-[80] bg-[#0b0d0e] flex flex-col items-center justify-center text-white px-4">
+    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center mb-4 animate-pulse">
+      <svg class="w-8 h-8 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+      </svg>
     </div>
-    <button onclick="openProfileModal()" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-xs font-bold text-emerald-300" id="mobileAvatarBtn">EF</button>
-  </header>
+    <div class="text-2xl font-extrabold tracking-tight text-emerald-400">YKS <span class="text-white">PİLOT</span></div>
+    <p class="text-xs text-slate-400 mt-2">Bulut hesabın kontrol ediliyor...</p>
+  </div>
 
-  <!-- ================= SIDEBAR BACKDROP (MOBILE) ================= -->
-  <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+  <!-- ================= AUTH SCREEN (LOGIN / REGISTER) ================= -->
+  <div id="authScreen" class="hidden min-h-screen bg-[#0b0d0e] relative flex items-center justify-center p-4 overflow-hidden">
+    <!-- Subtle ambient glows -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
 
-  <!-- ================= LEFT SIDEBAR (#0A0D0C) ================= -->
-  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-[#0A0D0C] text-slate-300 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out border-r border-white/5">
-    <div>
-      <!-- Brand Logo -->
-      <div class="flex items-center justify-between px-2 pt-2 pb-7">
-        <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 group focus:outline-none">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center group-hover:scale-105 transition">
-            <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
-            </svg>
-          </div>
-          <div class="text-left">
-            <div class="font-extrabold tracking-tight text-xl leading-none text-emerald-400">YKS <span class="text-white">PİLOT</span></div>
-            <div class="text-[10px] tracking-widest uppercase text-slate-500 font-semibold mt-0.5">Kişisel Rehberlik</div>
-          </div>
-        </button>
-        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- Navigation Menu -->
-      <nav class="space-y-1.5" id="sidebarNav">
-        <button data-page="dashboard" onclick="navigate('dashboard')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
-          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
-          <span>Ana Sayfa</span>
-        </button>
-        <button data-page="planner" onclick="navigate('planner')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
-          <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
-          <span>Programlarım</span>
-        </button>
-        <button data-page="timer" onclick="navigate('timer')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
-          <i data-lucide="timer" class="w-4 h-4 shrink-0"></i>
-          <span>Çalışma Sayacı</span>
-        </button>
-        <button data-page="mistakes" onclick="navigate('mistakes')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
-          <i data-lucide="book-x" class="w-4 h-4 shrink-0"></i>
-          <span>Yanlış Defteri</span>
-        </button>
-        <button data-page="exams" onclick="navigate('exams')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
-          <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
-          <span>Deneme Analizi</span>
-        </button>
-        <button data-page="resources" onclick="navigate('resources')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
-          <i data-lucide="library" class="w-4 h-4 shrink-0"></i>
-          <span>Konu &amp; Kaynak Takibi</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- Bottom Profile Card -->
-    <div class="pt-4 border-t border-white/10">
-      <button onclick="openProfileModal()" class="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl hover:bg-white/5 transition text-left group">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="sidebarAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">EF</div>
-          <div class="min-w-0">
-            <div id="sidebarName" class="text-sm font-semibold text-white truncate">Ecehan F.</div>
-            <div id="sidebarEmail" class="text-[11px] text-slate-400 truncate">ecehan@ykspilot.app</div>
-          </div>
+    <div class="w-full max-w-md relative z-10">
+      <!-- Brand Header -->
+      <div class="text-center mb-7">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 mb-3 shadow-lg">
+          <svg class="w-8 h-8 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+          </svg>
         </div>
-        <i data-lucide="settings" class="w-4 h-4 text-emerald-400 shrink-0 group-hover:rotate-45 transition-transform"></i>
-      </button>
-    </div>
-  </aside>
+        <h1 class="text-3xl font-extrabold tracking-tight text-emerald-400">YKS <span class="text-white">PİLOT</span></h1>
+        <p class="text-sm text-slate-400 mt-1.5">Kişisel YKS Koçluk, Program &amp; Deneme Takip Panelin</p>
+      </div>
 
-  <!-- ================= MAIN WORKSPACE ================= -->
-  <main class="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-8 lg:py-7 max-w-[1600px] w-full mx-auto">
-    <div id="appContent" class="view-fade"></div>
-  </main>
+      <!-- Auth Card -->
+      <div class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 p-6 sm:p-7">
+        <!-- Segmented Tab Switch -->
+        <div class="bg-slate-100 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-6">
+          <button id="authTabLogin" type="button" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-sm font-bold bg-white text-slate-900 shadow-xs transition">
+            Giriş Yap
+          </button>
+          <button id="authTabRegister" type="button" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 transition">
+            Kayıt Ol
+          </button>
+        </div>
+
+        <!-- Error Banner -->
+        <div id="authErrorBox" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+          <span id="authErrorText"></span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">E-posta (Gmail)</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="loginEmail" type="email" required placeholder="ornek@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Şifre</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="loginPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>Giriş Yap</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">İsim Soyisim</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="regName" type="text" required minlength="2" placeholder="Örn: Ecehan F." class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">E-posta (Gmail)</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="regEmail" type="email" required placeholder="ornek@gmail.com" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Şifre (En az 6 karakter)</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="regPassword" type="password" required minlength="6" placeholder="En az 6 karakter" class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <button id="regSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>Hesap Oluştur ve Başla</span>
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Tüm programın, denemelerin ve yanlış defterin hesabına özel olarak bulutta saklanır. İstediğin cihazdan giriş yapıp devam edebilirsin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APP SHELL (VISIBLE WHEN AUTHENTICATED) ================= -->
+  <div id="appShell" class="hidden min-h-screen flex-col lg:flex-row">
+
+    <!-- MOBILE / TABLET TOP HEADER -->
+    <header class="lg:hidden sticky top-0 z-30 bg-[#0b0d0e] text-white px-4 py-3 flex items-center justify-between border-b border-white/10">
+      <button onclick="toggleSidebar(true)" class="p-2 -ml-1 rounded-xl hover:bg-white/10 transition" aria-label="Menüyü Aç">
+        <i data-lucide="menu" class="w-6 h-6 text-emerald-400"></i>
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center">
+          <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+          </svg>
+        </div>
+        <span class="font-extrabold tracking-tight text-lg text-emerald-400">YKS <span class="text-white">PİLOT</span></span>
+      </div>
+      <div id="mobileSyncBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300 flex items-center gap-1">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>Bulut</span>
+      </div>
+    </header>
+
+    <!-- SIDEBAR BACKDROP (MOBILE) -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+    <!-- LEFT SIDEBAR (#0b0d0e) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 bg-[#0b0d0e] text-slate-300 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out border-r border-white/5">
+      <div>
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-2 pt-2 pb-5">
+          <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center group-hover:scale-105 transition">
+              <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 7.2 11.4 7.5 11.65a.75.75 0 0 0 .99 0C12.8 21.4 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="font-extrabold tracking-tight text-xl leading-none text-emerald-400">YKS <span class="text-white">PİLOT</span></div>
+              <div class="text-[10px] tracking-widest uppercase text-slate-500 font-semibold mt-0.5">Bulut Rehberlik</div>
+            </div>
+          </button>
+          <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Cloud Sync Status Pill -->
+        <div id="sidebarSyncBadge" class="mx-1 mb-5 px-3 py-2 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-[11px] font-semibold text-emerald-300">
+          <div class="flex items-center gap-2">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="syncLabel">Buluta Kaydedildi ✓</span>
+          </div>
+          <i data-lucide="cloud" class="w-3.5 h-3.5 text-emerald-400"></i>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-1.5" id="sidebarNav">
+          <button data-page="dashboard" onclick="navigate('dashboard')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Ana Sayfa</span>
+          </button>
+          <button data-page="planner" onclick="navigate('planner')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+            <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i>
+            <span>Programlarım</span>
+          </button>
+          <button data-page="timer" onclick="navigate('timer')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+            <i data-lucide="timer" class="w-4 h-4 shrink-0"></i>
+            <span>Çalışma Sayacı</span>
+          </button>
+          <button data-page="mistakes" onclick="navigate('mistakes')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+            <i data-lucide="book-x" class="w-4 h-4 shrink-0"></i>
+            <span>Yanlış Defteri</span>
+          </button>
+          <button data-page="exams" onclick="navigate('exams')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+            <span>Deneme Analizi</span>
+          </button>
+          <button data-page="resources" onclick="navigate('resources')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-left">
+            <i data-lucide="library" class="w-4 h-4 shrink-0"></i>
+            <span>Konu &amp; Kaynak Takibi</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile & Logout -->
+      <div class="pt-4 border-t border-white/10 space-y-2">
+        <button onclick="openProfileModal()" class="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/5 transition text-left">
+          <div id="sidebarAvatar" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center shrink-0">YK</div>
+          <div class="min-w-0 flex-1">
+            <div id="sidebarName" class="text-sm font-semibold text-white truncate">Öğrenci</div>
+            <div id="sidebarEmail" class="text-[11px] text-slate-400 truncate">...</div>
+          </div>
+          <i data-lucide="settings" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
+
+        <button onclick="handleLogout()" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-white/5 hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/40 text-xs font-bold text-slate-300 hover:text-rose-300 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+          <span>Çıkış Yap</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 min-w-0 px-4 py-5 sm:px-6 lg:px-8 lg:py-7 max-w-[1600px] w-full mx-auto">
+      <div id="appContent" class="view-fade"></div>
+    </main>
+  </div>
 
   <!-- ================= GLOBAL MODAL CONTAINER ================= -->
-  <div id="modalBackdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+  <div id="modalBackdrop" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-[2px] hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div id="modalBox" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg my-auto overflow-hidden transform transition-all"></div>
   </div>
 
-  <!-- ================= IMAGE LIGHTBOX MODAL ================= -->
+  <!-- ================= IMAGE LIGHTBOX ================= -->
   <div id="lightboxBackdrop" onclick="closeLightbox()" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-xs hidden items-center justify-center p-4 cursor-zoom-out">
     <img id="lightboxImg" src="" alt="Soru Görseli" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl object-contain" />
   </div>
@@ -220,12 +347,50 @@
   <!-- ================= TOAST CONTAINER ================= -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ================= APPLICATION JAVASCRIPT ================= -->
-  <script>
+  <!-- ================= FIREBASE + APPLICATION LOGIC (ES MODULE) ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      signOut,
+      onAuthStateChanged,
+      signInWithCustomToken,
+      signInAnonymously
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     /*************************************************************************
-     * 1. CURRICULUM & CONSTANTS
+     * 1. FIREBASE INITIALIZATION
      *************************************************************************/
-    const STORAGE_KEY = 'yks_pilot_data_v1';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yks-pilot-default';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubMainState = null;
+    let unsubMistakes = null;
+
+    if (firebaseConfig) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    /*************************************************************************
+     * 2. CURRICULUM & CONSTANTS
+     *************************************************************************/
     const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
     const DAYS_SHORT = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
 
@@ -261,7 +426,7 @@
         label: 'TYT — Fizik', short: 'TYT - Fiz', exam: 'TYT',
         topics: [
           'Fizik Bilimine Giriş', 'Madde ve Özellikleri', 'Hareket ve Kuvvet', 'İş, Güç ve Enerji',
-          'Isı, Sıcaklık ve Genleşme', 'Elektrostatik', 'TYT Elektrik ve Manyetizma',
+          'Isı, Sıcaklık ve Genleşme', 'Elektrostatik', 'Elektrik ve Manyetizma',
           'Basınç ve Kaldırma Kuvveti', 'Dalgalar', 'Optik'
         ]
       },
@@ -279,21 +444,6 @@
           'Yaşam Bilimi Biyoloji', 'İnorganik Bileşenler', 'Organik Bileşenler',
           'Hücre ve Organeller', 'Hücre Zarından Madde Geçişleri', 'Canlıların Sınıflandırılması',
           'Mitoz ve Eşeysiz Üreme', 'Mayoz ve Eşeyli Üreme', 'Kalıtım', 'Ekosistem Ekolojisi'
-        ]
-      },
-      'tyt-tarih': {
-        label: 'TYT — Tarih', short: 'TYT - Tar', exam: 'TYT',
-        topics: [
-          'Tarih ve Zaman', 'İlk ve Orta Çağlarda Türk Dünyası', 'İslam Tarihi ve Uygarlığı',
-          'Türk-İslam Devletleri', 'Osmanlı Kültür ve Medeniyeti', 'Milli Mücadele Hazırlık',
-          'Kurtuluş Savaşı Muharebeler', 'Atatürk İlke ve İnkılapları'
-        ]
-      },
-      'tyt-cog': {
-        label: 'TYT — Coğrafya', short: 'TYT - Coğ', exam: 'TYT',
-        topics: [
-          'Doğa ve İnsan', 'Dünyanın Şekli ve Hareketleri', 'Harita Bilgisi', 'İklim Bilgisi',
-          'İç ve Dış Kuvvetler', 'Nüfus ve Yerleşme', 'Doğal Afetler', 'Bölgeler ve Ulaşım'
         ]
       },
       'ayt-mat': {
@@ -344,18 +494,16 @@
       'Deneme': { bg: 'bg-amber-50',   text: 'text-amber-700',   border: 'border-amber-100' },
     };
 
-    const UNIT_DEFAULT_MIN = {
-      'test': 15,
-      'video': 35,
-      'soru': 1.5,
-      'saat': 60,
-    };
+    const UNIT_DEFAULT_MIN = { 'test': 15, 'video': 35, 'soru': 1.5, 'saat': 60 };
 
     /*************************************************************************
-     * 2. STATE & LOCALSTORAGE PERSISTENCE
+     * 3. IN-MEMORY STATE (SYNCED WITH FIRESTORE PER USER UID)
      *************************************************************************/
     let state = null;
+    let mistakesList = []; // Stored in separate Firestore subcollection to prevent 1MB doc limit
     let currentPage = 'dashboard';
+    let hasInitialRender = false;
+
     let selectedResourceSubject = 'tyt-turkce';
     let resourceFilterId = 'all';
     let resourceSearch = '';
@@ -370,10 +518,8 @@
     let examChartType = 'line';
     let branchSubjectFilter = 'all';
 
-    // Chart instances for cleanup
     let activeCharts = {};
 
-    // Live timer state (survives page switches in memory)
     let timerState = {
       mode: 'stopwatch', // 'stopwatch' | 'pomodoro'
       running: false,
@@ -383,15 +529,306 @@
       subjectKey: 'tyt-mat'
     };
 
+    function buildEmptyUserState(name = 'Öğrenci', email = '') {
+      const customTopics = {};
+      Object.keys(SUBJECTS).forEach(k => { customTopics[k] = [...SUBJECTS[k].topics]; });
+      return {
+        profile: {
+          name,
+          email,
+          targetDate: '2027-06-19T10:15:00'
+        },
+        goals: {
+          dailyHours: 5,
+          weeklyHours: 35
+        },
+        customTopics,
+        resources: [],
+        topicProgress: {},
+        tasks: [],
+        studyLogs: [],
+        exams: [],
+        updatedAt: Date.now()
+      };
+    }
+
+    function setSyncStatus(status) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      const mobile = document.getElementById('mobileSyncBadge');
+      if (!dot || !label) return;
+
+      if (status === 'saving') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+        label.textContent = 'Kaydediliyor...';
+        if (mobile) mobile.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span><span>Kaydediliyor</span>`;
+      } else if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        label.textContent = 'Bağlantı Hatası';
+        if (mobile) mobile.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span><span>Hata</span>`;
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'Buluta Kaydedildi ✓';
+        if (mobile) mobile.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Kaydedildi ✓</span>`;
+      }
+    }
+
+    async function saveCloudState() {
+      if (!currentUser || !db || !state) return;
+      setSyncStatus('saving');
+      try {
+        state.updatedAt = Date.now();
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'appData', 'main');
+        await setDoc(ref, state);
+        setSyncStatus('saved');
+      } catch (err) {
+        console.error('Firestore kayıt hatası:', err);
+        setSyncStatus('error');
+        showToast('Buluta kaydedilirken bir hata oluştu. İnternetini kontrol et.', 'error');
+      }
+    }
+
+    async function saveMistakeDoc(mistakeObj) {
+      if (!currentUser || !db) return;
+      setSyncStatus('saving');
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mistakes', mistakeObj.id);
+        await setDoc(ref, mistakeObj);
+        setSyncStatus('saved');
+      } catch (err) {
+        console.error('Yanlış soru kayıt hatası:', err);
+        setSyncStatus('error');
+        showToast('Soru buluta kaydedilemedi.', 'error');
+      }
+    }
+
+    async function deleteMistakeDoc(id) {
+      if (!currentUser || !db) return;
+      setSyncStatus('saving');
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'mistakes', id);
+        await deleteDoc(ref);
+        setSyncStatus('saved');
+      } catch (err) {
+        console.error('Yanlış soru silme hatası:', err);
+        setSyncStatus('error');
+      }
+    }
+
+    /*************************************************************************
+     * 4. FIREBASE AUTHENTICATION FLOW (LOGIN / REGISTER / LOGOUT)
+     *************************************************************************/
+    function translateAuthError(code) {
+      const map = {
+        'auth/email-already-in-use': 'Bu e-posta adresiyle zaten bir hesap kayıtlı. Giriş Yap sekmesini kullanabilirsin.',
+        'auth/invalid-email': 'Lütfen geçerli bir e-posta (Gmail) adresi gir.',
+        'auth/weak-password': 'Şifren en az 6 karakter uzunluğunda olmalı.',
+        'auth/user-not-found': 'Bu e-posta adresine kayıtlı bir hesap bulunamadı.',
+        'auth/wrong-password': 'Girdiğin şifre hatalı. Lütfen tekrar dene.',
+        'auth/invalid-credential': 'E-posta veya şifre hatalı. Bilgilerini kontrol edip tekrar dene.',
+        'auth/too-many-requests': 'Çok fazla hatalı deneme yapıldı. Lütfen biraz bekleyip tekrar dene.',
+        'auth/network-request-failed': 'İnternet bağlantısı kurulamadı. Bağlantını kontrol et.',
+        'auth/operation-not-allowed': 'E-posta/şifre girişi şu an bu ortamda kapalı görünüyor.'
+      };
+      return map[code] || `Bir hata oluştu (${code || 'bilinmeyen'}). Lütfen tekrar dene.`;
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      const txt = document.getElementById('authErrorText');
+      if (!msg) {
+        box.classList.add('hidden');
+        return;
+      }
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function switchAuthTab(tab) {
+      showAuthError('');
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const tabL = document.getElementById('authTabLogin');
+      const tabR = document.getElementById('authTabRegister');
+
+      if (tab === 'register') {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabR.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-slate-900 shadow-xs transition';
+        tabL.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 transition';
+      } else {
+        regForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        tabL.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-slate-900 shadow-xs transition';
+        tabR.className = 'py-2.5 rounded-xl text-sm font-bold text-slate-500 hover:text-slate-800 transition';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!auth) return showAuthError('Firebase yapılandırması bulunamadı.');
+      showAuthError('');
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Giriş yapılıyor...</span>';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast('Hoş geldin! Verilerin yükleniyor...');
+      } catch (err) {
+        showAuthError(translateAuthError(err.code));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Giriş Yap</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        lucide.createIcons();
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!auth) return showAuthError('Firebase yapılandırması bulunamadı.');
+      showAuthError('');
+      const fullName = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPassword').value;
+
+      if (fullName.length < 2) return showAuthError('Lütfen geçerli bir İsim Soyisim gir.');
+      if (pass.length < 6) return showAuthError('Şifren en az 6 karakter olmalı.');
+
+      const btn = document.getElementById('regSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Hesap oluşturuluyor...</span>';
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(cred.user, { displayName: fullName });
+        // Immediately seed initial profile document in Firestore
+        const initialData = buildEmptyUserState(fullName, email);
+        const ref = doc(db, 'artifacts', appId, 'users', cred.user.uid, 'appData', 'main');
+        await setDoc(ref, initialData);
+        showToast(`Hoş geldin ${fullName}! Hesabın oluşturuldu 🎉`);
+      } catch (err) {
+        showAuthError(translateAuthError(err.code));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Hesap Oluştur ve Başla</span><i data-lucide="sparkles" class="w-4 h-4"></i>';
+        lucide.createIcons();
+      }
+    });
+
+    function handleLogout() {
+      openConfirmModal(
+        'Çıkış Yap',
+        'Hesabından çıkış yapmak istediğine emin misin? Tüm verilerin bulutta güvende kalacak.',
+        async () => {
+          if (unsubMainState) { unsubMainState(); unsubMainState = null; }
+          if (unsubMistakes) { unsubMistakes(); unsubMistakes = null; }
+          if (timerState.running) toggleLiveTimer();
+          await signOut(auth);
+          showToast('Başarıyla çıkış yapıldı.', 'info');
+        },
+        'Çıkış Yap',
+        false
+      );
+    }
+
+    function attachUserCloudListeners(user) {
+      if (unsubMainState) unsubMainState();
+      if (unsubMistakes) unsubMistakes();
+
+      const mainRef = doc(db, 'artifacts', appId, 'users', user.uid, 'appData', 'main');
+      const mistakesRef = collection(db, 'artifacts', appId, 'users', user.uid, 'mistakes');
+
+      unsubMainState = onSnapshot(mainRef, async (snap) => {
+        const defaultName = user.displayName || (user.email ? user.email.split('@')[0] : 'Öğrenci');
+        const defaultEmail = user.email || '';
+        const def = buildEmptyUserState(defaultName, defaultEmail);
+
+        if (snap.exists()) {
+          const data = snap.data();
+          state = {
+            ...def,
+            ...data,
+            profile: { ...def.profile, ...(data.profile || {}) },
+            goals: { ...def.goals, ...(data.goals || {}) },
+            customTopics: { ...def.customTopics, ...(data.customTopics || {}) },
+          };
+        } else {
+          state = def;
+          await setDoc(mainRef, state);
+        }
+
+        updateProfileUI();
+        setSyncStatus('saved');
+
+        if (!hasInitialRender) {
+          hasInitialRender = true;
+          document.getElementById('loadingScreen').classList.add('hidden');
+          document.getElementById('authScreen').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          document.getElementById('appShell').classList.add('flex');
+          navigate(currentPage);
+        } else {
+          // Re-render current view seamlessly if no modal is open
+          const modalOpen = !document.getElementById('modalBackdrop').classList.contains('hidden');
+          if (!modalOpen) renderCurrentPageOnly();
+        }
+      }, (err) => {
+        console.error('Main state listener error:', err);
+        setSyncStatus('error');
+        showToast('Bulut verileri okunamadı.', 'error');
+      });
+
+      unsubMistakes = onSnapshot(mistakesRef, (snap) => {
+        mistakesList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (hasInitialRender && currentPage === 'mistakes') {
+          const modalOpen = !document.getElementById('modalBackdrop').classList.contains('hidden');
+          if (!modalOpen) renderCurrentPageOnly();
+        }
+      }, (err) => {
+        console.error('Mistakes listener error:', err);
+      });
+    }
+
+    if (auth) {
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+          hasInitialRender = false;
+          document.getElementById('loadingScreen').classList.remove('hidden');
+          attachUserCloudListeners(user);
+        } else {
+          if (unsubMainState) { unsubMainState(); unsubMainState = null; }
+          if (unsubMistakes) { unsubMistakes(); unsubMistakes = null; }
+          state = null;
+          mistakesList = [];
+          hasInitialRender = false;
+          document.getElementById('loadingScreen').classList.add('hidden');
+          document.getElementById('appShell').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('flex');
+          document.getElementById('authScreen').classList.remove('hidden');
+          lucide.createIcons();
+        }
+      });
+    } else {
+      document.getElementById('loadingScreen').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      showAuthError('Firebase bağlantısı yapılandırılmadı.');
+    }
+
+    /*************************************************************************
+     * 5. HELPERS: FORMATTERS, TOASTS, MODALS
+     *************************************************************************/
     function getTodayISO() {
       const d = new Date();
       const offset = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - offset * 60000);
-      return local.toISOString().split('T')[0];
+      return new Date(d.getTime() - offset * 60000).toISOString().split('T')[0];
     }
 
     function getTodayDayIndex() {
-      // JS getDay(): 0=Sun..6=Sat -> Convert to 0=Mon..6=Sun
       const d = new Date().getDay();
       return d === 0 ? 6 : d - 1;
     }
@@ -400,159 +837,13 @@
       const d = new Date();
       d.setDate(d.getDate() - daysAgo);
       const offset = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - offset * 60000);
-      return local.toISOString().split('T')[0];
+      return new Date(d.getTime() - offset * 60000).toISOString().split('T')[0];
     }
 
     function uid() {
       return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
     }
 
-    function buildDefaultState() {
-      const customTopics = {};
-      Object.keys(SUBJECTS).forEach(k => { customTopics[k] = [...SUBJECTS[k].topics]; });
-
-      const starterResources = [
-        { id: 'res_1', name: 'Hız ve Renk TYT Dil Bilgisi', subjectKey: 'tyt-turkce', type: 'Soru Bankası', starred: true },
-        { id: 'res_2', name: 'Bilgi Sarmal TYT Paragraf', subjectKey: 'tyt-turkce', type: 'Soru Bankası', starred: false },
-        { id: 'res_3', name: '345 TYT Türkçe Branş', subjectKey: 'tyt-turkce', type: 'Branş Denemesi', starred: false },
-        { id: 'res_4', name: '3D TYT Matematik', subjectKey: 'tyt-mat', type: 'Soru Bankası', starred: true },
-        { id: 'res_5', name: 'Apotemi Problemler', subjectKey: 'tyt-mat', type: 'Fasikül', starred: false },
-        { id: 'res_6', name: 'Orijinal TYT Geometri', subjectKey: 'tyt-geo', type: 'Soru Bankası', starred: true },
-        { id: 'res_7', name: '3D TYT Fizik', subjectKey: 'tyt-fizik', type: 'Soru Bankası', starred: false },
-        { id: 'res_8', name: 'Orbital TYT Kimya', subjectKey: 'tyt-kimya', type: 'Soru Bankası', starred: true },
-        { id: 'res_9', name: 'Palme TYT Biyoloji', subjectKey: 'tyt-biyo', type: 'Soru Bankası', starred: false },
-        { id: 'res_10', name: '345 AYT Matematik', subjectKey: 'ayt-mat', type: 'Soru Bankası', starred: true },
-      ];
-
-      const starterTasks = [
-        { id: uid(), dayIndex: 0, subjectKey: 'tyt-kimya', topic: 'Kimyanın Temel Kanunları ve Mol', resourceName: 'Orbital TYT Kimya', type: 'Soru', quantity: 4, unit: 'test', avgMinutesPerUnit: 15, totalMinutes: 60, progress: 100 },
-        { id: uid(), dayIndex: 0, subjectKey: 'tyt-turkce', topic: 'Sözcükte Yapı - Ekler', resourceName: 'Hız ve Renk TYT Dil Bilgisi', type: 'Soru', quantity: 4, unit: 'test', avgMinutesPerUnit: 12, totalMinutes: 48, progress: 100 },
-        { id: uid(), dayIndex: 0, subjectKey: 'tyt-mat', topic: 'Problemler (Tümü)', resourceName: 'Apotemi Problemler', type: 'Günlük', quantity: 20, unit: 'soru', avgMinutesPerUnit: 2, totalMinutes: 40, progress: 100 },
-
-        { id: uid(), dayIndex: 1, subjectKey: 'tyt-geo', topic: 'Kenarortay', resourceName: 'Orijinal TYT Geometri', type: 'Soru', quantity: 2, unit: 'test', avgMinutesPerUnit: 20, totalMinutes: 40, progress: 100 },
-        { id: uid(), dayIndex: 1, subjectKey: 'tyt-fizik', topic: 'TYT Elektrik ve Manyetizma', resourceName: 'Konu Videosu', type: 'Konu', quantity: 2, unit: 'video', avgMinutesPerUnit: 35, totalMinutes: 70, progress: 100 },
-        { id: uid(), dayIndex: 1, subjectKey: 'tyt-turkce', topic: 'Paragrafta Anlam', resourceName: 'Bilgi Sarmal TYT Paragraf', type: 'Günlük', quantity: 25, unit: 'soru', avgMinutesPerUnit: 1.5, totalMinutes: 38, progress: 50 },
-
-        { id: uid(), dayIndex: 2, subjectKey: 'tyt-biyo', topic: 'Organik Bileşenler', resourceName: 'Palme TYT Biyoloji', type: 'Soru', quantity: 4, unit: 'test', avgMinutesPerUnit: 12, totalMinutes: 48, progress: 0 },
-        { id: uid(), dayIndex: 2, subjectKey: 'tyt-mat', topic: 'Olasılık', resourceName: 'Konu Videosu', type: 'Konu', quantity: 3, unit: 'video', avgMinutesPerUnit: 30, totalMinutes: 90, progress: 0 },
-
-        { id: uid(), dayIndex: 3, subjectKey: 'tyt-biyo', topic: 'İnorganik Bileşenler', resourceName: 'Konu Videosu', type: 'Konu', quantity: 1, unit: 'video', avgMinutesPerUnit: 35, totalMinutes: 35, progress: 0 },
-        { id: uid(), dayIndex: 3, subjectKey: 'tyt-fizik', topic: 'Optik', resourceName: '3D TYT Fizik', type: 'Tekrar', quantity: 1, unit: 'saat', avgMinutesPerUnit: 60, totalMinutes: 60, progress: 0 },
-        { id: uid(), dayIndex: 3, subjectKey: 'tyt-mat', topic: 'Fonksiyonlar', resourceName: '3D TYT Matematik', type: 'Soru', quantity: 3, unit: 'test', avgMinutesPerUnit: 20, totalMinutes: 60, progress: 100 },
-
-        { id: uid(), dayIndex: 4, subjectKey: 'tyt-mat', topic: 'Temel Kavramlar', resourceName: '3D TYT Matematik', type: 'Soru', quantity: 2, unit: 'test', avgMinutesPerUnit: 18, totalMinutes: 36, progress: 100 },
-        { id: uid(), dayIndex: 4, subjectKey: 'tyt-turkce', topic: 'Paragrafta Yapı', resourceName: 'Bilgi Sarmal TYT Paragraf', type: 'Günlük', quantity: 20, unit: 'soru', avgMinutesPerUnit: 1.5, totalMinutes: 30, progress: 100 },
-
-        { id: uid(), dayIndex: 5, subjectKey: 'ayt-mat', topic: 'Trigonometri', resourceName: '345 AYT Matematik', type: 'Soru', quantity: 4, unit: 'test', avgMinutesPerUnit: 20, totalMinutes: 80, progress: 50 },
-        { id: uid(), dayIndex: 5, subjectKey: 'tyt-fizik', topic: 'TYT Elektrik ve Manyetizma', resourceName: '3D TYT Fizik', type: 'Soru', quantity: 3, unit: 'test', avgMinutesPerUnit: 18, totalMinutes: 54, progress: 100 },
-
-        { id: uid(), dayIndex: 6, subjectKey: 'tyt-turkce', topic: 'Paragrafta Anlam', resourceName: '345 TYT Türkçe Branş', type: 'Deneme', quantity: 1, unit: 'saat', avgMinutesPerUnit: 45, totalMinutes: 45, progress: 0 },
-        { id: uid(), dayIndex: 6, subjectKey: 'tyt-mat', topic: 'Problemler (Tümü)', resourceName: 'Apotemi Problemler', type: 'Tekrar', quantity: 2, unit: 'test', avgMinutesPerUnit: 20, totalMinutes: 40, progress: 0 },
-      ];
-
-      const starterExams = [
-        {
-          id: uid(), category: 'TYT', name: '3D Türkiye Geneli TYT #1', date: getPastDateISO(14),
-          breakdown: {
-            turkce: { d: 31, y: 6, net: 29.5 },
-            sosyal: { d: 15, y: 3, net: 14.25 },
-            mat:    { d: 24, y: 4, net: 23.0 },
-            fen:    { d: 14, y: 4, net: 13.0 }
-          },
-          totalNet: 79.75
-        },
-        {
-          id: uid(), category: 'TYT', name: 'Özdebir YKS TYT #2', date: getPastDateISO(5),
-          breakdown: {
-            turkce: { d: 33, y: 4, net: 32.0 },
-            sosyal: { d: 16, y: 2, net: 15.5 },
-            mat:    { d: 27, y: 4, net: 26.0 },
-            fen:    { d: 15, y: 3, net: 14.25 }
-          },
-          totalNet: 87.75
-        },
-        {
-          id: uid(), category: 'AYT', name: '345 AYT Sayısal #1', date: getPastDateISO(7),
-          breakdown: {
-            mat:   { d: 24, y: 4, net: 23.0 },
-            fizik: { d: 10, y: 2, net: 9.5 },
-            kimya: { d: 10, y: 2, net: 9.5 },
-            biyo:  { d: 10, y: 2, net: 9.5 }
-          },
-          totalNet: 51.5
-        },
-        {
-          id: uid(), category: 'Branş', name: 'Bilgi Sarmal Mat Branş #1', date: getPastDateISO(3),
-          branchExamType: 'TYT', branchSubject: 'tyt-mat', questionCount: 40,
-          correct: 29, wrong: 4, totalNet: 28.0
-        }
-      ];
-
-      const starterLogs = [
-        { id: uid(), dateISO: getPastDateISO(2), minutes: 180, subjectKey: 'tyt-mat', note: 'Problemler + Fonksiyonlar', timestamp: Date.now() - 172800000 },
-        { id: uid(), dateISO: getPastDateISO(1), minutes: 210, subjectKey: 'tyt-fizik', note: 'Elektrik soru çözümü', timestamp: Date.now() - 86400000 },
-        { id: uid(), dateISO: getTodayISO(), minutes: 95, subjectKey: 'tyt-turkce', note: 'Paragraf + Dil bilgisi', timestamp: Date.now() - 3600000 },
-      ];
-
-      return {
-        profile: {
-          name: 'Ecehan F.',
-          email: 'ecehan@ykspilot.app',
-          targetDate: '2027-06-19T10:15:00'
-        },
-        goals: {
-          dailyHours: 5,
-          weeklyHours: 35
-        },
-        customTopics,
-        resources: starterResources,
-        topicProgress: {
-          'tyt-turkce__Sözcükte ve Söz Öbeklerinde Anlam__res_1': true,
-          'tyt-turkce__Sözcükte ve Söz Öbeklerinde Anlam__res_2': true,
-          'tyt-mat__Temel Kavramlar__res_4': true,
-        },
-        tasks: starterTasks,
-        studyLogs: starterLogs,
-        mistakes: [],
-        exams: starterExams
-      };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          // Merge safely with defaults for any missing keys
-          const def = buildDefaultState();
-          state = {
-            ...def,
-            ...parsed,
-            profile: { ...def.profile, ...(parsed.profile || {}) },
-            goals: { ...def.goals, ...(parsed.goals || {}) },
-            customTopics: { ...def.customTopics, ...(parsed.customTopics || {}) },
-          };
-          return;
-        }
-      } catch (e) {
-        console.error('LocalStorage okuma hatası:', e);
-      }
-      state = buildDefaultState();
-      saveState();
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('Depolama alanı dolu olabilir! Büyük görselleri temizlemeyi deneyin.', 'error');
-      }
-    }
-
-    /*************************************************************************
-     * 3. UI HELPERS: TOASTS, MODALS, FORMATTERS
-     *************************************************************************/
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -591,12 +882,10 @@
         : type === 'info'
         ? 'bg-slate-800 text-white'
         : 'bg-emerald-600 text-white';
-      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${colors} transform transition-all duration-200 translate-y-2 opacity-0`;
+      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg text-sm font-medium ${colors} transform transition-all duration-200 translate-y-2 opacity-0`;
       el.innerHTML = `<span>${escapeHtml(message)}</span>`;
       container.appendChild(el);
-      requestAnimationFrame(() => {
-        el.classList.remove('translate-y-2', 'opacity-0');
-      });
+      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
       setTimeout(() => {
         el.classList.add('translate-y-2', 'opacity-0');
         setTimeout(() => el.remove(), 220);
@@ -619,7 +908,6 @@
       backdrop.classList.remove('flex');
     }
 
-    // Close modal when clicking backdrop
     document.getElementById('modalBackdrop').addEventListener('click', (e) => {
       if (e.target.id === 'modalBackdrop') closeModal();
     });
@@ -674,32 +962,38 @@
     }
 
     function updateProfileUI() {
-      const initials = (state.profile.name || 'EF')
-        .split(' ')
-        .map(w => w[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2);
-      document.getElementById('sidebarName').textContent = state.profile.name || 'Öğrenci';
-      document.getElementById('sidebarEmail').textContent = state.profile.email || '';
+      if (!state) return;
+      const name = state.profile.name || 'Öğrenci';
+      const email = state.profile.email || '';
+      const initials = name.split(' ').filter(Boolean).map(w => w[0]).join('').toUpperCase().slice(0, 2) || 'YK';
+      document.getElementById('sidebarName').textContent = name;
+      document.getElementById('sidebarEmail').textContent = email;
       document.getElementById('sidebarAvatar').textContent = initials;
-      document.getElementById('mobileAvatarBtn').textContent = initials;
     }
 
     function destroyCharts() {
-      Object.values(activeCharts).forEach(ch => {
-        try { ch.destroy(); } catch (_) {}
-      });
+      Object.values(activeCharts).forEach(ch => { try { ch.destroy(); } catch (_) {} });
       activeCharts = {};
     }
 
     /*************************************************************************
-     * 4. NAVIGATION
+     * 6. NAVIGATION
      *************************************************************************/
+    function renderCurrentPageOnly() {
+      if (!state) return;
+      destroyCharts();
+      if (currentPage === 'dashboard') renderDashboard();
+      else if (currentPage === 'planner') renderPlanner();
+      else if (currentPage === 'timer') renderTimer();
+      else if (currentPage === 'mistakes') renderMistakes();
+      else if (currentPage === 'exams') renderExams();
+      else if (currentPage === 'resources') renderResources();
+      lucide.createIcons();
+    }
+
     function navigate(page) {
       currentPage = page;
       toggleSidebar(false);
-      destroyCharts();
 
       document.querySelectorAll('#sidebarNav .nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.page === page);
@@ -710,22 +1004,15 @@
       void container.offsetWidth;
       container.classList.add('view-fade');
 
-      if (page === 'dashboard') renderDashboard();
-      else if (page === 'planner') renderPlanner();
-      else if (page === 'timer') renderTimer();
-      else if (page === 'mistakes') renderMistakes();
-      else if (page === 'exams') renderExams();
-      else if (page === 'resources') renderResources();
-
-      lucide.createIcons();
+      renderCurrentPageOnly();
     }
 
     /*************************************************************************
-     * 5. STUDY STATS HELPERS (SYNCED BETWEEN DASHBOARD & TIMER)
+     * 7. STUDY STATS HELPERS
      *************************************************************************/
     function getWeekStartDate() {
       const now = new Date();
-      const dayIdx = getTodayDayIndex(); // 0=Mon..6=Sun
+      const dayIdx = getTodayDayIndex();
       const mon = new Date(now);
       mon.setDate(now.getDate() - dayIdx);
       mon.setHours(0, 0, 0, 0);
@@ -737,13 +1024,12 @@
       const d = new Date(mon);
       d.setDate(mon.getDate() + dayIndex);
       const offset = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - offset * 60000);
-      return local.toISOString().split('T')[0];
+      return new Date(d.getTime() - offset * 60000).toISOString().split('T')[0];
     }
 
     function getTodayMinutes() {
       const today = getTodayISO();
-      return state.studyLogs
+      return (state.studyLogs || [])
         .filter(l => l.dateISO === today)
         .reduce((acc, l) => acc + (Number(l.minutes) || 0), 0);
     }
@@ -752,7 +1038,7 @@
       const hours = [0, 0, 0, 0, 0, 0, 0];
       for (let i = 0; i < 7; i++) {
         const iso = getDateISOForWeekDay(i);
-        const mins = state.studyLogs
+        const mins = (state.studyLogs || [])
           .filter(l => l.dateISO === iso)
           .reduce((acc, l) => acc + (Number(l.minutes) || 0), 0);
         hours[i] = Number((mins / 60).toFixed(2));
@@ -761,13 +1047,10 @@
     }
 
     function getStudyStreak() {
-      const datesWithLogs = new Set(state.studyLogs.filter(l => l.minutes > 0).map(l => l.dateISO));
+      const datesWithLogs = new Set((state.studyLogs || []).filter(l => l.minutes > 0).map(l => l.dateISO));
       let streak = 0;
       let checkOffset = 0;
-      // If today has no log yet, check from yesterday so active streak doesn't prematurely show 0
-      if (!datesWithLogs.has(getPastDateISO(0)) && datesWithLogs.has(getPastDateISO(1))) {
-        checkOffset = 1;
-      }
+      if (!datesWithLogs.has(getPastDateISO(0)) && datesWithLogs.has(getPastDateISO(1))) checkOffset = 1;
       while (datesWithLogs.has(getPastDateISO(checkOffset))) {
         streak++;
         checkOffset++;
@@ -776,16 +1059,16 @@
     }
 
     /*************************************************************************
-     * 6. PAGE 1: ANA SAYFA (DASHBOARD)
+     * 8. PAGE 1: ANA SAYFA (DASHBOARD)
      *************************************************************************/
     function getLatestExamStats(category) {
-      const list = state.exams
+      const list = (state.exams || [])
         .filter(e => e.category === category)
         .sort((a, b) => new Date(a.date) - new Date(b.date));
-      if (list.length === 0) return { latest: 0, delta: 0, hasData: false };
+      if (list.length === 0) return { latest: 0, delta: 0 };
       const latest = list[list.length - 1].totalNet;
       const prev = list.length > 1 ? list[list.length - 2].totalNet : latest;
-      return { latest, delta: latest - prev, hasData: true };
+      return { latest, delta: latest - prev };
     }
 
     function getCountdownParts() {
@@ -803,7 +1086,7 @@
       const cd = getCountdownParts();
 
       const todayIdx = getTodayDayIndex();
-      const todayTasks = state.tasks.filter(t => t.dayIndex === todayIdx);
+      const todayTasks = (state.tasks || []).filter(t => t.dayIndex === todayIdx);
       const todayPlannedMin = todayTasks.reduce((a, t) => a + (t.totalMinutes || 0), 0);
       const todayCompletedCount = todayTasks.filter(t => t.progress === 100).length;
 
@@ -820,17 +1103,20 @@
 
       const quickItems = [
         { title: 'Deneme Analizi', icon: 'bar-chart-3', bg: 'bg-emerald-50 text-emerald-600', action: "navigate('exams')" },
-        { title: 'Yanlış Defteri', icon: 'book-x', bg: 'bg-rose-50 text-rose-600', action: "navigate('mistakes')" },
-        { title: 'Çalışma Kaynaklarım', icon: 'library', bg: 'bg-blue-50 text-blue-600', action: "navigate('resources')" },
+        { title: 'Programlarım', icon: 'calendar-days', bg: 'bg-purple-50 text-purple-600', action: "navigate('planner')" },
         { title: 'Çalışma Sayacı', icon: 'timer', bg: 'bg-amber-50 text-amber-600', action: "navigate('timer')" },
-        { title: 'Haftalık Programım', icon: 'calendar-days', bg: 'bg-purple-50 text-purple-600', action: "navigate('planner')" },
-        { title: 'Yedekle / Ayarlar', icon: 'shield-check', bg: 'bg-slate-100 text-slate-700', action: "openProfileModal()" },
+        { title: 'Konu & Kaynak Takibi', icon: 'library', bg: 'bg-blue-50 text-blue-600', action: "navigate('resources')" },
+        { title: 'Yanlış Defteri', icon: 'book-x', bg: 'bg-rose-50 text-rose-600', action: "navigate('mistakes')" },
       ];
 
       document.getElementById('appContent').innerHTML = `
-        <!-- Top Welcome & Stats Row -->
+        <div class="mb-5">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Merhaba, ${escapeHtml(state.profile.name.split(' ')[0])} 👋</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Bugünkü çalışma özetin ve YKS hedefine giden ilerlemen burada.</p>
+        </div>
+
+        <!-- Top 3 Summary Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <!-- TYT NET Card -->
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card hover:border-emerald-200 transition">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400">TYT NET</span>
@@ -840,24 +1126,22 @@
             <div class="mt-2">${deltaBadge(tyt.delta)}</div>
           </div>
 
-          <!-- AYT NET Card -->
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card hover:border-purple-200 transition">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400">AYT NET</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700">Sayısal</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700">Son Deneme</span>
             </div>
-            <div class="text-4xl font-extrabold text-[#7C3AED] mt-2 tracking-tight">${formatNet(ayt.latest)}</div>
+            <div class="text-4xl font-extrabold text-[#7c3aed] mt-2 tracking-tight">${formatNet(ayt.latest)}</div>
             <div class="mt-2">${deltaBadge(ayt.delta)}</div>
           </div>
 
-          <!-- YKS 2027 Countdown Card -->
-          <div class="bg-gradient-to-br from-[#0A0D0C] to-slate-900 rounded-2xl border border-slate-800 p-5 shadow-card text-white relative overflow-hidden">
+          <div class="bg-gradient-to-br from-[#0b0d0e] to-slate-900 rounded-2xl border border-slate-800 p-5 shadow-card text-white relative overflow-hidden">
             <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emerald-500/15 blur-xl"></div>
             <div class="flex items-center justify-between relative z-10">
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">YKS 2027 Geri Sayım</span>
               <span class="text-[11px] text-slate-400 font-medium">19 Haziran 2027</span>
             </div>
-            <div class="grid grid-cols-3 gap-2 mt-3 relative z-10" id="countdownGrid">
+            <div class="grid grid-cols-3 gap-2 mt-3 relative z-10">
               <div class="bg-white/5 border border-white/10 rounded-xl p-2 text-center">
                 <div id="cdDays" class="text-2xl font-extrabold text-white">${cd.days}</div>
                 <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Gün</div>
@@ -874,16 +1158,16 @@
           </div>
         </div>
 
-        <!-- Full-width Dashed Add Exam Button -->
-        <button onclick="openAddExamModal()" class="w-full py-3.5 px-4 mb-6 rounded-2xl border-2 border-dashed border-slate-300 bg-white/70 hover:bg-emerald-50/60 hover:border-emerald-400 text-slate-600 hover:text-emerald-700 font-semibold text-sm flex items-center justify-center gap-2 transition">
+        <!-- Full-width Add Exam CTA -->
+        <button onclick="openAddExamModal()" class="w-full py-3.5 px-4 mb-6 rounded-2xl border-2 border-dashed border-slate-300 bg-white/80 hover:bg-emerald-50/70 hover:border-emerald-400 text-slate-600 hover:text-emerald-700 font-semibold text-sm flex items-center justify-center gap-2 transition">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>Yeni Deneme Sonucu Ekle</span>
         </button>
 
-        <!-- Hızlı Erişim (3x2 Grid) -->
+        <!-- Hızlı Erişim -->
         <div class="mb-6">
           <h2 class="text-base font-bold text-slate-900 mb-3">Hızlı Erişim</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             ${quickItems.map(item => `
               <button onclick="${item.action}" class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-card hover:shadow-soft hover:border-emerald-300/70 transition text-left flex flex-col gap-3 group">
                 <div class="w-10 h-10 rounded-xl ${item.bg} flex items-center justify-center group-hover:scale-105 transition">
@@ -897,7 +1181,6 @@
 
         <!-- Bottom Grid: Bugünün Programı + Bu Hafta Chart -->
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <!-- Bugünün Programı -->
           <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card flex flex-col">
             <div class="flex items-center justify-between mb-3.5">
               <div>
@@ -937,7 +1220,6 @@
             `}
           </div>
 
-          <!-- Bu Hafta Bar Chart -->
           <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 shadow-card flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
@@ -956,7 +1238,6 @@
         </div>
       `;
 
-      // Render Weekly Hours Chart
       const ctx = document.getElementById('dashboardWeekChart');
       if (ctx) {
         activeCharts.dashboardWeek = new Chart(ctx, {
@@ -966,7 +1247,7 @@
             datasets: [{
               label: 'Çalışma (saat)',
               data: weeklyHours,
-              backgroundColor: weeklyHours.map((_, i) => i === todayIdx ? '#10B981' : '#D1FAE5'),
+              backgroundColor: weeklyHours.map((_, i) => i === todayIdx ? '#10b981' : '#d1fae5'),
               hoverBackgroundColor: '#059669',
               borderRadius: 10,
               borderSkipped: false,
@@ -978,26 +1259,11 @@
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: {
-                backgroundColor: '#0F172A',
-                padding: 10,
-                cornerRadius: 10,
-                callbacks: {
-                  label: (c) => ` ${c.parsed.y} saat`
-                }
-              }
+              tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 10, callbacks: { label: (c) => ` ${c.parsed.y} saat` } }
             },
             scales: {
-              y: {
-                beginAtZero: true,
-                suggestedMax: Math.max(state.goals.dailyHours, ...weeklyHours, 4),
-                grid: { color: '#F1F5F9' },
-                ticks: { color: '#64748B', font: { size: 11 } }
-              },
-              x: {
-                grid: { display: false },
-                ticks: { color: '#475569', font: { size: 12, weight: '600' } }
-              }
+              y: { beginAtZero: true, suggestedMax: Math.max(state.goals.dailyHours, ...weeklyHours, 4), grid: { color: '#f1f5f9' }, ticks: { color: '#64748b', font: { size: 11 } } },
+              x: { grid: { display: false }, ticks: { color: '#475569', font: { size: 12, weight: '600' } } }
             }
           }
         });
@@ -1008,14 +1274,12 @@
       const t = state.tasks.find(x => x.id === taskId);
       if (!t) return;
       t.progress = t.progress === 100 ? 0 : 100;
-      saveState();
-      renderDashboard();
-      lucide.createIcons();
+      saveCloudState();
+      renderCurrentPageOnly();
     }
 
-    // Live countdown updater every 30s
     setInterval(() => {
-      if (currentPage === 'dashboard' && document.getElementById('cdDays')) {
+      if (state && currentPage === 'dashboard' && document.getElementById('cdDays')) {
         const cd = getCountdownParts();
         document.getElementById('cdDays').textContent = cd.days;
         document.getElementById('cdHours').textContent = cd.hours;
@@ -1024,18 +1288,17 @@
     }, 30000);
 
     /*************************************************************************
-     * 7. PAGE 2: PROGRAMLARIM (WEEKLY STUDY PLANNER - KOPILOT STYLE)
+     * 9. PAGE 2: PROGRAMLARIM (WEEKLY STUDY PLANNER)
      *************************************************************************/
     function renderPlanner() {
       const todayIdx = getTodayDayIndex();
-      const totalWeekMin = state.tasks.reduce((acc, t) => acc + (Number(t.totalMinutes) || 0), 0);
+      const totalWeekMin = (state.tasks || []).reduce((acc, t) => acc + (Number(t.totalMinutes) || 0), 0);
 
       document.getElementById('appContent').innerHTML = `
-        <!-- Header Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Haftalık Programım</h1>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Haftalık toplam planlanan süre: <strong class="text-emerald-600">${formatMinutes(totalWeekMin)}</strong> • Tamamlama yüzdesine tıklayarak ilerlemeni güncelle</p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Haftalık toplam planlanan süre: <strong class="text-emerald-600">${formatMinutes(totalWeekMin)}</strong> • Yüzde rozetine tıklayarak ilerlemeni güncelle</p>
           </div>
           <div class="flex items-center gap-2.5">
             ${state.tasks.length > 0 ? `
@@ -1050,7 +1313,6 @@
           </div>
         </div>
 
-        <!-- 7-Column Weekly Grid -->
         <div class="overflow-x-auto pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
           <div class="grid grid-cols-7 gap-3 min-w-[1160px]">
             ${DAYS.map((dayName, dayIdx) => {
@@ -1060,7 +1322,6 @@
 
               return `
                 <div class="flex flex-col">
-                  <!-- Day Header -->
                   <div class="text-center mb-3 px-2 py-2 rounded-xl ${isToday ? 'bg-emerald-50/90 border border-emerald-200/80' : ''}">
                     <div class="text-sm font-bold ${isToday ? 'text-emerald-700' : 'text-slate-800'} flex items-center justify-center gap-1.5">
                       <span>${dayName}</span>
@@ -1069,34 +1330,24 @@
                     <div class="text-xs font-medium text-slate-500 mt-0.5">${formatMinutes(dayTotalMin)}</div>
                   </div>
 
-                  <!-- Tasks Stack -->
                   <div class="space-y-2.5 flex-1">
                     ${dayTasks.map(t => {
-                      const barColor = t.progress === 100
-                        ? 'bg-emerald-500'
-                        : t.progress > 0
-                        ? 'bg-sky-500'
-                        : 'bg-orange-500';
-
+                      const barColor = t.progress === 100 ? 'bg-emerald-500' : t.progress > 0 ? 'bg-sky-500' : 'bg-orange-500';
                       const pctStyle = t.progress === 100
                         ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
                         : t.progress > 0
                         ? 'bg-sky-100 text-sky-700 hover:bg-sky-200'
                         : 'bg-orange-100 text-orange-700 hover:bg-orange-200';
-
                       const typeStyle = TASK_TYPE_STYLES[t.type] || TASK_TYPE_STYLES['Soru'];
                       const subjShort = SUBJECTS[t.subjectKey]?.short || t.subjectKey;
 
                       return `
                         <div class="relative bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-soft transition overflow-hidden flex group">
-                          <!-- Left 4px vertical status bar -->
                           <div class="w-1.5 shrink-0 ${barColor}"></div>
-
                           <div class="p-3 flex-1 min-w-0">
-                            <!-- Title + Actions -->
                             <div class="flex items-start justify-between gap-1.5">
                               <h3 class="text-[13px] font-bold text-slate-800 leading-snug line-clamp-2">${escapeHtml(t.topic)}</h3>
-                              <div class="flex items-center gap-0.5 shrink-0 opacity-75 group-hover:opacity-100">
+                              <div class="flex items-center gap-0.5 shrink-0 opacity-80 group-hover:opacity-100">
                                 <button onclick="openTaskModal('${t.id}')" title="Düzenle" class="p-1 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition">
                                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                                 </button>
@@ -1105,22 +1356,16 @@
                                 </button>
                               </div>
                             </div>
-
-                            <!-- Linked Resource -->
                             <div class="text-[11px] font-medium text-slate-500 mt-1 truncate" title="${escapeHtml(t.resourceName)}">
                               ${escapeHtml(t.resourceName)}
                             </div>
-
-                            <!-- Metadata Row -->
                             <div class="flex items-center justify-between text-[11px] text-slate-400 font-semibold mt-2">
                               <span>${subjShort}</span>
                               <span class="text-slate-600">${t.quantity} ${t.unit}</span>
                             </div>
-
-                            <!-- Bottom Badges -->
                             <div class="flex items-center justify-between gap-1 mt-2.5 pt-2 border-t border-slate-100">
                               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${typeStyle.bg} ${typeStyle.text} ${typeStyle.border}">${t.type}</span>
-                              <button onclick="cycleTaskProgress('${t.id}')" title="İlerlemeyi değiştir (0% → 50% → 100%)" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer ${pctStyle}">
+                              <button onclick="cycleTaskProgress('${t.id}')" title="İlerlemeyi değiştir (%0 → %50 → %100)" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer ${pctStyle}">
                                 %${t.progress}
                               </button>
                             </div>
@@ -1129,7 +1374,6 @@
                       `;
                     }).join('')}
 
-                    <!-- Bottom Add Button for Day -->
                     <button onclick="openTaskModal(null, ${dayIdx})" class="w-full py-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-400 text-slate-400 hover:text-emerald-600 flex items-center justify-center transition" title="${dayName} gününe görev ekle">
                       <i data-lucide="plus" class="w-4 h-4"></i>
                     </button>
@@ -1145,31 +1389,26 @@
     function cycleTaskProgress(taskId) {
       const t = state.tasks.find(x => x.id === taskId);
       if (!t) return;
-      if (t.progress === 0) t.progress = 50;
-      else if (t.progress < 100) t.progress = 100;
-      else t.progress = 0;
-      saveState();
-      renderPlanner();
-      lucide.createIcons();
+      t.progress = t.progress === 0 ? 50 : t.progress < 100 ? 100 : 0;
+      saveCloudState();
+      renderCurrentPageOnly();
     }
 
     function deleteTask(taskId) {
       state.tasks = state.tasks.filter(x => x.id !== taskId);
-      saveState();
-      renderPlanner();
-      lucide.createIcons();
+      saveCloudState();
+      renderCurrentPageOnly();
       showToast('Görev silindi.', 'info');
     }
 
     function confirmClearTasks() {
       openConfirmModal(
         'Haftalık Programı Temizle',
-        'Tüm haftalık program görevlerin silinecek. Kendi sıfır programını oluşturmak istediğine emin misin?',
+        'Tüm haftalık program görevlerin silinecek. Emin misin?',
         () => {
           state.tasks = [];
-          saveState();
-          renderPlanner();
-          lucide.createIcons();
+          saveCloudState();
+          renderCurrentPageOnly();
           showToast('Haftalık program temizlendi.', 'info');
         },
         'Tümünü Sil',
@@ -1178,30 +1417,30 @@
     }
 
     function buildResourceOptionsHtml(subjectKey, selectedResourceName = '') {
-      const subjResources = state.resources.filter(r => r.subjectKey === subjectKey);
-      const otherResources = state.resources.filter(r => r.subjectKey !== subjectKey);
+      const subjResources = (state.resources || []).filter(r => r.subjectKey === subjectKey);
+      const otherResources = (state.resources || []).filter(r => r.subjectKey !== subjectKey);
+      const allKnown = [...subjResources.map(r => r.name), ...otherResources.map(r => r.name), ...BUILTIN_RESOURCES];
+      const isCustom = selectedResourceName && !allKnown.includes(selectedResourceName);
 
       let html = '';
       if (subjResources.length > 0) {
         html += `<optgroup label="Bu Dersin Kaynakları (${SUBJECTS[subjectKey]?.short || ''})">`;
         subjResources.forEach(r => {
-          const sel = r.name === selectedResourceName ? 'selected' : '';
-          html += `<option value="${escapeHtml(r.name)}" ${sel}>${escapeHtml(r.name)} (${r.type})</option>`;
+          html += `<option value="${escapeHtml(r.name)}" ${r.name === selectedResourceName ? 'selected' : ''}>${escapeHtml(r.name)} (${r.type})</option>`;
         });
         html += `</optgroup>`;
       }
       html += `<optgroup label="Genel / Video Seçenekleri">`;
       BUILTIN_RESOURCES.forEach(name => {
-        const sel = name === selectedResourceName ? 'selected' : '';
-        html += `<option value="${escapeHtml(name)}" ${sel}>${escapeHtml(name)}</option>`;
+        html += `<option value="${escapeHtml(name)}" ${name === selectedResourceName ? 'selected' : ''}>${escapeHtml(name)}</option>`;
       });
+      html += `<option value="__CUSTOM__" ${isCustom ? 'selected' : ''}>✎ Serbest Giriş / Özel Video...</option>`;
       html += `</optgroup>`;
 
       if (otherResources.length > 0) {
         html += `<optgroup label="Diğer Ders Kaynakların">`;
         otherResources.forEach(r => {
-          const sel = r.name === selectedResourceName ? 'selected' : '';
-          html += `<option value="${escapeHtml(r.name)}" ${sel}>${escapeHtml(r.name)} — ${SUBJECTS[r.subjectKey]?.short || ''}</option>`;
+          html += `<option value="${escapeHtml(r.name)}" ${r.name === selectedResourceName ? 'selected' : ''}>${escapeHtml(r.name)} — ${SUBJECTS[r.subjectKey]?.short || ''}</option>`;
         });
         html += `</optgroup>`;
       }
@@ -1221,17 +1460,19 @@
       const unit = editing ? editing.unit : 'test';
       const avgMin = editing ? editing.avgMinutesPerUnit : UNIT_DEFAULT_MIN[unit];
 
+      const allKnown = [...(state.resources || []).map(r => r.name), ...BUILTIN_RESOURCES];
+      const isCustomSelected = editing && !allKnown.includes(editing.resourceName);
+
       openModal(`
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h3 class="text-lg font-bold text-slate-900">${editing ? 'Görevi Düzenle' : 'Yeni Görev Ekle'}</h3>
-            <p class="text-xs text-slate-500">Kaynakların "Konu & Kaynak Takibi" bölümünden otomatik gelir.</p>
+            <p class="text-xs text-slate-500">Kaynakların "Konu & Kaynak Takibi" sekmesinden otomatik gelir.</p>
           </div>
           <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <form id="taskForm" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-          <!-- Multi-Day Checkboxes -->
+        <form id="taskForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-2">${editing ? 'Gün Seçimi' : 'Günleri Seç (Birden fazla seçebilirsin)'}</label>
             <div class="grid grid-cols-7 gap-1.5">
@@ -1246,7 +1487,6 @@
             </div>
           </div>
 
-          <!-- Subject & Task Type -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Ders</label>
@@ -1262,25 +1502,23 @@
             </div>
           </div>
 
-          <!-- Topic Input with Datalist -->
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Konu Adı</label>
             <input id="taskTopic" list="topicSuggestions" required value="${editing ? escapeHtml(editing.topic) : ''}" placeholder="Örn: Problemler, Türev, Paragraf..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
             <datalist id="topicSuggestions">${buildTopicDatalistHtml(subjKey)}</datalist>
           </div>
 
-          <!-- Linked Resource Dropdown -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="text-xs font-bold text-slate-700">Kaynak Seç</label>
-              <button type="button" onclick="closeModal(); navigate('resources'); setTimeout(() => openAddResourceModal(), 120);" class="text-[11px] font-semibold text-emerald-600 hover:underline">+ Yeni Kaynak Ekle</button>
+              <button type="button" onclick="closeModal(); navigate('resources'); setTimeout(() => openAddResourceModal(), 120);" class="text-[11px] font-semibold text-emerald-600 hover:underline">+ Kaynak Takibine Ekle</button>
             </div>
-            <select id="taskResource" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-emerald-500">
+            <select id="taskResource" onchange="onTaskResourceChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-emerald-500">
               ${buildResourceOptionsHtml(subjKey, editing ? editing.resourceName : '')}
             </select>
+            <input id="taskCustomResource" type="text" value="${isCustomSelected ? escapeHtml(editing.resourceName) : ''}" placeholder="Özel kaynak veya video kanalı adı yaz..." class="${isCustomSelected ? '' : 'hidden'} mt-2 w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 text-sm focus:outline-none focus:border-emerald-500" />
           </div>
 
-          <!-- Quantity, Unit & Average Duration -->
           <div class="grid grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Miktar</label>
@@ -1329,7 +1567,10 @@
         const subjectKey = document.getElementById('taskSubject').value;
         const type = document.getElementById('taskType').value;
         const topic = document.getElementById('taskTopic').value.trim();
-        const resourceName = document.getElementById('taskResource').value;
+        let resourceName = document.getElementById('taskResource').value;
+        if (resourceName === '__CUSTOM__') {
+          resourceName = document.getElementById('taskCustomResource').value.trim() || 'Özel Kaynak';
+        }
         const quantity = Number(document.getElementById('taskQty').value) || 1;
         const unit = document.getElementById('taskUnit').value;
         const avgMinutesPerUnit = Number(document.getElementById('taskAvgMin').value) || 15;
@@ -1366,11 +1607,9 @@
           showToast(`${checkedDays.length} güne görev eklendi!`);
         }
 
-        saveState();
+        saveCloudState();
         closeModal();
-        if (currentPage === 'planner') renderPlanner();
-        else if (currentPage === 'dashboard') renderDashboard();
-        lucide.createIcons();
+        renderCurrentPageOnly();
       };
     }
 
@@ -1378,6 +1617,15 @@
       const subj = document.getElementById('taskSubject').value;
       document.getElementById('taskResource').innerHTML = buildResourceOptionsHtml(subj);
       document.getElementById('topicSuggestions').innerHTML = buildTopicDatalistHtml(subj);
+      onTaskResourceChange();
+    }
+
+    function onTaskResourceChange() {
+      const sel = document.getElementById('taskResource');
+      const customInput = document.getElementById('taskCustomResource');
+      if (sel && customInput) {
+        customInput.classList.toggle('hidden', sel.value !== '__CUSTOM__');
+      }
     }
 
     function onTaskUnitChange() {
@@ -1393,7 +1641,7 @@
     }
 
     /*************************************************************************
-     * 8. PAGE 3: ÇALIŞMA SAYACI (STUDY TIMER & GOALS)
+     * 10. PAGE 3: ÇALIŞMA SAYACI (TIMER & GOALS)
      *************************************************************************/
     function formatHMS(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -1430,43 +1678,48 @@
             <h1 class="text-xl font-extrabold text-slate-900">Bugün</h1>
           </div>
 
-          <!-- Centered Circular Ring Card -->
+          <!-- Circular Ring Card -->
           <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 flex flex-col items-center">
-            <!-- SVG Progress Ring -->
             <div class="relative w-56 h-56 flex items-center justify-center">
               <svg class="w-56 h-56" viewBox="0 0 220 220">
-                <circle cx="110" cy="110" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="14" />
-                <circle cx="110" cy="110" r="${radius}" fill="none" stroke="#10B981" stroke-width="14" stroke-linecap="round"
+                <circle cx="110" cy="110" r="${radius}" fill="none" stroke="#f1f5f9" stroke-width="14" />
+                <circle cx="110" cy="110" r="${radius}" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round"
                   stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" class="progress-ring-circle" />
               </svg>
 
-              <!-- Top + Button on Ring -->
               <button onclick="openManualStudyModal()" title="Manuel Çalışma Ekle" class="absolute -top-1 left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white border-2 border-emerald-500 text-emerald-600 hover:bg-emerald-500 hover:text-white shadow-sm flex items-center justify-center transition">
                 <i data-lucide="plus" class="w-4 h-4"></i>
               </button>
 
-              <!-- Inner Text -->
               <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
                 <div class="text-3xl font-extrabold text-slate-900 tracking-tight">${formatMinutesCompact(todayMin)}</div>
                 <button onclick="openGoalsModal()" class="text-xs font-medium text-slate-400 hover:text-emerald-600 mt-1 transition">
-                  ${Number(state.goals.dailyHours).toFixed(2)} saatlik hedef
+                  ${Number(state.goals.dailyHours).toFixed(2)} saatlik hedef ✎
                 </button>
                 <button onclick="openManualStudyModal()" class="mt-3 px-3.5 py-1.5 rounded-full border border-dashed border-emerald-400 text-emerald-600 hover:bg-emerald-50 text-xs font-bold transition">
-                  Çalışma ekle
+                  Manuel Çalışma Ekle
                 </button>
               </div>
             </div>
 
-            <!-- Live Stopwatch / Pomodoro Panel -->
+            <!-- Live Stopwatch / Pomodoro Controls -->
             <div class="w-full max-w-md mt-6 pt-5 border-t border-slate-100">
-              <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="inline-flex bg-slate-100 p-1 rounded-xl">
                   <button onclick="setTimerMode('stopwatch')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${timerState.mode === 'stopwatch' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}">Kronometre</button>
-                  <button onclick="setTimerMode('pomodoro')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${timerState.mode === 'pomodoro' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}">Pomodoro (25 dk)</button>
+                  <button onclick="setTimerMode('pomodoro')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${timerState.mode === 'pomodoro' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'}">Pomodoro</button>
                 </div>
-                <select onchange="timerState.subjectKey = this.value" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:border-emerald-500">
-                  ${Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${k === timerState.subjectKey ? 'selected' : ''}>${v.short}</option>`).join('')}
-                </select>
+
+                <div class="flex items-center gap-2">
+                  ${timerState.mode === 'pomodoro' ? `
+                    <select onchange="setPomodoroLength(this.value)" class="px-2 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
+                      ${[25, 30, 45, 50, 60].map(m => `<option value="${m}" ${timerState.pomodoroMinutes === m ? 'selected' : ''}>${m} dk</option>`).join('')}
+                    </select>
+                  ` : ''}
+                  <select onchange="setTimerSubject(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700">
+                    ${Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${k === timerState.subjectKey ? 'selected' : ''}>${v.short}</option>`).join('')}
+                  </select>
+                </div>
               </div>
 
               <div class="bg-slate-50 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border border-slate-200/70">
@@ -1476,7 +1729,7 @@
                     <i data-lucide="${timerState.running ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i>
                     <span>${timerState.running ? 'Duraklat' : 'Başlat'}</span>
                   </button>
-                  <button onclick="saveLiveTimer()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">Kaydet</button>
+                  <button onclick="saveLiveTimer()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">Bitir ve Kaydet</button>
                   <button onclick="resetLiveTimer()" title="Sıfırla" class="p-2 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-rose-600 transition">
                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                   </button>
@@ -1491,7 +1744,7 @@
               <h2 class="text-base font-bold text-slate-900">Bu Hafta</h2>
               <button onclick="openStudyHistoryModal()" class="px-4 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                 <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                <span>Geçmiş</span>
+                <span>Geçmiş (${state.studyLogs.length})</span>
               </button>
             </div>
 
@@ -1502,9 +1755,9 @@
                 <div class="text-[11px] text-slate-400 font-medium">Tamamlanan</div>
               </div>
               <div onclick="openGoalsModal()" class="bg-slate-50 hover:bg-emerald-50/50 cursor-pointer rounded-2xl p-3.5 text-center border border-slate-100 transition">
-                <div class="text-[11px] font-semibold text-slate-500">Pzt - ${DAYS_SHORT[todayIdx]} Hedef</div>
+                <div class="text-[11px] font-semibold text-slate-500">Bugüne Kadar</div>
                 <div class="text-xl font-extrabold text-slate-900 mt-1">${targetSoFarHours.toFixed(0)} sa</div>
-                <div class="text-[11px] text-slate-400 font-medium">Bugüne Kadar</div>
+                <div class="text-[11px] text-slate-400 font-medium">Hedef</div>
               </div>
               <div onclick="openGoalsModal()" class="bg-slate-50 hover:bg-emerald-50/50 cursor-pointer rounded-2xl p-3.5 text-center border border-slate-100 transition">
                 <div class="text-[11px] font-semibold text-slate-500">Haftalık Hedef</div>
@@ -1513,7 +1766,6 @@
               </div>
             </div>
 
-            <!-- Horizontal Progress Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold text-slate-700">Bugüne kadar ilerleme</span>
               <span class="px-3 py-1 rounded-full text-xs font-bold border ${remainingToTarget > 0 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">
@@ -1536,8 +1788,18 @@
       if (timerState.running) toggleLiveTimer();
       timerState.mode = mode;
       timerState.elapsedSeconds = 0;
-      renderTimer();
-      lucide.createIcons();
+      renderCurrentPageOnly();
+    }
+
+    function setPomodoroLength(mins) {
+      if (timerState.running) toggleLiveTimer();
+      timerState.pomodoroMinutes = Number(mins) || 25;
+      timerState.elapsedSeconds = 0;
+      renderCurrentPageOnly();
+    }
+
+    function setTimerSubject(val) {
+      timerState.subjectKey = val;
     }
 
     function toggleLiveTimer() {
@@ -1551,7 +1813,7 @@
           if (timerState.mode === 'pomodoro' && timerState.elapsedSeconds >= timerState.pomodoroMinutes * 60) {
             clearInterval(timerState.intervalId);
             timerState.running = false;
-            showToast('Pomodoro tamamlandı! Kaydet butonuna basarak ekleyebilirsin 🎉');
+            showToast('Pomodoro tamamlandı! "Bitir ve Kaydet" butonuna basabilirsin 🎉');
           }
           const el = document.getElementById('liveTimerDisplay');
           if (el) {
@@ -1562,17 +1824,13 @@
           }
         }, 1000);
       }
-      if (currentPage === 'timer') {
-        renderTimer();
-        lucide.createIcons();
-      }
+      if (currentPage === 'timer') renderCurrentPageOnly();
     }
 
     function resetLiveTimer() {
       if (timerState.running) toggleLiveTimer();
       timerState.elapsedSeconds = 0;
-      renderTimer();
-      lucide.createIcons();
+      renderCurrentPageOnly();
     }
 
     function saveLiveTimer() {
@@ -1587,20 +1845,19 @@
         dateISO: getTodayISO(),
         minutes: mins,
         subjectKey: timerState.subjectKey,
-        note: timerState.mode === 'pomodoro' ? 'Pomodoro oturumu' : 'Kronometre oturumu',
+        note: timerState.mode === 'pomodoro' ? `Pomodoro (${timerState.pomodoroMinutes} dk)` : 'Kronometre oturumu',
         timestamp: Date.now()
       });
       timerState.elapsedSeconds = 0;
-      saveState();
-      renderTimer();
-      lucide.createIcons();
-      showToast(`${mins} dakika bugünkü çalışmana eklendi!`);
+      saveCloudState();
+      renderCurrentPageOnly();
+      showToast(`${mins} dakika bugünkü çalışmana kaydedildi!`);
     }
 
     function openManualStudyModal() {
       openModal(`
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="text-lg font-bold text-slate-900">Çalışma Süresi Ekle</h3>
+          <h3 class="text-lg font-bold text-slate-900">Manuel Çalışma Ekle</h3>
           <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <form id="manualStudyForm" class="p-6 space-y-4">
@@ -1639,13 +1896,8 @@
 
       document.getElementById('manualStudyForm').onsubmit = (e) => {
         e.preventDefault();
-        const h = Number(document.getElementById('msHours').value) || 0;
-        const m = Number(document.getElementById('msMins').value) || 0;
-        const total = h * 60 + m;
-        if (total <= 0) {
-          showToast('Lütfen geçerli bir süre gir!', 'error');
-          return;
-        }
+        const total = (Number(document.getElementById('msHours').value) || 0) * 60 + (Number(document.getElementById('msMins').value) || 0);
+        if (total <= 0) return showToast('Lütfen geçerli bir süre gir!', 'error');
         state.studyLogs.push({
           id: uid(),
           dateISO: document.getElementById('msDate').value || getTodayISO(),
@@ -1654,10 +1906,9 @@
           note: document.getElementById('msNote').value.trim() || 'Manuel çalışma',
           timestamp: Date.now()
         });
-        saveState();
+        saveCloudState();
         closeModal();
-        renderTimer();
-        lucide.createIcons();
+        renderCurrentPageOnly();
         showToast(`${formatMinutes(total)} çalışma kaydedildi!`);
       };
     }
@@ -1688,16 +1939,15 @@
         e.preventDefault();
         state.goals.dailyHours = Number(document.getElementById('goalDaily').value) || 5;
         state.goals.weeklyHours = Number(document.getElementById('goalWeekly').value) || 35;
-        saveState();
+        saveCloudState();
         closeModal();
-        renderTimer();
-        lucide.createIcons();
-        showToast('Hedeflerin güncellendi!');
+        renderCurrentPageOnly();
+        showToast('Hedeflerin buluta kaydedildi!');
       };
     }
 
     function openStudyHistoryModal() {
-      const sorted = [...state.studyLogs].sort((a, b) => b.timestamp - a.timestamp);
+      const sorted = [...(state.studyLogs || [])].sort((a, b) => b.timestamp - a.timestamp);
       openModal(`
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <h3 class="text-lg font-bold text-slate-900">Çalışma Geçmişi</h3>
@@ -1721,24 +1971,20 @@
 
     function deleteStudyLog(id) {
       state.studyLogs = state.studyLogs.filter(l => l.id !== id);
-      saveState();
+      saveCloudState();
       openStudyHistoryModal();
-      if (currentPage === 'timer') renderTimer();
-      lucide.createIcons();
+      if (currentPage === 'timer') renderCurrentPageOnly();
     }
 
     /*************************************************************************
-     * 9. PAGE 4: KONU & KAYNAK TAKİBİ (MATRIX - LINKED TO PLANNER)
+     * 11. PAGE 4: KONU & KAYNAK TAKİBİ (MATRIX)
      *************************************************************************/
     function renderResources() {
       const subj = SUBJECTS[selectedResourceSubject];
       const topics = state.customTopics[selectedResourceSubject] || subj.topics;
-      const subjResources = state.resources.filter(r => r.subjectKey === selectedResourceSubject);
-      const visibleResources = resourceFilterId === 'all'
-        ? subjResources
-        : subjResources.filter(r => r.id === resourceFilterId);
+      const subjResources = (state.resources || []).filter(r => r.subjectKey === selectedResourceSubject);
+      const visibleResources = resourceFilterId === 'all' ? subjResources : subjResources.filter(r => r.id === resourceFilterId);
 
-      // Compute stats per topic
       const topicRows = topics.map(topicName => {
         const totalRes = subjResources.length;
         const doneCount = subjResources.filter(r => !!state.topicProgress[`${selectedResourceSubject}__${topicName}__${r.id}`]).length;
@@ -1748,11 +1994,8 @@
       });
 
       const completedTopicsCount = topicRows.filter(r => r.isComplete).length;
-      const avgPct = topicRows.length > 0
-        ? Math.round(topicRows.reduce((a, r) => a + r.pct, 0) / topicRows.length)
-        : 0;
+      const avgPct = topicRows.length > 0 ? Math.round(topicRows.reduce((a, r) => a + r.pct, 0) / topicRows.length) : 0;
 
-      // Apply search & status filter
       const filteredRows = topicRows.filter(row => {
         if (resourceSearch && !row.topicName.toLowerCase().includes(resourceSearch.toLowerCase())) return false;
         if (resourceStatusFilter === 'done' && !row.isComplete) return false;
@@ -1761,10 +2004,9 @@
       });
 
       document.getElementById('appContent').innerHTML = `
-        <!-- Header -->
         <div class="mb-5">
           <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Konulara Göre Kaynak Takibi</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Hangi konuları hangi kaynaklardan bitirdiğini işaretle. Eklediğin her kaynak <strong>Programlarım</strong> ve <strong>Yanlış Defteri</strong> menülerinde otomatik görünür.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Eklediğin her kaynak burada yeni sütun olur ve <strong>Programlarım</strong> ekranındaki Kaynak Seç listesine anında eklenir.</p>
         </div>
 
         <!-- 3 Summary Pills -->
@@ -1785,18 +2027,18 @@
 
         <!-- Filter & Action Bar -->
         <div class="flex flex-wrap items-center gap-2.5 mb-5">
-          <select onchange="selectedResourceSubject = this.value; resourceFilterId = 'all'; renderResources(); lucide.createIcons();" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
+          <select onchange="changeResourceSubject(this.value)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:border-emerald-500">
             ${Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${k === selectedResourceSubject ? 'selected' : ''}>${v.label}</option>`).join('')}
           </select>
 
-          <select onchange="resourceFilterId = this.value; renderResources(); lucide.createIcons();" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-emerald-500">
+          <select onchange="changeResourceFilter(this.value)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:border-emerald-500">
             <option value="all" ${resourceFilterId === 'all' ? 'selected' : ''}>Tüm Kaynaklar (${subjResources.length})</option>
             ${subjResources.map(r => `<option value="${r.id}" ${resourceFilterId === r.id ? 'selected' : ''}>${escapeHtml(r.name)}</option>`).join('')}
           </select>
 
           <div class="relative flex-1 min-w-[180px]">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input type="text" value="${escapeHtml(resourceSearch)}" oninput="resourceSearch = this.value; renderResources(); lucide.createIcons();" placeholder="Konu ara..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            <input type="text" value="${escapeHtml(resourceSearch)}" oninput="onResourceSearchInput(this.value)" placeholder="Konu ara..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
           </div>
 
           <div class="flex items-center gap-1.5">
@@ -1805,7 +2047,7 @@
               { id: 'done', label: 'Tamamlanan' },
               { id: 'undone', label: 'Tamamlanmayan' }
             ].map(f => `
-              <button onclick="resourceStatusFilter='${f.id}'; renderResources(); lucide.createIcons();" class="px-3.5 py-2 rounded-full text-xs font-bold transition ${resourceStatusFilter === f.id ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
+              <button onclick="setResourceStatusFilter('${f.id}')" class="px-3.5 py-2 rounded-full text-xs font-bold transition ${resourceStatusFilter === f.id ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}">
                 ${f.label}
               </button>
             `).join('')}
@@ -1829,8 +2071,8 @@
                   ${visibleResources.length === 0 ? `
                     <th class="py-4 px-4 text-center text-xs font-semibold text-slate-400">Bu derse henüz kaynak eklenmedi</th>
                   ` : visibleResources.map(r => `
-                    <th class="py-3.5 px-3 text-center align-top min-w-[135px] max-w-[160px]">
-                      <div class="flex items-center justify-center gap-1 mb-1">
+                    <th class="py-3.5 px-3 text-center align-top min-w-[135px] max-w-[165px]">
+                      <div class="flex items-center justify-center gap-1.5 mb-1">
                         <button onclick="toggleResourceStar('${r.id}')" title="Öncelikli Kaynak" class="text-slate-300 hover:text-amber-400 transition">
                           <i data-lucide="star" class="w-3.5 h-3.5 ${r.starred ? 'fill-amber-400 text-amber-400' : ''}"></i>
                         </button>
@@ -1885,37 +2127,35 @@
       `;
     }
 
+    function changeResourceSubject(val) { selectedResourceSubject = val; resourceFilterId = 'all'; renderCurrentPageOnly(); }
+    function changeResourceFilter(val) { resourceFilterId = val; renderCurrentPageOnly(); }
+    function onResourceSearchInput(val) { resourceSearch = val; renderCurrentPageOnly(); }
+    function setResourceStatusFilter(val) { resourceStatusFilter = val; renderCurrentPageOnly(); }
+
     function toggleTopicMatrix(key) {
       state.topicProgress[key] = !state.topicProgress[key];
-      saveState();
-      renderResources();
-      lucide.createIcons();
+      saveCloudState();
+      renderCurrentPageOnly();
     }
 
     function toggleResourceStar(id) {
       const r = state.resources.find(x => x.id === id);
       if (!r) return;
       r.starred = !r.starred;
-      saveState();
-      renderResources();
-      lucide.createIcons();
+      saveCloudState();
+      renderCurrentPageOnly();
     }
 
     function confirmDeleteResource(id) {
       const r = state.resources.find(x => x.id === id);
       if (!r) return;
-      openConfirmModal(
-        'Kaynağı Sil',
-        `"${r.name}" kaynağını takip tablosundan kaldırmak istediğine emin misin?`,
-        () => {
-          state.resources = state.resources.filter(x => x.id !== id);
-          if (resourceFilterId === id) resourceFilterId = 'all';
-          saveState();
-          renderResources();
-          lucide.createIcons();
-          showToast('Kaynak silindi.', 'info');
-        }
-      );
+      openConfirmModal('Kaynağı Sil', `"${r.name}" kaynağını takip tablosundan kaldırmak istediğine emin misin?`, () => {
+        state.resources = state.resources.filter(x => x.id !== id);
+        if (resourceFilterId === id) resourceFilterId = 'all';
+        saveCloudState();
+        renderCurrentPageOnly();
+        showToast('Kaynak silindi.', 'info');
+      });
     }
 
     function openAddResourceModal() {
@@ -1962,11 +2202,10 @@
 
         state.resources.push({ id: uid(), name, subjectKey, type, starred: false });
         selectedResourceSubject = subjectKey;
-        saveState();
+        saveCloudState();
         closeModal();
-        renderResources();
-        lucide.createIcons();
-        showToast(`"${name}" eklendi! Artık Programlarım'da seçebilirsin.`);
+        renderCurrentPageOnly();
+        showToast(`"${name}" eklendi! Programlarım'da seçilebilir.`);
       };
     }
 
@@ -1994,33 +2233,31 @@
         if (!val) return;
         if (!state.customTopics[selectedResourceSubject]) state.customTopics[selectedResourceSubject] = [...SUBJECTS[selectedResourceSubject].topics];
         state.customTopics[selectedResourceSubject].push(val);
-        saveState();
+        saveCloudState();
         closeModal();
-        renderResources();
-        lucide.createIcons();
+        renderCurrentPageOnly();
         showToast('Yeni konu eklendi!');
       };
     }
 
     /*************************************************************************
-     * 10. PAGE 5: YANLIŞ DEFTERİ (MISTAKE NOTEBOOK)
+     * 12. PAGE 5: YANLIŞ DEFTERİ (MISTAKE NOTEBOOK - SUBCOLLECTION)
      *************************************************************************/
     let pendingMistakeImage = '';
 
     function renderMistakes() {
-      const pendingCount = state.mistakes.filter(m => m.status === 'pending').length;
-      const learnedCount = state.mistakes.filter(m => m.status === 'learned').length;
+      const pendingCount = mistakesList.filter(m => m.status === 'pending').length;
+      const learnedCount = mistakesList.filter(m => m.status === 'learned').length;
 
-      const filtered = state.mistakes
+      const filtered = mistakesList
         .filter(m => m.status === mistakeTab)
         .filter(m => mistakeExamFilter === 'all' || m.examType === mistakeExamFilter)
         .filter(m => mistakeSubjectFilter === 'all' || m.subjectKey === mistakeSubjectFilter)
-        .filter(m => !mistakeSearch || (m.topic + ' ' + m.note + ' ' + m.resourceName).toLowerCase().includes(mistakeSearch.toLowerCase()))
-        .sort((a, b) => b.createdAt - a.createdAt);
+        .filter(m => !mistakeSearch || (m.topic + ' ' + m.note + ' ' + (m.resourceName || '')).toLowerCase().includes(mistakeSearch.toLowerCase()))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
       document.getElementById('appContent').innerHTML = `
         <div class="max-w-4xl mx-auto">
-          <!-- Header -->
           <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div>
               <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Yanlış Defteri</h1>
@@ -2028,57 +2265,53 @@
             </div>
             <button onclick="openAddMistakeModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Yanlış Ekle</span>
+              <span>Yanlış Soru Ekle</span>
             </button>
           </div>
 
-          <!-- Segmented Tabs -->
           <div class="bg-slate-200/70 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-4">
-            <button onclick="mistakeTab='pending'; renderMistakes(); lucide.createIcons();" class="py-2.5 rounded-xl text-sm font-bold transition ${mistakeTab === 'pending' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}">
-              Tekrar Edilecekler <span class="ml-1 px-2 py-0.5 rounded-full text-xs bg-orange-100 text-orange-700">${pendingCount}</span>
+            <button onclick="setMistakeTab('pending')" class="py-2.5 rounded-xl text-sm font-bold transition ${mistakeTab === 'pending' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}">
+              Çözülecek <span class="ml-1 px-2 py-0.5 rounded-full text-xs bg-orange-100 text-orange-700">${pendingCount}</span>
             </button>
-            <button onclick="mistakeTab='learned'; renderMistakes(); lucide.createIcons();" class="py-2.5 rounded-xl text-sm font-bold transition ${mistakeTab === 'learned' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}">
+            <button onclick="setMistakeTab('learned')" class="py-2.5 rounded-xl text-sm font-bold transition ${mistakeTab === 'learned' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-700'}">
               Öğrenildi <span class="ml-1 px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700">${learnedCount}</span>
             </button>
           </div>
 
-          <!-- Filter Row -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
-            <select onchange="mistakeExamFilter=this.value; renderMistakes(); lucide.createIcons();" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium">
+            <select onchange="setMistakeExamFilter(this.value)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium">
               <option value="all" ${mistakeExamFilter === 'all' ? 'selected' : ''}>Tüm Sınavlar (TYT & AYT)</option>
               <option value="TYT" ${mistakeExamFilter === 'TYT' ? 'selected' : ''}>Sadece TYT</option>
               <option value="AYT" ${mistakeExamFilter === 'AYT' ? 'selected' : ''}>Sadece AYT</option>
             </select>
-            <select onchange="mistakeSubjectFilter=this.value; renderMistakes(); lucide.createIcons();" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium">
+            <select onchange="setMistakeSubjectFilter(this.value)" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium">
               <option value="all" ${mistakeSubjectFilter === 'all' ? 'selected' : ''}>Tüm Dersler</option>
               ${Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${mistakeSubjectFilter === k ? 'selected' : ''}>${v.label}</option>`).join('')}
             </select>
-            <input type="text" value="${escapeHtml(mistakeSearch)}" oninput="mistakeSearch=this.value; renderMistakes(); lucide.createIcons();" placeholder="Konu veya not ara..." class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
+            <input type="text" value="${escapeHtml(mistakeSearch)}" oninput="setMistakeSearch(this.value)" placeholder="Konu veya not ara..." class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-emerald-500" />
           </div>
 
-          <!-- Feed List -->
           ${filtered.length === 0 ? `
             <div class="bg-white rounded-3xl border border-slate-200/80 p-12 text-center shadow-card">
               <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                 <i data-lucide="camera" class="w-7 h-7"></i>
               </div>
-              <h3 class="text-base font-bold text-slate-800">${mistakeTab === 'pending' ? 'Tekrar edilecek yanlış soru yok!' : 'Henüz öğrenildi olarak işaretlenen soru yok.'}</h3>
-              <p class="text-sm text-slate-500 mt-1">Denemede veya testte takıldığın sorunun fotoğrafını çekip buraya ekleyebilirsin.</p>
-              <button onclick="openAddMistakeModal()" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition">+ İlk Sorunu Ekle</button>
+              <h3 class="text-base font-bold text-slate-800">${mistakeTab === 'pending' ? 'Çözülecek yanlış soru yok!' : 'Henüz öğrenildi olarak işaretlenen soru yok.'}</h3>
+              <p class="text-sm text-slate-500 mt-1">Takıldığın sorunun fotoğrafını çekip buraya ekleyebilirsin, bulutta güvenle saklanır.</p>
+              <button onclick="openAddMistakeModal()" class="mt-4 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition">+ Yanlış Soru Ekle</button>
             </div>
           ` : `
             <div class="space-y-4">
               ${filtered.map(m => {
-                const dateStr = new Date(m.createdAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+                const dateStr = new Date(m.createdAt || Date.now()).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
                 return `
                   <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
                     <div class="p-4 sm:p-5">
-                      <!-- Top Meta -->
                       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex flex-wrap items-center gap-1.5">
                           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white">${m.examType}</span>
                           <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">${SUBJECTS[m.subjectKey]?.short || m.subjectKey}</span>
-                          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">${escapeHtml(m.reason)}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700">${escapeHtml(m.reason || 'Tekrar')}</span>
                         </div>
                         <span class="text-xs text-slate-400 font-medium">${dateStr}</span>
                       </div>
@@ -2099,11 +2332,10 @@
                         </div>
                       ` : ''}
 
-                      <!-- Actions -->
                       <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
                         <button onclick="toggleMistakeStatus('${m.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${m.status === 'pending' ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
                           <i data-lucide="${m.status === 'pending' ? 'check-circle-2' : 'rotate-ccw'}" class="w-4 h-4"></i>
-                          <span>${m.status === 'pending' ? 'Öğrenildi İşaretle' : 'Tekrara Al'}</span>
+                          <span>${m.status === 'pending' ? 'Öğrenildi İşaretle' : 'Çözüleceklere Al'}</span>
                         </button>
                         <button onclick="deleteMistake('${m.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Sil">
                           <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -2119,19 +2351,24 @@
       `;
     }
 
+    function setMistakeTab(t) { mistakeTab = t; renderCurrentPageOnly(); }
+    function setMistakeExamFilter(v) { mistakeExamFilter = v; renderCurrentPageOnly(); }
+    function setMistakeSubjectFilter(v) { mistakeSubjectFilter = v; renderCurrentPageOnly(); }
+    function setMistakeSearch(v) { mistakeSearch = v; renderCurrentPageOnly(); }
+
     function compressImageFile(file, callback) {
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 900;
+          const maxW = 720;
           const scale = Math.min(1, maxW / img.width);
           const canvas = document.createElement('canvas');
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
           callback(dataUrl);
         };
         img.src = ev.target.result;
@@ -2147,13 +2384,12 @@
           <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <form id="mistakeForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
-          <!-- Photo Upload -->
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Soru Fotoğrafı (Yükle veya Ctrl+V ile yapıştır)</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Soru Fotoğrafı (Otomatik sıkıştırılır)</label>
             <label class="flex flex-col items-center justify-center w-full h-32 rounded-2xl border-2 border-dashed border-slate-300 hover:border-emerald-400 bg-slate-50 cursor-pointer overflow-hidden transition">
               <div id="mistakeImgPreviewWrap" class="text-center px-4">
                 <i data-lucide="image-plus" class="w-6 h-6 text-slate-400 mx-auto mb-1"></i>
-                <span class="text-xs font-semibold text-slate-500">Fotoğraf seçmek için dokun</span>
+                <span class="text-xs font-semibold text-slate-500">Fotoğraf seçmek için dokun veya yapıştır</span>
               </div>
               <input id="mistakeFile" type="file" accept="image/*" class="hidden" onchange="handleMistakeFile(this)" />
             </label>
@@ -2162,7 +2398,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1.5">Ders</label>
-              <select id="mSubject" onchange="document.getElementById('mResource').innerHTML = buildResourceOptionsHtml(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
+              <select id="mSubject" onchange="onMistakeSubjectChange(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
                 ${Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}
               </select>
             </div>
@@ -2203,27 +2439,31 @@
         </form>
       `, 'max-w-lg');
 
-      document.getElementById('mistakeForm').onsubmit = (e) => {
+      document.getElementById('mistakeForm').onsubmit = async (e) => {
         e.preventDefault();
         const subjectKey = document.getElementById('mSubject').value;
-        state.mistakes.push({
+        let resName = document.getElementById('mResource').value;
+        if (resName === '__CUSTOM__') resName = 'Genel';
+        const obj = {
           id: uid(),
           examType: SUBJECTS[subjectKey]?.exam || 'TYT',
           subjectKey,
           topic: document.getElementById('mTopic').value.trim(),
-          resourceName: document.getElementById('mResource').value,
+          resourceName: resName,
           reason: document.getElementById('mReason').value,
           note: document.getElementById('mNote').value.trim(),
           imageDataUrl: pendingMistakeImage,
           status: 'pending',
           createdAt: Date.now()
-        });
-        saveState();
+        };
         closeModal();
-        renderMistakes();
-        lucide.createIcons();
-        showToast('Soru Yanlış Defterine eklendi!');
+        await saveMistakeDoc(obj);
+        showToast('Soru Yanlış Defterine kaydedildi!');
       };
+    }
+
+    function onMistakeSubjectChange(val) {
+      document.getElementById('mResource').innerHTML = buildResourceOptionsHtml(val);
     }
 
     function handleMistakeFile(input) {
@@ -2232,20 +2472,16 @@
       compressImageFile(file, (dataUrl) => {
         pendingMistakeImage = dataUrl;
         const wrap = document.getElementById('mistakeImgPreviewWrap');
-        if (wrap) {
-          wrap.innerHTML = `<img src="${dataUrl}" class="h-28 object-contain rounded-lg mx-auto" />`;
-        }
+        if (wrap) wrap.innerHTML = `<img src="${dataUrl}" class="h-28 object-contain rounded-lg mx-auto" />`;
       });
     }
 
-    // Paste image support inside mistake modal
     window.addEventListener('paste', (e) => {
       if (!document.getElementById('mistakeForm')) return;
       const items = e.clipboardData?.items || [];
       for (const item of items) {
         if (item.type.startsWith('image/')) {
-          const file = item.getAsFile();
-          compressImageFile(file, (dataUrl) => {
+          compressImageFile(item.getAsFile(), (dataUrl) => {
             pendingMistakeImage = dataUrl;
             const wrap = document.getElementById('mistakeImgPreviewWrap');
             if (wrap) wrap.innerHTML = `<img src="${dataUrl}" class="h-28 object-contain rounded-lg mx-auto" />`;
@@ -2256,34 +2492,28 @@
       }
     });
 
-    function toggleMistakeStatus(id) {
-      const m = state.mistakes.find(x => x.id === id);
+    async function toggleMistakeStatus(id) {
+      const m = mistakesList.find(x => x.id === id);
       if (!m) return;
-      m.status = m.status === 'pending' ? 'learned' : 'pending';
-      saveState();
-      renderMistakes();
-      lucide.createIcons();
-      showToast(m.status === 'learned' ? 'Harika! Öğrenildi olarak işaretlendi.' : 'Tekrar listesine alındı.');
+      const updated = { ...m, status: m.status === 'pending' ? 'learned' : 'pending' };
+      await saveMistakeDoc(updated);
+      showToast(updated.status === 'learned' ? 'Harika! Öğrenildi olarak işaretlendi.' : 'Çözüleceklere geri alındı.');
     }
 
     function deleteMistake(id) {
-      openConfirmModal('Soruyu Sil', 'Bu soruyu yanlış defterinden silmek istediğine emin misin?', () => {
-        state.mistakes = state.mistakes.filter(x => x.id !== id);
-        saveState();
-        renderMistakes();
-        lucide.createIcons();
+      openConfirmModal('Soruyu Sil', 'Bu soruyu yanlış defterinden silmek istediğine emin misin?', async () => {
+        await deleteMistakeDoc(id);
         showToast('Soru silindi.', 'info');
       });
     }
 
     /*************************************************************************
-     * 11. PAGE 6: DENEME ANALİZİ (MOCK EXAM ANALYTICS)
+     * 13. PAGE 6: DENEME ANALİZİ (MOCK EXAM ANALYTICS)
      *************************************************************************/
     function renderExams() {
-      destroyCharts();
-      const tytExams = state.exams.filter(e => e.category === 'TYT').sort((a, b) => new Date(a.date) - new Date(b.date));
-      const aytExams = state.exams.filter(e => e.category === 'AYT').sort((a, b) => new Date(a.date) - new Date(b.date));
-      const branchExamsAll = state.exams.filter(e => e.category === 'Branş').sort((a, b) => new Date(a.date) - new Date(b.date));
+      const tytExams = (state.exams || []).filter(e => e.category === 'TYT').sort((a, b) => new Date(a.date) - new Date(b.date));
+      const aytExams = (state.exams || []).filter(e => e.category === 'AYT').sort((a, b) => new Date(a.date) - new Date(b.date));
+      const branchExamsAll = (state.exams || []).filter(e => e.category === 'Branş').sort((a, b) => new Date(a.date) - new Date(b.date));
 
       const currentList = examTab === 'TYT'
         ? tytExams
@@ -2297,34 +2527,31 @@
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Deneme Analizi</h1>
           </div>
 
-          <!-- Full-Width Emerald + Deneme Ekle Button -->
           <button onclick="openAddExamModal('${examTab}')" class="w-full py-3.5 px-5 mb-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>Deneme Ekle</span>
           </button>
 
-          <!-- Net Analizi Card -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 mb-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 class="text-base font-bold text-slate-900">Net Analizi</h2>
               <div class="inline-flex bg-slate-100 p-1 rounded-xl">
-                <button onclick="examChartType='line'; renderExams(); lucide.createIcons();" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition ${examChartType === 'line' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-500'}">
+                <button onclick="setExamChartType('line')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition ${examChartType === 'line' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-500'}">
                   <i data-lucide="line-chart" class="w-3.5 h-3.5"></i> Noktalı Çizgi
                 </button>
-                <button onclick="examChartType='bar'; renderExams(); lucide.createIcons();" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition ${examChartType === 'bar' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-500'}">
+                <button onclick="setExamChartType('bar')" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition ${examChartType === 'bar' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-500'}">
                   <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i> Sütun
                 </button>
               </div>
             </div>
 
-            <!-- Segmented Tabs: TYT / AYT / Branş -->
             <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-3 gap-1 mb-5">
               ${[
                 { id: 'TYT', count: tytExams.length },
                 { id: 'AYT', count: aytExams.length },
                 { id: 'Branş', count: branchExamsAll.length }
               ].map(t => `
-                <button onclick="examTab='${t.id}'; renderExams(); lucide.createIcons();" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${examTab === t.id ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}">
+                <button onclick="setExamTab('${t.id}')" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 ${examTab === t.id ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}">
                   <span>${t.id}</span>
                   <span class="px-1.5 py-0.5 rounded-full text-[11px] ${examTab === t.id ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${t.count}</span>
                 </button>
@@ -2334,7 +2561,7 @@
             ${examTab === 'Branş' ? `
               <div class="mb-4 flex items-center gap-2">
                 <label class="text-xs font-bold text-slate-600">Branş Filtresi:</label>
-                <select onchange="branchSubjectFilter=this.value; renderExams(); lucide.createIcons();" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
+                <select onchange="setBranchFilter(this.value)" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
                   <option value="all" ${branchSubjectFilter === 'all' ? 'selected' : ''}>Tüm Branşlar</option>
                   ${Object.entries(SUBJECTS).map(([k, v]) => `<option value="${k}" ${branchSubjectFilter === k ? 'selected' : ''}>${v.label}</option>`).join('')}
                 </select>
@@ -2365,10 +2592,9 @@
             `}
           </div>
 
-          <!-- Detailed Exam History List -->
           ${currentList.length > 0 ? `
             <div class="space-y-3">
-              <h3 class="text-sm font-bold text-slate-700 px-1">Girilen ${examTab} Denemeleri (${currentList.length})</h3>
+              <h3 class="text-sm font-bold text-slate-700 px-1">Geçmiş ${examTab} Denemeleri (${currentList.length})</h3>
               ${[...currentList].reverse().map(ex => `
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
@@ -2378,16 +2604,13 @@
                     </div>
                     <div class="flex flex-wrap gap-1.5 mt-2">
                       ${ex.category === 'TYT' ? `
-                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Tür: ${formatNet(ex.breakdown.turkce.net)}</span>
-                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Sos: ${formatNet(ex.breakdown.sosyal.net)}</span>
-                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Mat: ${formatNet(ex.breakdown.mat.net)}</span>
-                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Fen: ${formatNet(ex.breakdown.fen.net)}</span>
-                      ` : ex.category === 'AYT' ? `
-                        <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-semibold">Mat: ${formatNet(ex.breakdown.mat.net)}</span>
-                        <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-semibold">Fiz: ${formatNet(ex.breakdown.fizik.net)}</span>
-                        <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-semibold">Kim: ${formatNet(ex.breakdown.kimya.net)}</span>
-                        <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-semibold">Biy: ${formatNet(ex.breakdown.biyo.net)}</span>
-                      ` : `
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Tür: ${formatNet(ex.breakdown.turkce?.net)}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Sos: ${formatNet(ex.breakdown.sosyal?.net)}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Mat: ${formatNet(ex.breakdown.mat?.net)}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">Fen: ${formatNet(ex.breakdown.fen?.net)}</span>
+                      ` : ex.category === 'AYT' ? Object.entries(ex.breakdown || {}).map(([k, v]) => `
+                        <span class="px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-semibold">${escapeHtml(v.label || k)}: ${formatNet(v.net)}</span>
+                      `).join('') : `
                         <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-semibold">${SUBJECTS[ex.branchSubject]?.label || ex.branchSubject}</span>
                         <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold">${ex.correct}D / ${ex.wrong}Y (${ex.questionCount} soru)</span>
                       `}
@@ -2396,7 +2619,7 @@
                   <div class="flex items-center justify-between sm:justify-end gap-4 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-slate-100">
                     <div class="text-right">
                       <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Toplam Net</div>
-                      <div class="text-xl font-extrabold ${ex.category === 'AYT' ? 'text-[#7C3AED]' : 'text-emerald-600'}">${formatNet(ex.totalNet)}</div>
+                      <div class="text-xl font-extrabold ${ex.category === 'AYT' ? 'text-[#7c3aed]' : 'text-emerald-600'}">${formatNet(ex.totalNet)}</div>
                     </div>
                     <button onclick="deleteExam('${ex.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Denemeyi Sil">
                       <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -2409,16 +2632,15 @@
         </div>
       `;
 
-      // Render Charts
       if (currentList.length > 0) {
         const progCtx = document.getElementById('examProgressionChart');
-        const mainColor = examTab === 'AYT' ? '#7C3AED' : '#10B981';
+        const mainColor = examTab === 'AYT' ? '#7c3aed' : '#10b981';
         const softFill = examTab === 'AYT' ? 'rgba(124, 58, 237, 0.12)' : 'rgba(16, 185, 129, 0.14)';
 
         activeCharts.examProg = new Chart(progCtx, {
           type: examChartType,
           data: {
-            labels: currentList.map(e => `${e.name.slice(0, 16)} (${e.date.slice(5)})`),
+            labels: currentList.map(e => `${e.name.slice(0, 15)} (${e.date.slice(5)})`),
             datasets: [{
               label: 'Toplam Net',
               data: currentList.map(e => e.totalNet),
@@ -2428,7 +2650,7 @@
               tension: 0.32,
               pointRadius: 6,
               pointHoverRadius: 8,
-              pointBackgroundColor: '#FFFFFF',
+              pointBackgroundColor: '#ffffff',
               pointBorderColor: mainColor,
               pointBorderWidth: 3,
               borderRadius: 10,
@@ -2438,12 +2660,9 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { backgroundColor: '#0F172A', padding: 10, cornerRadius: 10 }
-            },
+            plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 10 } },
             scales: {
-              y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { color: '#64748B' } },
+              y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { color: '#64748b' } },
               x: { grid: { display: false }, ticks: { color: '#475569', font: { size: 11 } } }
             }
           }
@@ -2456,8 +2675,10 @@
             : [['mat', 'Mat'], ['fizik', 'Fizik'], ['kimya', 'Kimya'], ['biyo', 'Biyoloji']];
 
           const avgs = keys.map(([k]) => {
-            const sum = currentList.reduce((acc, ex) => acc + (ex.breakdown?.[k]?.net || 0), 0);
-            return Number((sum / currentList.length).toFixed(2));
+            const valid = currentList.filter(ex => ex.breakdown && ex.breakdown[k]);
+            if (!valid.length) return 0;
+            const sum = valid.reduce((acc, ex) => acc + (ex.breakdown[k].net || 0), 0);
+            return Number((sum / valid.length).toFixed(2));
           });
 
           activeCharts.examAvg = new Chart(avgCtx, {
@@ -2468,8 +2689,8 @@
                 label: 'Ort. Net',
                 data: avgs,
                 backgroundColor: examTab === 'AYT'
-                  ? ['#7C3AED', '#8B5CF6', '#A78BFA', '#C4B5FD']
-                  : ['#10B981', '#34D399', '#059669', '#6EE7B7'],
+                  ? ['#7c3aed', '#8b5cf6', '#a78bfa', '#c4b5fd']
+                  : ['#10b981', '#34d399', '#059669', '#6ee7b7'],
                 borderRadius: 10,
                 maxBarThickness: 36
               }]
@@ -2479,7 +2700,7 @@
               maintainAspectRatio: false,
               plugins: { legend: { display: false } },
               scales: {
-                y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
                 x: { grid: { display: false } }
               }
             }
@@ -2488,18 +2709,22 @@
       }
     }
 
+    function setExamTab(t) { examTab = t; renderCurrentPageOnly(); }
+    function setExamChartType(t) { examChartType = t; renderCurrentPageOnly(); }
+    function setBranchFilter(v) { branchSubjectFilter = v; renderCurrentPageOnly(); }
+
     function deleteExam(id) {
       openConfirmModal('Denemeyi Sil', 'Bu deneme sonucunu silmek istediğine emin misin?', () => {
         state.exams = state.exams.filter(e => e.id !== id);
-        saveState();
-        renderExams();
-        lucide.createIcons();
+        saveCloudState();
+        renderCurrentPageOnly();
         showToast('Deneme silindi.', 'info');
       });
     }
 
     function openAddExamModal(initialCat = 'TYT') {
       let modalCat = initialCat;
+      let aytTrack = 'SAY'; // SAY | EA
 
       function renderExamModalBody() {
         const calcFields = modalCat === 'TYT'
@@ -2509,12 +2734,19 @@
               { id: 'mat', label: 'Matematik', max: 40 },
               { id: 'fen', label: 'Fen Bilimleri', max: 20 }
             ]
-          : modalCat === 'AYT'
+          : modalCat === 'AYT' && aytTrack === 'SAY'
           ? [
               { id: 'mat', label: 'AYT Matematik', max: 40 },
               { id: 'fizik', label: 'AYT Fizik', max: 14 },
               { id: 'kimya', label: 'AYT Kimya', max: 13 },
               { id: 'biyo', label: 'AYT Biyoloji', max: 13 }
+            ]
+          : modalCat === 'AYT' && aytTrack === 'EA'
+          ? [
+              { id: 'mat', label: 'AYT Matematik', max: 40 },
+              { id: 'edebiyat', label: 'Edebiyat', max: 24 },
+              { id: 'tarih1', label: 'Tarih-1', max: 10 },
+              { id: 'cog1', label: 'Coğrafya-1', max: 6 }
             ]
           : [];
 
@@ -2524,17 +2756,23 @@
             <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
           </div>
           <form id="examForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
-            <!-- Category Switch -->
             <div class="bg-slate-100 p-1 rounded-xl grid grid-cols-3 gap-1">
               ${['TYT', 'AYT', 'Branş'].map(c => `
                 <button type="button" onclick="window._switchExamModalCat('${c}')" class="py-2 rounded-lg text-xs font-bold transition ${modalCat === c ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-500'}">${c}</button>
               `).join('')}
             </div>
 
+            ${modalCat === 'AYT' ? `
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" onclick="window._switchAytTrack('SAY')" class="px-3 py-1 rounded-full text-xs font-bold border ${aytTrack === 'SAY' ? 'bg-purple-50 border-purple-300 text-purple-700' : 'border-slate-200 text-slate-500'}">Sayısal (Mat-Fen)</button>
+                <button type="button" onclick="window._switchAytTrack('EA')" class="px-3 py-1 rounded-full text-xs font-bold border ${aytTrack === 'EA' ? 'bg-purple-50 border-purple-300 text-purple-700' : 'border-slate-200 text-slate-500'}">Eşit Ağırlık (Mat-Edb)</button>
+              </div>
+            ` : ''}
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Deneme / Yayın Adı</label>
-                <input id="exName" required placeholder="Örn: 3D Türkiye Geneli #3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+                <input id="exName" required placeholder="Örn: 3D Türkiye Geneli #1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1.5">Tarih</label>
@@ -2633,14 +2871,7 @@
             const correct = Number(document.getElementById('brD').value) || 0;
             const wrong = Number(document.getElementById('brY').value) || 0;
             const totalNet = Number((correct - wrong / 4).toFixed(2));
-
-            state.exams.push({
-              id: uid(),
-              category: 'Branş',
-              name, date,
-              branchExamType: SUBJECTS[branchSubject]?.exam || 'TYT',
-              branchSubject, questionCount, correct, wrong, totalNet
-            });
+            state.exams.push({ id: uid(), category: 'Branş', name, date, branchSubject, questionCount, correct, wrong, totalNet });
           } else {
             const breakdown = {};
             let totalNet = 0;
@@ -2648,139 +2879,133 @@
               const d = Number(document.getElementById(`ex_${f.id}_d`).value) || 0;
               const y = Number(document.getElementById(`ex_${f.id}_y`).value) || 0;
               const net = Number((d - y / 4).toFixed(2));
-              breakdown[f.id] = { d, y, net };
+              breakdown[f.id] = { label: f.label.replace('AYT ', ''), d, y, net };
               totalNet += net;
             });
-            state.exams.push({
-              id: uid(),
-              category: modalCat,
-              name, date, breakdown,
-              totalNet: Number(totalNet.toFixed(2))
-            });
+            state.exams.push({ id: uid(), category: modalCat, name, date, breakdown, totalNet: Number(totalNet.toFixed(2)) });
           }
 
           examTab = modalCat;
-          saveState();
+          saveCloudState();
           closeModal();
-          if (currentPage === 'exams') renderExams();
-          else if (currentPage === 'dashboard') renderDashboard();
-          lucide.createIcons();
-          showToast('Deneme sonucun analizlere eklendi!');
+          renderCurrentPageOnly();
+          showToast('Deneme sonucun buluta kaydedildi!');
         };
       }
 
-      window._switchExamModalCat = (c) => {
-        modalCat = c;
-        renderExamModalBody();
-      };
-
+      window._switchExamModalCat = (c) => { modalCat = c; renderExamModalBody(); };
+      window._switchAytTrack = (t) => { aytTrack = t; renderExamModalBody(); };
       renderExamModalBody();
     }
 
     /*************************************************************************
-     * 12. PROFILE, BACKUP & RESTORE (JSON)
+     * 14. PROFILE MODAL
      *************************************************************************/
     function openProfileModal() {
       openModal(`
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 class="text-lg font-bold text-slate-900">Profil &amp; Veri Yedekleme</h3>
+          <h3 class="text-lg font-bold text-slate-900">Profil &amp; Hedef Ayarları</h3>
           <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-        <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-          <form id="profileForm" class="space-y-3.5">
+        <form id="profileForm" class="p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">İsim Soyisim</label>
+            <input id="profName" value="${escapeHtml(state.profile.name)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kayıtlı E-posta</label>
+            <input value="${escapeHtml(state.profile.email)}" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Ad Soyad</label>
-              <input id="profName" value="${escapeHtml(state.profile.name)}" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">Günlük Hedef (sa)</label>
+              <input id="profDaily" type="number" step="0.5" value="${state.goals.dailyHours}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">E-posta</label>
-              <input id="profEmail" value="${escapeHtml(state.profile.email)}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium" />
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Günlük Hedef (sa)</label>
-                <input id="profDaily" type="number" step="0.5" value="${state.goals.dailyHours}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Haftalık Hedef (sa)</label>
-                <input id="profWeekly" type="number" step="1" value="${state.goals.weeklyHours}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
-              </div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold transition">Profili Kaydet</button>
-          </form>
-
-          <div class="pt-4 border-t border-slate-100 space-y-2.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">JSON Yedekleme &amp; Aktarım</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <button onclick="exportBackupJSON()" class="py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
-                <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i> Yedeği İndir (JSON)
-              </button>
-              <label class="py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-700 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition">
-                <i data-lucide="upload" class="w-4 h-4 text-blue-600"></i> Yedekten Yükle
-                <input type="file" accept=".json" class="hidden" onchange="importBackupJSON(this)" />
-              </label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Haftalık Hedef (sa)</label>
+              <input id="profWeekly" type="number" step="1" value="${state.goals.weeklyHours}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold" />
             </div>
           </div>
-        </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">İptal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold">Kaydet</button>
+          </div>
+        </form>
       `, 'max-w-md');
 
-      document.getElementById('profileForm').onsubmit = (e) => {
+      document.getElementById('profileForm').onsubmit = async (e) => {
         e.preventDefault();
-        state.profile.name = document.getElementById('profName').value.trim() || 'Ecehan F.';
-        state.profile.email = document.getElementById('profEmail').value.trim();
+        const newName = document.getElementById('profName').value.trim() || state.profile.name;
+        state.profile.name = newName;
         state.goals.dailyHours = Number(document.getElementById('profDaily').value) || 5;
         state.goals.weeklyHours = Number(document.getElementById('profWeekly').value) || 35;
-        saveState();
+        if (currentUser) {
+          try { await updateProfile(currentUser, { displayName: newName }); } catch (_) {}
+        }
+        saveCloudState();
         updateProfileUI();
         closeModal();
-        navigate(currentPage);
-        showToast('Profil bilgilerin kaydedildi!');
+        renderCurrentPageOnly();
+        showToast('Profilin güncellendi!');
       };
-    }
-
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `yks-pilot-yedek-${getTodayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Yedek dosyası indirildi!');
-    }
-
-    function importBackupJSON(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.profile) {
-            throw new Error('Geçersiz dosya');
-          }
-          state = parsed;
-          saveState();
-          updateProfileUI();
-          closeModal();
-          navigate(currentPage);
-          showToast('Yedek başarıyla geri yüklendi!');
-        } catch (err) {
-          showToast('Geçersiz yedek dosyası!', 'error');
-        }
-      };
-      reader.readAsText(file);
     }
 
     /*************************************************************************
-     * 13. INITIALIZE APPLICATION
+     * 15. EXPOSE HANDLERS TO WINDOW FOR INLINE HTML ATTRIBUTES
      *************************************************************************/
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      updateProfileUI();
-      navigate('dashboard');
+    Object.assign(window, {
+      switchAuthTab,
+      handleLogout,
+      toggleSidebar,
+      navigate,
+      closeModal,
+      openLightbox,
+      closeLightbox,
+      openProfileModal,
+      toggleDashboardTask,
+      openTaskModal,
+      onTaskSubjectChange,
+      onTaskResourceChange,
+      onTaskUnitChange,
+      updateTaskDurationPreview,
+      cycleTaskProgress,
+      deleteTask,
+      confirmClearTasks,
+      setTimerMode,
+      setPomodoroLength,
+      setTimerSubject,
+      toggleLiveTimer,
+      resetLiveTimer,
+      saveLiveTimer,
+      openManualStudyModal,
+      openGoalsModal,
+      openStudyHistoryModal,
+      deleteStudyLog,
+      changeResourceSubject,
+      changeResourceFilter,
+      onResourceSearchInput,
+      setResourceStatusFilter,
+      toggleTopicMatrix,
+      toggleResourceStar,
+      confirmDeleteResource,
+      openAddResourceModal,
+      openAddTopicModal,
+      setMistakeTab,
+      setMistakeExamFilter,
+      setMistakeSubjectFilter,
+      setMistakeSearch,
+      openAddMistakeModal,
+      onMistakeSubjectChange,
+      handleMistakeFile,
+      toggleMistakeStatus,
+      deleteMistake,
+      setExamTab,
+      setExamChartType,
+      setBranchFilter,
+      deleteExam,
+      openAddExamModal
     });
   </script>
 </body>
 </html>
-
+```
